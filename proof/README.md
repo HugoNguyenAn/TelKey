@@ -17,7 +17,7 @@ This directory stores **independent, zero-cost, tamper-evident cryptographic tim
   ```
 - **Gồm 2 mã băm thành phần:**
   1. `4bbe4769a979f14cdf885d2a7032b4921b9ab6809dbed662944c5dd38fda1082` — `SHA256SUMS.txt` (khớp trực tiếp digest tài sản trên GitHub Release `v3.1.1`).
-  2. `c9461b3a097eabc209023c00bf96266c47cf1d3c47aea0e12789ac63f05a3309` — bản nén mã nguồn tất định `TelKey-source-f73074c.tar` (lưu tại repo **Private** của tác giả; **0 byte mã nguồn** được gửi ra ngoài khi đóng dấu).
+  2. `c9461b3a097eabc209023c00bf96266c47cf1d3c47aea0e12789ac63f05a3309` — bản nén mã nguồn tất định (lưu tại kho **Private** của tác giả; **0 byte mã nguồn** được gửi ra ngoài khi đóng dấu).
 
 ---
 
