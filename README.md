@@ -3,7 +3,7 @@
   <a href="README.en.md"><img src="https://img.shields.io/badge/Language-English-555555?style=flat-square" alt="English" /></a>
 </p>
 
-# TelKey™ v4.3.4 — Set It & Forget It Bilingual Telex Companion (100% Offline)
+# TelKey™ v4.3.4 — Powerful Telex Companion (100% Offline)
 
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-0078D4?logo=windows)](https://github.com/HugoNguyenAn/TelKey/releases/latest)
 [![Offline](https://img.shields.io/badge/Network-0%20Connections%20(Offline)-107C10)](#chứng-minh-100-offline--không-thu-thập-dữ-liệu)
