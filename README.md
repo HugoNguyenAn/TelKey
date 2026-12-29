@@ -3,7 +3,7 @@
   <a href="README.en.md"><img src="https://img.shields.io/badge/Language-English-555555?style=flat-square" alt="English" /></a>
 </p>
 
-# TelKey™ v4.2.0 — Set It & Forget It Bilingual Telex Companion (100% Offline)
+# TelKey™ v4.3.3 — Set It & Forget It Bilingual Telex Companion (100% Offline)
 
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-0078D4?logo=windows)](https://github.com/HugoNguyenAn/TelKey/releases/latest)
 [![Offline](https://img.shields.io/badge/Network-0%20Connections%20(Offline)-107C10)](#chứng-minh-100-offline--không-thu-thập-dữ-liệu)
@@ -24,7 +24,7 @@
 
 ## Xem trước giao diện & Live Demo (Full HD)
 
-![TelKey v4.2.0 Showcase Hero (Full HD)](docs/showcase-hero.png)
+![TelKey v4.3.3 Showcase Hero (Full HD)](docs/showcase-hero.png)
 
 ### Minh họa gõ song ngữ song song (tham chiếu UniKey 4.6 RC2)
 
@@ -126,9 +126,9 @@
 
 ## Cài 1 chạm
 
-[![Tải TelKeySetup v4.2.0](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_T%E1%BA%A3i_b%E1%BA%A3n_c%C3%A0i_%C4%91%E1%BA%B7t_TelKeySetup--v4.2.0.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.2.0.exe)
+[![Tải TelKeySetup v4.3.3](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_T%E1%BA%A3i_b%E1%BA%A3n_c%C3%A0i_%C4%91%E1%BA%B7t_TelKeySetup--v4.3.3.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.3.3.exe)
 
-1. Bấm nút xanh ở trên để tải trực tiếp **`TelKeySetup-v4.2.0.exe`** (không cần giải nén).
+1. Bấm nút xanh ở trên để tải trực tiếp **`TelKeySetup-v4.3.3.exe`** (không cần giải nén).
 2. Nhấp đúp file vừa tải để cài đặt.
    > [!IMPORTANT]
    > **Nếu Windows hiện màn hình xanh SmartScreen ("Windows protected your PC"):** Do bản cộng đồng chưa mua chứng thư số thương mại, bạn chỉ cần bấm **More info** (Thông tin thêm) → **Run anyway** (Vẫn chạy).
@@ -138,14 +138,14 @@
 
 ## Portable & Kiểm chứng SHA-256
 
-- **Bản Portable (`.zip`, hỗ trợ auto-updater 1 chạm):** [`TelKey-v4.2.0-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.2.0-full-win64.zip)
+- **Bản Portable (`.zip`, hỗ trợ auto-updater 1 chạm):** [`TelKey-v4.3.3-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.3.3-full-win64.zip)
 - **Tất cả phiên bản Releases:** [github.com/HugoNguyenAn/TelKey/releases](https://github.com/HugoNguyenAn/TelKey/releases)
 - **File kiểm chứng toàn vẹn:** [`SHA256SUMS.txt`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/SHA256SUMS.txt)
 
 Kiểm tra nhanh mã SHA-256 bằng PowerShell trước khi chạy:
 
 ```powershell
-Get-FileHash .\TelKeySetup-v4.2.0.exe -Algorithm SHA256
+Get-FileHash .\TelKeySetup-v4.3.3.exe -Algorithm SHA256
 # Đối chiếu trực tiếp với SHA256SUMS.txt tại trang Release
 ```
 
@@ -186,7 +186,11 @@ TelKey được phát hành **miễn phí** cho cá nhân. Nếu bạn thấy h�
 
 ---
 
-## Điểm nổi bật trên TelKey™ v4.2.0
+## Điểm nổi bật trên TelKey™ v4.3.3
+
+- **🔁 Bỏ dấu mũ muộn & quay lại sửa từ trước sau khi đã gõ từ thứ 2 (`v4.3.3`):** Gõ thẳng hoặc quay lại bằng mũi tên/chuột đều bỏ dấu chuẩn trên phụ âm cuối 2 chữ `ng`/`nh`/`ch` (vd: `khongo→không`, `khong lam` + quay lại + `o→không lam`, `khongso→khống`, `benhe→bênh`, `vanga→vâng`, `lechej→lệch`), hỗ trợ `d→đ` không liền kề khi click chuột (`dong|` + `d→đong`), giữ lịch sử từ trước sau khi tự sửa/`Tab`, và không làm lệch ký tự bên phải con trỏ.
+- **🇻🇳 Ưu tiên chuẩn từ & họ tiếng Việt phổ biến (`v4.3.2`):** Các từ/họ tiếng Việt quen thuộc (`lê`, `thê`, `hán`, `ngó`) luôn mặc định tiếng Việt khi đứng riêng hoặc trong câu tiếng Việt (vẫn bấm `Tab` đổi sang tiếng Anh bất cứ lúc nào), và áp dụng ngay ngữ cảnh từ ghép đã học khi bấm `Space`.
+- **✨ Cải thiện sửa trượt phím & điều hướng đa từ (`v4.3.0–v4.3.1`):** Gợi ý sửa lỗi trượt phím QWERTY thông minh (1 chiều qua `Tab`), không chạm từ tiếng Anh hợp lệ.
 
 - **🧧 Giao diện Tết Việt Nam (Xuân Đinh Mùi 2027):** Bấm vào chữ **`(i)`** trong thẻ *Chúc mừng năm mới 2027!* để bật/tắt ngay chủ đề sơn mài đỏ thẫm + vàng mai hoàng gia.
 - **📊 Thống kê gõ phím & Heatmap 12 tuần (100% cục bộ):** Đếm số từ mỗi ngày, số lần bấm `[Tab]` chấp nhận gợi ý, từ gõ nhiều nhất (Top 8), chuỗi ngày gõ và biểu đồ nhiệt 84 ngày (bật/tắt **Đếm** & **Heatmap** tùy ý, bỏ qua hoàn toàn ô mật khẩu/email/URL/số).

@@ -3,7 +3,7 @@
   <a href="README.en.md"><img src="https://img.shields.io/badge/Language-English-0067C0?style=flat-square" alt="English" /></a>
 </p>
 
-# TelKey™ v4.2.0 — Set It & Forget It Bilingual Telex Companion (100% Offline Local)
+# TelKey™ v4.3.3 — Set It & Forget It Bilingual Telex Companion (100% Offline Local)
 
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-0078D4?logo=windows)](https://github.com/HugoNguyenAn/TelKey/releases/latest)
 [![Offline](https://img.shields.io/badge/Network-0%20Connections%20(Offline)-107C10)](#100-offline-proof--zero-telemetry)
@@ -24,7 +24,7 @@
 
 ## Interface Preview & Live Demo (Full HD)
 
-![TelKey v4.2.0 Showcase Hero (Full HD)](docs/showcase-hero.png)
+![TelKey v4.3.3 Showcase Hero (Full HD)](docs/showcase-hero.png)
 
 ### Side-by-Side Bilingual Typing Preview (ref. UniKey 4.6 RC2)
 
@@ -126,9 +126,9 @@
 
 ## One-Click Install
 
-[![Download TelKeySetup v4.2.0](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_TelKeySetup--v4.2.0.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.2.0.exe)
+[![Download TelKeySetup v4.3.3](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_TelKeySetup--v4.3.3.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.3.3.exe)
 
-1. Click the blue button above to download **`TelKeySetup-v4.2.0.exe`** directly (no extraction required).
+1. Click the blue button above to download **`TelKeySetup-v4.3.3.exe`** directly (no extraction required).
 2. Double-click the downloaded installer.
    > [!IMPORTANT]
    > **If Windows SmartScreen appears ("Windows protected your PC"):** Because community builds are unsigned (no commercial EV code-signing certificate yet), verify the SHA-256 hash below, then click **More info → Run anyway**.
@@ -138,14 +138,14 @@
 
 ## Portable Build & SHA-256 Verification
 
-- **Portable (`.zip`, includes 1-click auto-updater):** [`TelKey-v4.2.0-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.2.0-full-win64.zip)
+- **Portable (`.zip`, includes 1-click auto-updater):** [`TelKey-v4.3.3-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.3.3-full-win64.zip)
 - **All Releases:** [github.com/HugoNguyenAn/TelKey/releases](https://github.com/HugoNguyenAn/TelKey/releases)
 - **Integrity Checksums:** [`SHA256SUMS.txt`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/SHA256SUMS.txt)
 
 Verify integrity in PowerShell before running:
 
 ```powershell
-Get-FileHash .\TelKeySetup-v4.2.0.exe -Algorithm SHA256
+Get-FileHash .\TelKeySetup-v4.3.3.exe -Algorithm SHA256
 # Compare directly against SHA256SUMS.txt on the Release page
 ```
 
@@ -186,7 +186,11 @@ TelKey™ is released **free** for personal use. If it saves you time and frustr
 
 ---
 
-## Key Highlights in TelKey™ v4.2.0
+## Key Highlights in TelKey™ v4.3.3
+
+- **🔁 Delayed Circumflex & Cross-Word Back-Editing (`v4.3.3`):** Typing straight through or stepping back to an earlier word after typing word 2 now works cleanly across 2-letter Vietnamese codas `ng`/`nh`/`ch` (e.g., `khongo→không`, `khong lam` + step back + `o→không lam`, `khongso→khống`, `benhe→bênh`, `vanga→vâng`, `lechej→lệch`), supports non-adjacent `d→đ` after clicking back (`dong|` + `d→đong`), preserves prior word history after auto-fix/`Tab`, and never corrupts characters right of the caret.
+- **🇻🇳 Vietnamese-First Defaults for Common Names & Words (`v4.3.2`):** Familiar Vietnamese words/names (`lê`, `thê`, `hán`, `ngó`) default to Vietnamese standalone and in Vietnamese sentences (with `Tab` to flip to English anytime), and learned context applies immediately on `Space`.
+- **✨ Smarter Slip Rescue & Multi-Word Navigation (`v4.3.0–v4.3.1`):** Improved 1-way `Tab` slip suggestions without interfering with valid English words.
 
 - **🧧 Vietnamese Tet Theme (Year of the Goat 2027):** Click the **`(i)`** badge on the *Happy New Year 2027!* card to toggle the royal crimson lacquer & imperial apricot gold theme instantly.
 - **📊 Local Typing Insights & 12-Week Heatmap:** Daily words, `[Tab]` accept count, Top 8 words, streak counter, and an 84-day activity heatmap (toggleable ON/OFF; 100% offline, skips password fields, emails, URLs, and pure numbers).
