@@ -48,6 +48,7 @@
 | ⌨️ **`[Tab]` Chip & Backspace companion** | Fixing a word with Backspace or hitting an ambiguous pair pops a subtle suggestion chip (**5 frequency levels**). |
 | 🎛️ **One-tap presets & per-app rules** | Switch between Balanced, Minimal, Chat, Office, and Developer presets; customize rules per application. |
 | 🛡️ **Privacy filter & gentle decay** | Automatically skips passwords, URLs, emails, and numbers; unused items fade out cleanly. |
+| 🧩 **Smart punctuation context reset (`.` / `,`)** | Understands clause and sentence boundaries to **stop wrong diacritics from spilling across an entire sentence**, with flicker-free English typing and **ALL-CAPS** Vietnamese protection. |
 
 ---
 
@@ -104,7 +105,7 @@
 
 #### 17,849-Word Bilingual Benchmark (v4.1.0 — Dec 30, 2026 vs Open-Source IME Reference)
 
-> **1,228/1,228 unit tests PASS** · `TinyAI v2`: **39.7 ns/lookup** · `TinyAI v3`: **1.11 µs/call** · 17,849 words: **99.69%** *(**7 fewer errors** vs v4.1.0: `62 → 55` · **`−32.9%` errors** vs reference `82`)*
+> **1,228/1,228 unit tests PASS** · `TinyAI v2`: **39.7 ns/lookup** · `TinyAI v3`: **1.11 µs/call** · 17,849 words: **99.69%** *(**7 fewer errors** vs v4.0.0: `62 → 55` · **`−32.9%` errors** vs reference `82`)*
 
 | Suite (words) | **TelKey v4.1.0** | Open-Source Bilingual IME *(ref.)* | Accuracy Δ |
 |---|---:|---:|---:|
@@ -190,6 +191,9 @@ TelKey™ is released **free** for personal use. If it saves you time and frustr
 - **🧧 Vietnamese Tet Theme (Year of the Goat 2027):** Click the **`(i)`** badge on the *Happy New Year 2027!* card to toggle the royal crimson lacquer & imperial apricot gold theme instantly.
 - **📊 Local Typing Insights & 12-Week Heatmap:** Daily words, `[Tab]` accept count, Top 8 words, streak counter, and an 84-day activity heatmap (toggleable ON/OFF; 100% offline, skips password fields, emails, URLs, and pure numbers).
 - **🛡️ Asymmetric Vietnamese-First Guard (`quên/queen`, `tên/teen`, `bên/been`...):** Prevents stray English cues from hijacking everyday Vietnamese words (dropping 17,849-word benchmark errors from `62` to **`55` — `99.69%`**, **`−32.9%` vs ref.**!). Flipping to English via `[Tab]` remains effortless.
+- **🧩 Smart Clause & Sentence Awareness (`.` / `,`):** Automatically refreshes context at commas (`,`) and sentence endings (`.` / `!` / `?`) so wrong accents or language context never bleed into the next sentence.
+- **⚡ Ultra-Fast Context Switching & Flicker-Free Typing (100% Offline):** Mix Vietnamese and English naturally without distracting accent flicker mid-word — runs instantaneously on your PC.
+- **🔠 ALL-CAPS Vietnamese Protection & Natural Accent Restoration:** Keeps uppercase Vietnamese phrases (e.g. `ĐANG VIẾT HOA NÓ`) accurate instead of treating them as English acronyms, and restores fast accentless phrases naturally from context.
 
 - **Smart `[Tab]` Chips for Typical EN–VI Pairs & Plural `-s` Protection (v4.1.0):** Common collisions like **`rest ↔ rét`**, **`reset ↔ rết`**, **`es ↔ é`**, **`test ↔ tét`**, **`der ↔ dẻ`**, **`her ↔ hẻ`**, **`air ↔ ải`**, **`vis ↔ ví`**, **`list ↔ lít`**, **`most ↔ mót`**, **`cost ↔ cót`**, **`room ↔ rôm`**, **`seen ↔ sên`**, **`sense ↔ sến`**, **`tree ↔ trê`**, **`host ↔ hót`**, **`chips ↔ chíp`**, **`bits ↔ bít`** and any real Vietnamese word collision now show the **`[Tab]` chip** even in *Smart / Moderate / Minimal* modes (only non-word syllables like `să`/`ră`/`lă` stay hidden unless set to *Always*); keeps the chip alive after **`Space`** and learns when you press **`Tab`**; distinguishes English keystroke patterns (`reset` `e-s-e`) from Vietnamese (`reest`/`reets` → `rết`, `chân rết`); protects English `-s` plurals (`rests`, `resets`, `hers`, `rusts`).
 - **Streamlined Sidebar, 1.2× Simple Mode Scaling & 2027 Year of the Goat Card (v3.2.1):** Moved **Full / Simple** onto the same row as **Light/Dark** and **VI/EN** (order: **Find settings / added words (`Ctrl+F`)** → **`Light/Dark` | `Full/Simple` | `VI/EN`** → **`Guide` | `Update`**); bumped **Full Mode** text scale to `1.06×` and integrated **scroll-wheel Zoom `100%–150%` (2% steps)** remembered independently for both **Full** (`100%`) and **Simple** (`112%`) directly on the toggle button; redesigned the **New Year 2027 card** in emerald green & gold foil with crisp vector **lucky envelope & goat** plus subtle **glare-free cursor glow**; synced update-checker version with the main app.
@@ -229,7 +233,7 @@ All keyboard hooking and dictionary scoring happen locally on your PC — **zero
 - **Is there a macOS version?**
   TelKey currently supports **Windows 10/11 (64-bit)** because it relies on a Win32 low-level keyboard hook (`WH_KEYBOARD_LL`) and WPF/WinForms. A native macOS version requires a separate Swift rewrite and an Apple Developer certificate, planned once community support makes it feasible.
 - **How is TelKey built?**
-  Built with **AI-assisted / vibe-coding** workflows, verified by **1021 automated unit tests**, audited for **0 live network connections** on Windows, and dogfooded daily on real machines.
+  Built with **AI-assisted / vibe-coding** workflows, verified by **1,228 automated unit tests**, audited for **0 live network connections** on Windows, and dogfooded daily on real machines.
 
 ---
 

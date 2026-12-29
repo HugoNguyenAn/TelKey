@@ -48,6 +48,7 @@
 | ⌨️ **Chip `[Tab]` & Backspace thông minh** | Xóa lùi sửa chữ hay gặp từ dễ nhầm sẽ bung gợi ý đổi nhanh với **5 mức tần suất**. |
 | 🎛️ **Kịch bản 1 chạm & theo App** | Đổi nhanh giữa Cân bằng, Tối giản, Chat, Văn bản, Lập trình; đặt luật riêng cho từng ứng dụng. |
 | 🛡️ **Tự lọc riêng tư & tự quên** | Tự bỏ qua mật khẩu, URL, email, mã số; cụm lâu không dùng tự phai để bộ nhớ luôn sạch nhẹ. |
+| 🧩 **Tự ngắt ngữ cảnh theo dấu câu (`.` / `,`)** | Hiểu ranh giới câu và vế câu để **tránh bỏ dấu nhầm lan sang cả câu sau**, kèm chống nháy dấu khi gõ tiếng Anh và bảo vệ câu **IN HOA**. |
 
 ---
 
@@ -104,7 +105,7 @@
 
 #### Benchmark song ngữ 17,849 từ (v4.1.0 — 30/12/2026 vs tham chiếu mã nguồn mở)
 
-> **1,228/1,228 unit tests PASS** · `TinyAI v2`: **39.7 ns/lookup** · `TinyAI v3`: **1.11 µs/call** · Xử lý 17,849 từ: **99.69%** *(giảm thêm **7 lỗi** so với v4.1.0: `62 → 55` lỗi · **`−32.9%` lỗi** so với tham chiếu `82` lỗi)*
+> **1,228/1,228 unit tests PASS** · `TinyAI v2`: **39.7 ns/lookup** · `TinyAI v3`: **1.11 µs/call** · Xử lý 17,849 từ: **99.69%** *(giảm thêm **7 lỗi** so với v4.0.0: `62 → 55` lỗi · **`−32.9%` lỗi** so với tham chiếu `82` lỗi)*
 
 | Bộ test (số từ) | **TelKey v4.1.0** | Bộ gõ song ngữ mã nguồn mở *(ref.)* | Chênh lệch chính xác |
 |---|---:|---:|---:|
@@ -190,6 +191,9 @@ TelKey được phát hành **miễn phí** cho cá nhân. Nếu bạn thấy h�
 - **🧧 Giao diện Tết Việt Nam (Xuân Đinh Mùi 2027):** Bấm vào chữ **`(i)`** trong thẻ *Chúc mừng năm mới 2027!* để bật/tắt ngay chủ đề sơn mài đỏ thẫm + vàng mai hoàng gia.
 - **📊 Thống kê gõ phím & Heatmap 12 tuần (100% cục bộ):** Đếm số từ mỗi ngày, số lần bấm `[Tab]` chấp nhận gợi ý, từ gõ nhiều nhất (Top 8), chuỗi ngày gõ và biểu đồ nhiệt 84 ngày (bật/tắt **Đếm** & **Heatmap** tùy ý, bỏ qua hoàn toàn ô mật khẩu/email/URL/số).
 - **🛡️ Bảo vệ tiếng Việt bất đối xứng (giảm ma sát `quên/queen`, `tên/teen`, `bên/been`...):** Ưu tiên giữ đúng tiếng Việt trong chế độ `V` khi không phải cụm tiếng Anh dài (giảm tổng lỗi benchmark `17,849` từ từ `62` xuống **`55` lỗi — `99.69%`**, `−32.9%` so với bản tham chiếu!). Lật sang tiếng Anh bằng 1 phím `[Tab]` vẫn cực nhẹ.
+- **🧩 Telex thông minh theo dấu `.` và `,` (tránh bỏ dấu nhầm cả câu):** Tự nhận diện ranh giới vế câu (`,`) và hết câu (`.` / `!` / `?`) để làm mới ngữ cảnh đúng lúc, không kéo sai ngôn ngữ hay lỗi bỏ dấu từ câu trước sang cả câu sau.
+- **⚡ Phân xử ngữ cảnh siêu nhanh & chống nháy dấu (100% offline):** Gõ xen Anh–Việt mượt tự nhiên, không bị nháy dấu khó chịu khi đang gõ dở từ tiếng Anh — xử lý tức thì ngay trên máy.
+- **🔠 Bảo vệ câu IN HOA tiếng Việt & khôi phục dấu tự nhiên:** Gõ câu tiếng Việt viết hoa toàn bộ (vd `ĐANG VIẾT HOA NÓ`) không bị nhận nhầm thành viết tắt tiếng Anh; cụm từ gõ lướt thiếu dấu được điền dấu tự nhiên theo ngữ cảnh.
 
 - **Chip `[Tab]` chuẩn cho mọi cặp EN–VI điển hình & bảo vệ hậu tố `-s` (v4.1.0):** Các cặp quen thuộc như **`rest ↔ rét`**, **`reset ↔ rết`**, **`es ↔ é`**, **`test ↔ tét`**, **`der ↔ dẻ`**, **`her ↔ hẻ`**, **`air ↔ ải`**, **`vis ↔ ví`**, **`list ↔ lít`**, **`most ↔ mót`**, **`cost ↔ cót`**, **`room ↔ rôm`**, **`seen ↔ sên`**, **`sense ↔ sến`**, **`tree ↔ trê`**, **`host ↔ hót`**, **`chips ↔ chíp`**, **`bits ↔ bít`**... và mọi từ EN trùng từ Việt có nghĩa thật đều hiện **chip `[Tab]`** ngay cả ở chế độ *Thông minh / Vừa / Ít* (chỉ ẩn âm không phải từ Việt như `să`/`ră`/`lă`); giữ chip sống sau **`Space`** & tự học ngay khi bấm **`Tab`**; nhận diện pattern gõ Anh (`reset` `e-s-e`) vs Việt (`reest`/`reets` → `rết`, `chân rết`); bảo vệ số nhiều tiếng Anh (`rests`, `resets`, `hers`, `rusts`).
 - **Thanh bên gọn mới, cỡ chữ Đầy đủ / Đơn giản 1.2× & Thiệp Xuân Đinh Mùi 2027 (v3.2.1):** Đưa công tắc **Đầy đủ / Đơn giản** ra hàng ngang cùng **`Sáng/Tối`** và **`VI/EN`** (thứ tự: **Tìm cài đặt / từ đã thêm** → **`Sáng/Tối` | `Đầy đủ/Đơn giản` | `VI/EN`** → **`Hướng dẫn` | `Cập nhật`**); nâng cỡ chữ **Đầy đủ** bằng cỡ Đơn giản cũ (`1.06×`) và tích hợp **lăn chuột chỉnh Thu phóng `100%–150%` (bước `2%`)** lưu riêng cho cả **Đầy đủ** (`100%`) và **Đơn giản** (`112%`) ngay trên nút; thiệp năm mới **nền xanh ngọc – chữ vàng kim** kèm **bao lì xì**, **con dê** vector sắc nét & **glow ánh vàng dịu theo chuột** (không chói mắt); sửa đồng bộ phiên bản kiểm tra cập nhật.
@@ -229,7 +233,7 @@ TelKey xử lý toàn bộ hook bàn phím và từ điển hoàn toàn trên m�
 - **Có bản cho macOS không?**
   Hiện TelKey hỗ trợ **Windows 10/11 (64-bit)**. Bản cho macOS cần viết lại riêng + chứng chỉ Apple Developer và nằm trong kế hoạch khi có đủ nguồn lực/ủng hộ từ cộng đồng.
 - **TelKey được phát triển như thế nào?**
-  Phát triển theo hướng **AI-assisted / vibe-coding**, kiểm soát chất lượng bằng **1021 bài kiểm thử tự động**, kiểm toán **0 kết nối mạng thực tế** trên Windows và sử dụng hằng ngày trên máy thật.
+  Phát triển theo hướng **AI-assisted / vibe-coding**, kiểm soát chất lượng bằng **1,228 bài kiểm thử tự động**, kiểm toán **0 kết nối mạng thực tế** trên Windows và sử dụng hằng ngày trên máy thật.
 
 ---
 
