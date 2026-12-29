@@ -1,0 +1,58 @@
+name: "🚨 Báo cáo trang / bản giả mạo (Fake Site / Impersonation)"
+description: "Báo website, blog, video hoặc kho tải mạo danh TelKey™ / HugoNguyenAn"
+title: "[Fake Site] "
+labels: ["security", "fake-site"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **⚠️ Cảnh báo an toàn:** TelKey™ **CHỈ** có duy nhất một nguồn phát hành chính thức tại **[github.com/HugoNguyenAn/TelKey/releases](https://github.com/HugoNguyenAn/TelKey/releases)**. **KHÔNG có bất kỳ website tải riêng nào** ở bất cứ đâu.
+        > - **Tuyệt đối không** tải về hoặc chạy tệp từ trang nghi giả mạo trên máy tính chính của bạn.
+        > - **Không** dán mật khẩu, token cá nhân hoặc dữ liệu nhạy cảm vào báo cáo này.
+        > - Xem đầy đủ quy trình xử lý & kênh gỡ bỏ (takedown): **[`docs/FAKE_SITE_PROTOCOL.md`](../../blob/main/docs/FAKE_SITE_PROTOCOL.md)**.
+
+  - type: input
+    id: url
+    attributes:
+      label: "1. Đường dẫn (URL) trang web / kho tải / bài đăng nghi giả mạo"
+      description: "Dán URL đầy đủ (hoặc ghi dạng `hxxps://...` để tránh người khác bấm nhầm)."
+      placeholder: "hxxps://telkey-download-fake.example"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "2. Loại hành vi giả mạo / vi phạm"
+      options:
+        - "Website tải giả mạo (Fake download website)"
+        - "Gắn mã độc / repack file cài đặt (Malware / Trojan repack)"
+        - "Thu phí / quảng cáo lừa đảo / link rút gọn độc hại"
+        - "Kho GitHub / tài khoản mạng xã hội mạo danh"
+        - "Khác (ghi rõ bên dưới)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: "3. Mô tả ngắn & bằng chứng (nếu có)"
+      description: "Trang này xuất hiện ở đâu (Google Search, Facebook, TikTok, YouTube...)? Có yêu cầu tắt antivirus hoặc trả phí không?"
+      placeholder: "Ví dụ: Tìm 'tải TelKey' trên Google thấy trang này đứng top, dẫn tới link MediaFire khác SHA-256 gốc..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "4. Mã SHA-256 / link VirusTotal / ảnh chụp (tùy chọn)"
+      description: "Chỉ gửi nếu bạn đã kiểm tra an toàn — không đính kèm file .exe nghi ngờ trực tiếp vào Issue."
+      placeholder: "Link VirusTotal hoặc mã SHA-256 (nếu có)..."
+
+  - type: checkboxes
+    id: safety_check
+    attributes:
+      label: "Xác nhận an toàn"
+      options:
+        - label: "Báo cáo này không chứa mật khẩu, thông tin cá nhân nhạy cảm hoặc tệp thực thi nghi ngờ."
+          required: true

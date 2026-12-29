@@ -1,0 +1,2119 @@
+﻿<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark light">
+<title>TelKey v4.0.0 — Interactive Bilingual Demo &amp; Technical Benchmark</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --bg-elev: rgba(15, 23, 42, 0.72);
+    --bg-card: rgba(17, 25, 44, 0.84);
+    --bg-card-solid: #11192c;
+    --bg-soft: rgba(148, 163, 184, 0.08);
+    --border: rgba(148, 163, 184, 0.22);
+    --border-strong: rgba(148, 163, 184, 0.36);
+    --fg: #f1f5f9;
+    --fg-muted: #94a3b8;
+    --fg-dim: #7b8ba1;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --vn: #f43f5e;
+    --en: #10b981;
+    --en-soft: rgba(16, 185, 129, 0.14);
+    --err: #fb7185;
+    --err-soft: rgba(244, 63, 94, 0.16);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.15);
+    --chip: #a78bfa;
+    --chip-soft: rgba(167, 139, 250, 0.16);
+    --kbd-bg: #0d1424;
+    --key-bg: linear-gradient(180deg, #1d2740 0%, #141c30 100%);
+    --key-border: rgba(148, 163, 184, 0.28);
+    --key-shadow: 0 3px 0 #070b14, 0 5px 10px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.45);
+    --mono: "Cascadia Code", "JetBrains Mono", Consolas, ui-monospace, monospace;
+    --sans: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --grid-line: rgba(56, 189, 248, 0.055);
+  }
+
+  html[data-theme="light"] {
+    --bg: #f4f7fb;
+    --bg-elev: rgba(255, 255, 255, 0.86);
+    --bg-card: rgba(255, 255, 255, 0.94);
+    --bg-card-solid: #ffffff;
+    --bg-soft: rgba(15, 23, 42, 0.045);
+    --border: rgba(15, 23, 42, 0.16);
+    --border-strong: rgba(15, 23, 42, 0.28);
+    --fg: #0f172a;
+    --fg-muted: #475569;
+    --fg-dim: #64748b;
+    --accent: #0284c7;
+    --accent-2: #4f46e5;
+    --vn: #e11d48;
+    --en: #059669;
+    --en-soft: rgba(5, 150, 105, 0.11);
+    --err: #be123c;
+    --err-soft: rgba(225, 29, 72, 0.1);
+    --warn: #b45309;
+    --warn-soft: rgba(217, 119, 6, 0.12);
+    --chip: #6d28d9;
+    --chip-soft: rgba(109, 40, 217, 0.11);
+    --kbd-bg: #e2e8f0;
+    --key-bg: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    --key-border: rgba(15, 23, 42, 0.22);
+    --key-shadow: 0 3px 0 #cbd5e1, 0 5px 10px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.10);
+    --grid-line: rgba(2, 132, 199, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--fg);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 900px 480px at 14% -4%, rgba(56, 189, 248, 0.18), transparent 62%),
+      radial-gradient(ellipse 760px 420px at 88% 4%, rgba(129, 140, 248, 0.18), transparent 60%),
+      radial-gradient(ellipse 680px 360px at 50% 98%, rgba(244, 63, 94, 0.09), transparent 65%),
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: auto, auto, auto, 44px 44px, 44px 44px;
+    line-height: 1.55;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Language switching */
+  body .lang-en { display: none; }
+  body.en .lang-vi { display: none; }
+  body.en .lang-en { display: inline; }
+  body .lang-vi-block { display: block; }
+  body .lang-en-block { display: none; }
+  body.en .lang-vi-block { display: none; }
+  body.en .lang-en-block { display: block; }
+
+  .container {
+    width: min(1240px, 100% - 32px);
+    margin: 0 auto;
+  }
+
+  /* Sticky glass topbar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg-elev);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 0;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--fg);
+  }
+  .brand-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 16px;
+    color: #fff;
+    background: linear-gradient(135deg, #f43f5e, #e11d48);
+    box-shadow: 0 6px 18px rgba(244, 63, 94, 0.35);
+    transition: background-color 0.12s ease, transform 0.12s ease;
+  }
+  .brand-badge.en-mode {
+    background: linear-gradient(135deg, #10b981, #059669);
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+  }
+  .brand-title { font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+  .ver-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.16);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    margin-left: 6px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: var(--fg-muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 8px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible {
+    color: var(--fg);
+    background: var(--bg-soft);
+    outline: none;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn {
+    appearance: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--fg);
+    background: var(--bg-card-solid);
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    padding: 6px 11px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .btn:active { transform: translateY(0) scale(0.98); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn-primary {
+    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 8px 22px rgba(56, 189, 248, 0.25);
+  }
+  .btn-primary:hover { filter: brightness(1.08); border-color: transparent; }
+
+  /* Hero */
+  .hero {
+    padding: 46px 0 28px;
+    text-align: center;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    margin: 0 auto 14px;
+    max-width: 880px;
+    font-size: clamp(2rem, 4.7vw, 3.5rem);
+    line-height: 1.09;
+    letter-spacing: -0.035em;
+    font-weight: 850;
+  }
+  .grad-text {
+    background: linear-gradient(95deg, #38bdf8 0%, #818cf8 45%, #fb7185 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p.lead {
+    margin: 0 auto 24px;
+    max-width: 720px;
+    color: var(--fg-muted);
+    font-size: clamp(1rem, 1.5vw, 1.14rem);
+  }
+  .hero-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+
+  /* Instant 0ms pill */
+  .instant-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--fg);
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.1s ease, border-color 0.15s ease;
+  }
+  .instant-pill:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .instant-pill:active { transform: scale(0.97); }
+  .mode-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--vn);
+    box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.22);
+    transition: background-color 0.08s ease, box-shadow 0.08s ease;
+  }
+  .mode-dot.en {
+    background: var(--en);
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+  }
+  .ms-chip {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--en-soft);
+    color: var(--en);
+  }
+
+  /* KPI Row */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 14px;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .kpi-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+  .kpi-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    opacity: 0.7;
+  }
+  .kpi-card.good::before { background: linear-gradient(90deg, #10b981, #38bdf8); }
+  .kpi-card.violet::before { background: linear-gradient(90deg, #a78bfa, #ec4899); }
+  .kpi-card.rose::before { background: linear-gradient(90deg, #f43f5e, #fbbf24); }
+  .kpi-val {
+    font-size: 1.85rem;
+    font-weight: 850;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-delta {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--en);
+    background: var(--en-soft);
+    border-radius: 6px;
+    padding: 1px 6px;
+    margin-top: 6px;
+  }
+  .kpi-lbl {
+    font-size: 12px;
+    color: var(--fg-muted);
+    margin-top: 6px;
+  }
+
+  /* Sections */
+  section {
+    padding: 36px 0;
+  }
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .section-kicker {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: clamp(1.45rem, 2.5vw, 2rem);
+    letter-spacing: -0.025em;
+  }
+  .section-head p {
+    margin: 6px 0 0;
+    color: var(--fg-muted);
+    max-width: 720px;
+    font-size: 0.96rem;
+  }
+
+  /* Typing Arena */
+  .arena-shell {
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(16px);
+  }
+  .scenario-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scrollbar-width: thin;
+  }
+  .scenario-tab {
+    flex: 0 0 auto;
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--fg-muted);
+    border-radius: 11px;
+    padding: 8px 13px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.14s ease, border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+  .scenario-tab:hover { color: var(--fg); border-color: var(--border-strong); }
+  .scenario-tab.active {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.22));
+    border-color: var(--accent);
+    color: var(--fg);
+  }
+
+  .controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 8px 0 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .ctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .speed-label {
+    font-size: 12px;
+    color: var(--fg-muted);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .speed-seg {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .speed-seg button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--fg-muted);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 9px;
+    cursor: pointer;
+  }
+  .speed-seg button.active {
+    background: var(--accent);
+    color: #06131f;
+  }
+  .raw-stream {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--fg-muted);
+    background: var(--bg-soft);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    padding: 7px 12px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .raw-stream strong { color: var(--accent); }
+  .raw-keys {
+    color: var(--fg);
+    letter-spacing: 0.04em;
+    word-break: break-word;
+  }
+
+  /* Parallel Comparison Panes */
+  .panes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 820px) {
+    .panes { grid-template-columns: 1fr; }
+  }
+  .pane {
+    background: var(--bg-card-solid);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .pane.unikey { border-color: rgba(244, 63, 94, 0.34); }
+  .pane.telkey { border-color: rgba(16, 185, 129, 0.44); box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.14); }
+  .pane-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-soft);
+    border-bottom: 1px solid var(--border);
+  }
+  .pane-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 13.5px;
+  }
+  .win-dots { display: inline-flex; gap: 5px; }
+  .win-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); }
+  .pane.unikey .win-dots span:first-child { background: #f43f5e; }
+  .pane.telkey .win-dots span:first-child { background: #10b981; }
+  .pane-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .pane.unikey .pane-badge { background: var(--err-soft); color: var(--err); }
+  .pane.telkey .pane-badge { background: var(--en-soft); color: var(--en); }
+  .pane-body {
+    padding: 18px 16px 20px;
+    min-height: 118px;
+    font-size: clamp(1.06rem, 1.5vw, 1.24rem);
+    line-height: 1.7;
+    position: relative;
+    word-break: break-word;
+  }
+  .typed-text {
+    font-weight: 600;
+  }
+  .tok-err {
+    background: var(--err-soft);
+    color: var(--err);
+    border-bottom: 2px wavy var(--err);
+    padding: 1px 5px;
+    border-radius: 6px;
+  }
+  .tok-ok {
+    background: var(--en-soft);
+    color: var(--en);
+    border-bottom: 2px solid var(--en);
+    padding: 1px 5px;
+    border-radius: 6px;
+  }
+  .tok-fix {
+    background: rgba(56, 189, 248, 0.16);
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+    padding: 1px 5px;
+    border-radius: 6px;
+  }
+  .tok-chip {
+    background: var(--chip-soft);
+    color: var(--chip);
+    border-bottom: 2px solid var(--chip);
+    padding: 1px 5px;
+    border-radius: 6px;
+  }
+  .tok-flicker {
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-bottom: 2px dashed var(--warn);
+    padding: 1px 5px;
+    border-radius: 6px;
+  }
+  .caret {
+    display: inline-block;
+    width: 2.5px;
+    height: 1.18em;
+    background: var(--accent);
+    vertical-align: -0.2em;
+    margin-left: 2px;
+    border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .caret { animation: blink 0.9s steps(1) infinite; }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  }
+
+  /* Floating Fluent [Tab] Chip inside TelKey pane */
+  .tab-chip-float {
+    position: absolute;
+    right: 14px;
+    bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    background: var(--bg-elev);
+    border: 1px solid rgba(167, 139, 250, 0.55);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--fg);
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.2s cubic-bezier(.22,.85,.35,1.15);
+  }
+  .tab-chip-float.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .tab-chip-float kbd {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: var(--chip);
+    color: #fff;
+  }
+  .pane-foot {
+    padding: 8px 14px;
+    border-top: 1px solid var(--border);
+    background: var(--bg-soft);
+    font-size: 12px;
+    color: var(--fg-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Scenario explanation strip */
+  .arena-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    flex-wrap: wrap;
+  }
+  .progress-track {
+    width: 100%;
+    height: 4px;
+    background: var(--bg-soft);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 12px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--en));
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 0.08s linear;
+  }
+
+  /* Interactive Virtual Mechanical Keyboard */
+  .kbd-wrap {
+    margin-top: 16px;
+    background: var(--kbd-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 18px;
+    padding: 14px;
+    overflow-x: auto;
+  }
+  .kbd {
+    min-width: 650px;
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .kbd-row {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+  }
+  .key {
+    height: 40px;
+    min-width: 40px;
+    flex: 1;
+    border-radius: 8px;
+    background: var(--key-bg);
+    border: 1px solid var(--key-border);
+    box-shadow: var(--key-shadow);
+    display: grid;
+    place-items: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--fg-muted);
+    user-select: none;
+    transition: transform 0.06s ease, box-shadow 0.06s ease, background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease;
+  }
+  .key.w15 { flex: 1.5; }
+  .key.w175 { flex: 1.75; }
+  .key.w2 { flex: 2.1; }
+  .key.w225 { flex: 2.25; }
+  .key.space { flex: 6.2; }
+  .key.pressed {
+    transform: translateY(3px) scale(0.95);
+    color: #fff;
+    border-color: var(--accent);
+    background: linear-gradient(180deg, #0ea5e9 0%, #2563eb 100%);
+    box-shadow: 0 0 0 #070b14, 0 0 18px rgba(56, 189, 248, 0.65);
+  }
+  .key.pressed.tab-glow {
+    background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%);
+    border-color: #c4b5fd;
+    box-shadow: 0 0 18px rgba(167, 139, 250, 0.85);
+  }
+  .key.pressed.bs-glow {
+    background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+    border-color: #fde68a;
+    color: #1c1917;
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.8);
+  }
+  .key.pressed.space-glow {
+    background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+    border-color: #6ee7b7;
+    box-shadow: 0 0 18px rgba(16, 185, 129, 0.72);
+  }
+
+  /* Live SendInput Head-to-Head Card */
+  .latency-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1.25fr;
+    gap: 16px;
+  }
+  @media (max-width: 820px) { .latency-grid { grid-template-columns: 1fr; } }
+  .live-diff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 980px) { .live-diff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .live-diff-grid { grid-template-columns: 1fr; } }
+  .live-chip {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 8px 10px;
+    font-family: var(--mono);
+    font-size: 11.8px;
+    line-height: 1.4;
+  }
+  .live-chip .lc-raw { color: var(--fg-dim); font-size: 10.6px; display: block; margin-bottom: 2px; }
+  .live-chip .lc-bad { color: var(--err); text-decoration: line-through; }
+  .live-chip .lc-good { color: var(--en); font-weight: 700; }
+  .live-chip .lc-arrow { color: var(--fg-dim); margin: 0 4px; }
+  .live-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .live-stat-pill {
+    font-size: 11.8px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    color: var(--fg-muted);
+    font-family: var(--mono);
+  }
+  .live-stat-pill strong { color: var(--fg); }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    backdrop-filter: blur(12px);
+  }
+  .lat-bar-row { margin-bottom: 14px; }
+  .lat-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .bar-bg {
+    height: 16px;
+    background: var(--bg-soft);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 0.9s cubic-bezier(.22,.85,.3,1);
+  }
+  .bar-fill.visible { transform: scaleX(1); }
+  .bar-fill.old { background: linear-gradient(90deg, #f43f5e, #fb923c); }
+  .bar-fill.new { background: linear-gradient(90deg, #10b981, #38bdf8); }
+  .bar-fill.raw { background: #64748b; }
+  .bar-fill.classic { background: #f59e0b; }
+  .bar-fill.simple { background: #fb7185; }
+  .bar-fill.tk { background: linear-gradient(90deg, #10b981, #38bdf8, #818cf8); }
+
+  /* Charts grid */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 16px;
+  }
+  @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
+  .radar-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .radar-legend {
+    display: flex;
+    gap: 16px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-top: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+  }
+
+  /* Responsive Sticky Comparison Table (Modern Web Guidance) */
+  .filter-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .filter-pill {
+    appearance: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--fg-muted);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .filter-pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #06131f;
+  }
+  .table-wrap {
+    border: 1px solid var(--border-strong);
+    border-radius: 18px;
+    background: var(--bg-card);
+    overflow: auto;
+    max-height: 640px;
+    box-shadow: var(--shadow-lg);
+  }
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+    font-size: 13.5px;
+  }
+  table.cmp thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--bg-card-solid);
+    border-bottom: 2px solid var(--border-strong);
+    padding: 13px 14px;
+    text-align: left;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  table.cmp thead th.col-tk {
+    color: var(--en);
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), rgba(16, 185, 129, 0.07));
+  }
+  table.cmp tbody td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.cmp tbody tr:last-child td { border-bottom: 0; }
+  table.cmp tbody tr.exclusive {
+    background: rgba(56, 189, 248, 0.04);
+  }
+  table.cmp tbody tr:hover {
+    background: var(--bg-soft);
+  }
+  table.cmp td.col-tk {
+    background: rgba(16, 185, 129, 0.055);
+    font-weight: 600;
+  }
+  .feat-name {
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tag-excl {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.24));
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+  }
+  .tag-honest {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: var(--warn-soft);
+    color: var(--warn);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+  }
+  .yes { color: var(--en); font-weight: 800; }
+  .no { color: var(--err); font-weight: 700; }
+  .mid { color: var(--warn); font-weight: 700; }
+
+  /* Honest UniKey Wins Box */
+  .honest-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .honest-item {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  .honest-item > strong { display: block; margin-bottom: 4px; color: var(--warn); }
+  .honest-item span strong { color: var(--fg); font-weight: 700; }
+
+  /* Scroll reveal (opt-in motion, crisp & fast) */
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(.22,.85,.3,1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Footer & Requested 2-line credit */
+  footer {
+    margin-top: 30px;
+    padding: 36px 0 54px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  .credit-card {
+    display: inline-block;
+    padding: 18px 34px;
+    border-radius: 18px;
+    background: var(--bg-card);
+    border: 1px solid rgba(244, 63, 94, 0.32);
+    box-shadow: 0 12px 34px rgba(244, 63, 94, 0.14);
+  }
+  .credit-lines {
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    line-height: 1.65;
+    background: linear-gradient(95deg, #fb7185, #fbbf24, #38bdf8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .credit-meta {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--fg-muted);
+  }
+  .credit-meta a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .credit-meta a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a href="#top" class="brand">
+      <div class="brand-badge" id="navBadge">V</div>
+      <div>
+        <span class="brand-title">TelKey</span><span class="ver-pill">v4.0.0</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="Điều hướng chính">
+      <a href="#arena"><span class="lang-vi">Demo gõ trực tiếp</span><span class="lang-en">Live Arena</span></a>
+      <a href="#live-test"><span class="lang-vi">Test live thật</span><span class="lang-en">Live Test</span></a>
+      <a href="#benchmark"><span class="lang-vi">Benchmark</span><span class="lang-en">Benchmark</span></a>
+      <a href="#matrix"><span class="lang-vi">Tính năng</span><span class="lang-en">Full Matrix</span></a>
+    </nav>
+
+    <div class="top-actions">
+      <button class="btn" id="btnSound" type="button" aria-pressed="false" title="Bật/tắt tiếng phím cơ giả lập">🔇 <span class="lang-vi">Âm phím</span><span class="lang-en">Key SFX</span></button>
+      <button class="btn" id="btnLang" type="button">VIE / ENG</button>
+      <button class="btn" id="btnTheme" type="button" aria-label="Đổi giao diện sáng tối">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="container">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow">
+      ⚡ <span class="lang-vi">TelKey v4.0.0 · 17,849 từ (99.65%) · 1,213 tests PASS · 100% Offline Local</span>
+      <span class="lang-en">TelKey v4.0.0 · 17,849 words (99.65%) · 1,213 tests PASS · 100% Offline Local</span>
+      <span class="lang-en">TelKey v4.0.0 · 642-case Benchmark · 1112 Tests PASS · 100% Offline Local</span>
+    </div>
+
+    <h1>
+      <span class="lang-vi">TelKey giúp gõ song ngữ <span class="grad-text">Việt–Anh mượt mà</span> hơn</span>
+      <span class="lang-en">TelKey makes <span class="grad-text">bilingual Vietnamese–English</span> typing effortless</span>
+    </h1>
+
+    <p class="lead">
+      <span class="lang-vi">Không còn cảnh gõ <code>docs</code> ra <code>dóc</code>, <code>air</code> ra <code>ải</code>, <code>reset</code> ra <code>rết</code>, <code>rests</code> ra <code>rets</code> hay <code>hers</code> ra <code>hé</code>. TelKey kết hợp 118,666 mục từ điển tần suất, ngữ cảnh Bigram, tự sửa cụm từ ghép 2–3 tiếng, bảo vệ hậu tố số nhiều <code>-s</code> và chip nổi <code>[Tab]</code>.</span>
+      <span class="lang-en">No more <code>docs → dóc</code>, <code>air → ải</code>, <code>reset → rết</code>, <code>rests → rets</code>, or <code>hers → hé</code>. TelKey pairs 118,666 frequency entries with bigram context, 2–3 word compound auto-fix, English plural <code>-s</code> protection, and floating <code>[Tab]</code> chips.</span>
+    </p>
+
+    <div class="hero-cta">
+      <a href="#arena" class="btn btn-primary" style="text-decoration:none; padding:10px 18px; font-size:13.5px;">
+        ▶ <span class="lang-vi">Xem Animation Gõ Song Song</span><span class="lang-en">Watch Parallel Typing Demo</span>
+      </a>
+      <button class="instant-pill" id="heroModePill" type="button" aria-label="Chuyển thử chế độ VN / EN">
+        <span class="mode-dot" id="heroModeDot"></span>
+        <span id="heroModeText">VN · Simple Telex</span>
+        <span class="ms-chip" id="heroMsChip">VN</span>
+      </button>
+      <a href="TelKey_Guide.html" class="btn" style="text-decoration:none; padding:10px 14px;">
+        📖 <span class="lang-vi">Mở hướng dẫn</span><span class="lang-en">Open Guide</span>
+      </a>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card good">
+        <div class="kpi-val">87.56<span style="font-size:1rem;color:var(--fg-muted)">/100</span></div>
+        <div class="kpi-delta">+8.25 <span class="lang-vi">điểm so với cấu hình gốc</span><span class="lang-en">pts vs baseline config</span></div>
+        <div class="kpi-lbl"><span class="lang-vi">Điểm tổng hợp 642 case (v4.0.0)</span><span class="lang-en">Score across 642 real cases (v4.0.0)</span></div>
+      </div>
+      <div class="kpi-card good">
+        <div class="kpi-val">40/40</div>
+        <div class="kpi-delta">100% <span class="lang-vi">tiếng Việt thuần</span><span class="lang-en">Core VN accuracy</span></div>
+        <div class="kpi-lbl"><span class="lang-vi">Tăng từ 37/40 (v2.10) · EN 95.9%</span><span class="lang-en">Up from 37/40 (v2.10) · EN 95.9%</span></div>
+      </div>
+      <div class="kpi-card rose">
+        <div class="kpi-val">−57%</div>
+        <div class="kpi-delta">49 → 21 <span class="lang-vi">lần sửa</span><span class="lang-en">corrections</span></div>
+        <div class="kpi-lbl"><span class="lang-vi">Giảm số lần phải gõ sửa tay</span><span class="lang-en">Fewer manual corrections needed</span></div>
+      </div>
+      <div class="kpi-card violet">
+        <div class="kpi-val">46/54</div>
+        <div class="kpi-delta">85.2% vs 25.9% (14/54)</div>
+        <div class="kpi-lbl"><span class="lang-vi">Test gõ live Win32 (tham chiếu 4.6 RC2)</span><span class="lang-en">Live Win32 SendInput (ref. 4.6 RC2)</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">39 / 193 MB</div>
+        <div class="kpi-delta">Khay 39–52 · UI 193.4 MB</div>
+        <div class="kpi-lbl"><span class="lang-vi">RAM thực tế (tham chiếu: 14.9 WS / 3.0 Priv)</span><span class="lang-en">Live RAM (ref.: 14.9 WS / 3.0 Priv)</span></div>
+      </div>
+      <div class="kpi-card violet">
+        <div class="kpi-val">124</div>
+        <div class="kpi-delta">18/19 <span class="lang-vi">lỗi EN có [Tab]</span><span class="lang-en">EN misses have [Tab]</span></div>
+        <div class="kpi-lbl"><span class="lang-vi">Preset chip <code>[Tab]</code> song ngữ</span><span class="lang-en">Bilingual <code>[Tab]</code> presets</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE PARALLEL TYPING ARENA -->
+  <section id="arena">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker"><span class="lang-vi">Mô phỏng gõ phím trực tiếp</span><span class="lang-en">Live Keystroke Arena</span></div>
+        <h2><span class="lang-vi">Mô phỏng gõ song song: Telex truyền thống &amp; TelKey v4.0.0</span><span class="lang-en">Side-by-Side Simulation: Classic Telex &amp; TelKey v4.0.0</span></h2>
+        <p><span class="lang-vi">Chọn từng kịch bản hoặc bấm <strong>Tự chạy tất cả</strong> để xem cùng một chuỗi phím cho ra kết quả khác biệt thế nào — đồng bộ mượt với bàn phím cơ ảo bên dưới.</span><span class="lang-en">Pick any scenario or hit <strong>Auto-Tour</strong> to watch the exact same keystrokes diverge in real time — synced to the virtual mechanical keyboard below.</span></p>
+      </div>
+    </div>
+
+    <div class="arena-shell">
+      <div class="scenario-bar" role="tablist" aria-label="Kịch bản demo" id="scenarioTabs"></div>
+
+      <div class="controls-row">
+        <div class="ctrl-group">
+          <button class="btn btn-primary" id="btnPlayPause" type="button">⏸ <span class="lang-vi">Tạm dừng</span><span class="lang-en">Pause</span></button>
+          <button class="btn" id="btnReplay" type="button">↻ <span class="lang-vi">Gõ lại</span><span class="lang-en">Replay</span></button>
+          <button class="btn" id="btnTour" type="button" aria-pressed="true">🔁 <span class="lang-vi">Tự chuyển bài: Bật</span><span class="lang-en">Auto-Tour: On</span></button>
+        </div>
+        <div class="ctrl-group">
+          <span class="speed-label">
+            <span class="lang-vi">Tốc độ</span><span class="lang-en">Speed</span>
+            <span class="speed-seg" id="speedSeg">
+              <button type="button" data-speed="0.65">0.7×</button>
+              <button type="button" data-speed="1" class="active">1×</button>
+              <button type="button" data-speed="1.75">1.8×</button>
+            </span>
+          </span>
+        </div>
+      </div>
+
+      <div class="raw-stream">
+        <strong>⌨ <span class="lang-vi">Chuỗi phím gõ:</span><span class="lang-en">Keystrokes:</span></strong>
+        <span class="raw-keys" id="rawKeysPreview"></span>
+      </div>
+
+      <div class="panes">
+        <!-- UniKey Pane -->
+        <div class="pane unikey">
+          <div class="pane-head">
+            <div class="pane-title">
+              <span class="win-dots"><span></span><span></span><span></span></span>
+              <span id="uniPaneTitle">UniKey 4.6 RC2 (Simple Telex)</span>
+            </div>
+            <span class="pane-badge" id="uniErrBadge">0 lỗi</span>
+          </div>
+          <div class="pane-body">
+            <span class="typed-text" id="uniOutput"></span><span class="caret" aria-hidden="true"></span>
+          </div>
+          <div class="pane-foot">
+            <span id="uniNote">—</span>
+            <span style="font-family:var(--mono);font-size:11px;">No Corpus · No Bigram · No Compound</span>
+          </div>
+        </div>
+
+        <!-- TelKey Pane -->
+        <div class="pane telkey">
+          <div class="pane-head">
+            <div class="pane-title">
+              <span class="win-dots"><span></span><span></span><span></span></span>
+              <span>TelKey v4.0.0 (Smart Telex)</span>
+            </div>
+            <span class="pane-badge" id="tkErrBadge">0 lỗi · Đang bảo vệ</span>
+          </div>
+          <div class="pane-body">
+            <span class="typed-text" id="tkOutput"></span><span class="caret" aria-hidden="true"></span>
+            <div class="tab-chip-float" id="tabChipFloat">
+              <span id="tabChipFrom">rốt</span>
+              <span style="color:var(--fg-muted)">⇄</span>
+              <span style="color:var(--en)" id="tabChipTo">roots</span>
+              <kbd>Tab</kbd>
+            </div>
+          </div>
+          <div class="pane-foot">
+            <span id="tkNote">—</span>
+            <span style="font-family:var(--mono);font-size:11px;color:var(--en);" id="tkEngineTag">Engine: Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="arena-status">
+        <div id="scenarioInsight"></div>
+        <div style="font-family:var(--mono);font-size:12px;color:var(--fg-muted);" id="stepCounter">0 / 0</div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <!-- Virtual Mechanical Keyboard -->
+      <div class="kbd-wrap" aria-hidden="true">
+        <div class="kbd" id="virtualKbd"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REAL LIVE WIN32 SENDINPUT TEST -->
+  <section id="live-test" class="reveal">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker"><span class="lang-vi">Kiểm chứng gõ live thật · Win32 SendInput · 29/12/2026</span><span class="lang-en">Real Live Win32 SendInput Test · Dec 29, 2026</span></div>
+        <h2><span class="lang-vi">Đo chuẩn kỹ thuật trên máy thật (tham chiếu UniKeyNT.exe 4.6 RC2)</span><span class="lang-en">Live Technical Reference on Real Windows (ref. UniKeyNT.exe 4.6 RC2)</span></h2>
+        <p><span class="lang-vi">Chạy lần lượt (không bật song song hook) <strong>54 từ &amp; câu thực tế</strong> bằng phím thật <code>SendInput</code> vào ô nhập WinForms với đúng file <code>UniKeyNT.exe</code> (Build <code>230919</code>, <code>InputMethod=5</code> Simple Telex) và <code>TelKey.exe v4.0.0</code> đang cài trên máy.</span><span class="lang-en">Sequential live runs (zero conflicting hooks) typing <strong>54 real words &amp; sentences</strong> via Win32 <code>SendInput</code> into a WinForms TextBox against the actual <code>UniKeyNT.exe</code> (Build <code>230919</code>, <code>InputMethod=5</code> Simple Telex) and live <code>TelKey.exe v4.0.0</code>.</span></p>
+      </div>
+    </div>
+
+    <div class="latency-grid">
+      <div class="card">
+        <div class="lat-bar-row">
+          <div class="lat-label">
+            <span>UniKeyNT.exe 4.6 RC2 (Build 230919, live)</span>
+            <span style="font-family:var(--mono);color:var(--err);">14 / 54 (25.9%)</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill old" style="width:25.9%;"></div></div>
+        </div>
+        <div class="lat-bar-row" style="margin-bottom:8px;">
+          <div class="lat-label">
+            <span><strong>TelKey.exe v4.0.0 (live hook + context)</strong></span>
+            <span style="font-family:var(--mono);color:var(--en);">46 / 54 (85.2%)</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill new" style="width:85.2%;"></div></div>
+        </div>
+        <div class="live-meta-row">
+          <span class="live-stat-pill">UniKey RAM: <strong>14.9 WS / 3.0 Priv MB</strong></span>
+          <span class="live-stat-pill">UniKey Start: <strong>502 ms</strong></span>
+          <span class="live-stat-pill">TelKey Exe: <strong>1.30 MB</strong> vs <strong>2.41 MB</strong></span>
+          <span class="live-stat-pill">Plural <code>-s</code> &amp; Pattern: <strong>20/23</strong> vs <strong>12/23</strong></span>
+        </div>
+        <p style="margin:12px 0 0;font-size:12.4px;color:var(--fg-muted);">
+          <span class="lang-vi">⚖ <strong>Ghi chú:</strong> <code>UniKeyNT.exe</code> (Phạm Kim Long — <code>unikey.org</code>) là bộ gõ C++ thuần nên RAM nhẹ hơn rõ rệt — hai sản phẩm hướng tới scope khác nhau.</span>
+          <span class="lang-en">⚖ <strong>Note:</strong> <code>UniKeyNT.exe</code> (Phạm Kim Long — <code>unikey.org</code>) is native C++ so it uses significantly less RAM — both tools target different scopes.</span>
+        </p>
+      </div>
+
+      <div class="card">
+        <div style="font-size:12px;font-weight:700;color:var(--fg-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">
+          <span class="lang-vi">12 khác biệt gõ thực tế ghi nhận trực tiếp</span><span class="lang-en">12 Real Live Output Differences</span>
+        </div>
+        <div class="live-diff-grid">
+          <div class="live-chip"><span class="lc-raw">rest</span><span class="lc-bad">rét</span><span class="lc-arrow">→</span><span class="lc-good">rest</span></div>
+          <div class="live-chip"><span class="lc-raw">reset</span><span class="lc-bad">rết</span><span class="lc-arrow">→</span><span class="lc-good">reset</span></div>
+          <div class="live-chip"><span class="lc-raw">rests</span><span class="lc-bad">rets</span><span class="lc-arrow">→</span><span class="lc-good">rests</span></div>
+          <div class="live-chip"><span class="lc-raw">hers</span><span class="lc-bad">hé</span><span class="lc-arrow">→</span><span class="lc-good">hers</span></div>
+          <div class="live-chip"><span class="lc-raw">rusts</span><span class="lc-bad">ruts</span><span class="lc-arrow">→</span><span class="lc-good">rusts</span></div>
+          <div class="live-chip"><span class="lc-raw">saw</span><span class="lc-bad">să</span><span class="lc-arrow">→</span><span class="lc-good">saw</span></div>
+          <div class="live-chip"><span class="lc-raw">docs</span><span class="lc-bad">dóc</span><span class="lc-arrow">→</span><span class="lc-good">docs</span></div>
+          <div class="live-chip"><span class="lc-raw">test (in sentence)</span><span class="lc-bad">tét</span><span class="lc-arrow">→</span><span class="lc-good">test</span></div>
+          <div class="live-chip"><span class="lc-raw">air trên Đà Lạt</span><span class="lc-bad">ải</span><span class="lc-arrow">→</span><span class="lc-good">air</span></div>
+          <div class="live-chip"><span class="lc-raw">giao dienj</span><span class="lc-bad">giao dienj</span><span class="lc-arrow">→</span><span class="lc-good">giao diện</span></div>
+          <div class="live-chip"><span class="lc-raw">trair nghiemj</span><span class="lc-bad">trải nghiemj</span><span class="lc-arrow">→</span><span class="lc-good">trải nghiệm</span></div>
+          <div class="live-chip"><span class="lc-raw">jif / fari</span><span class="lc-bad">jif / fari</span><span class="lc-arrow">→</span><span class="lc-good">jì / fải</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENCHMARK VISUALIZATION -->
+  <section id="benchmark" class="reveal">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker"><span class="lang-vi">Số liệu thật · 642 trường hợp kiểm tra</span><span class="lang-en">Real Data · 642 Test Cases</span></div>
+        <h2><span class="lang-vi">Biểu đồ đo chuẩn kỹ thuật (642 trường hợp kiểm tra)</span><span class="lang-en">Technical Benchmark Scores (642 Test Cases)</span></h2>
+        <p><span class="lang-vi">So sánh trực tiếp trên bộ máy thật của TelKey với chế độ Simple Telex mặc định (bật kiểm tra chính tả &amp; tự khôi phục từ tiếng Anh) của UniKey 4.6 RC2. <span title="Chi tiết kỹ thuật: đo trên lõi production TelKey đối chiếu cấu hình Registry UniKey 4.6 RC2 (InputMethod=5, SpellCheckEnabled=1, AutoNonVnRestore=1)." aria-label="Chi tiết kỹ thuật" style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--border);font-size:11px;font-weight:700;color:var(--fg-dim);cursor:help;vertical-align:middle;">i</span></span><span class="lang-en">Measured directly on the real TelKey engine vs UniKey 4.6 RC2's default Simple Telex settings (with spell-check and auto-restore enabled). <span title="Technical detail: measured on TelKey production engine classes vs UniKey 4.6 RC2 Registry configuration (InputMethod=5, SpellCheckEnabled=1, AutoNonVnRestore=1)." aria-label="Technical detail" style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--border);font-size:11px;font-weight:700;color:var(--fg-dim);cursor:help;vertical-align:middle;">i</span></span></p>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="card">
+        <h3 style="margin:0 0 14px;font-size:1rem;"><span class="lang-vi">Điểm tổng hợp (/100)</span><span class="lang-en">Overall Score (/100)</span></h3>
+        <div class="lat-bar-row">
+          <div class="lat-label"><span style="color:var(--en);font-weight:700;">TelKey v4.0.0 (UserCfg)</span><span style="font-family:var(--mono);color:var(--en);font-weight:700;">87.56 (+8.25)</span></div>
+          <div class="bar-bg"><div class="bar-fill tk" style="width:87.56%;"></div></div>
+        </div>
+        <div class="lat-bar-row">
+          <div class="lat-label"><span style="color:var(--accent);font-weight:700;">TelKey v4.0.0 (Default)</span><span style="font-family:var(--mono);color:var(--accent);font-weight:700;">87.46 (+0.70 vs v2.10)</span></div>
+          <div class="bar-bg"><div class="bar-fill tk" style="width:87.46%;"></div></div>
+        </div>
+        <div class="lat-bar-row">
+          <div class="lat-label"><span style="color:var(--fg-dim);">UniKey-Simple (4.6 RC2)</span><span style="font-family:var(--mono);color:var(--err);">79.31</span></div>
+          <div class="bar-bg"><div class="bar-fill simple" style="width:79.31%;"></div></div>
+        </div>
+        <div class="lat-bar-row">
+          <div class="lat-label"><span style="color:var(--fg-dim);">UniKey-Classic (SC+AR)</span><span style="font-family:var(--mono);color:var(--fg-dim);">79.01</span></div>
+          <div class="bar-bg"><div class="bar-fill raw" style="width:79.01%;"></div></div>
+        </div>
+        <div class="lat-bar-row">
+          <div class="lat-label"><span style="color:var(--fg-dim);">UniKey-Raw (NoSpell)</span><span style="font-family:var(--mono);color:var(--fg-dim);">78.63</span></div>
+          <div class="bar-bg"><div class="bar-fill raw" style="width:78.63%;"></div></div>
+        </div>
+
+        <hr style="border:0;border-top:1px solid var(--border);margin:18px 0;">
+        <h3 style="margin:0 0 12px;font-size:1rem;"><span class="lang-vi">Số lần phải sửa tay (càng thấp càng sướng)</span><span class="lang-en">Manual Corrections Needed (lower is better)</span></h3>
+        <div class="lat-bar-row">
+          <div class="lat-label"><span style="color:var(--en);font-weight:700;">TelKey v4.0.0</span><span style="font-family:var(--mono);color:var(--en);font-weight:700;">21 (−57%)</span></div>
+          <div class="bar-bg"><div class="bar-fill new" style="width:30.9%;"></div></div>
+        </div>
+        <div class="lat-bar-row">
+          <div class="lat-label"><span style="color:var(--fg-dim);">UniKey-Simple (4.6 RC2)</span><span style="font-family:var(--mono);color:var(--err);">49</span></div>
+          <div class="bar-bg"><div class="bar-fill simple" style="width:72%;"></div></div>
+        </div>
+        <div class="lat-bar-row" style="margin-bottom:4px;">
+          <div class="lat-label"><span style="color:var(--fg-dim);">UniKey-Raw</span><span style="font-family:var(--mono);color:var(--fg-dim);">68</span></div>
+          <div class="bar-bg"><div class="bar-fill raw" style="width:100%;"></div></div>
+        </div>
+      </div>
+
+      <div class="card radar-box">
+        <h3 style="margin:0 0 8px;font-size:1rem;align-self:flex-start;"><span class="lang-vi">Bản đồ Radar 7 hạng mục (%)</span><span class="lang-en">7-Category Radar Breakdown (%)</span></h3>
+        <svg id="radarSvg" viewBox="0 0 420 340" width="100%" style="max-width:420px;height:auto;" role="img" aria-label="Biểu đồ Radar so sánh 7 hạng mục giữa TelKey v4.0.0 và UniKey 4.6 RC2"></svg>
+        <div class="radar-legend">
+          <span><i class="legend-dot" style="background:#10b981;"></i>TelKey v4.0.0 (UserCfg)</span>
+          <span><i class="legend-dot" style="background:#f43f5e;"></i>UniKey-Simple 4.6 RC2</span>
+        </div>
+        <p style="margin:10px 0 0;font-size:11.5px;color:var(--fg-dim);text-align:center;">
+          <span class="lang-vi">* Đo trực tiếp trên lõi production v4.0.0 (<strong>1,213/1,213 tests PASS</strong> · <code>TinyAI v2</code> <strong>50.6 ns/lookup</strong> · <code>TinyAI v3</code> <strong>1.29 µs/call</strong>). Benchmark song ngữ đối chiếu <strong>17,849 từ / 1,458 mẫu</strong> (7 nhóm test): <strong>TelKey v4.0.0 sai 62 từ (99.65%, 3.47/1k, 2,981 ms)</strong> vs <strong>bộ gõ song ngữ mã nguồn mở sai 82 từ (99.54%, 4.59/1k, 4,756 ms)</strong> — <strong>ít hơn 24.4% lỗi &amp; nhanh hơn 1.60×</strong> (nhóm Tiếng Việt: <strong>99.98% / 4,713 từ</strong>).</span>
+          <span class="lang-en">* Measured directly on v4.0.0 production classes (<strong>1,213/1,213 tests PASS</strong> · <code>TinyAI v2</code> <strong>50.6 ns/lookup</strong> · <code>TinyAI v3</code> <strong>1.29 µs/call</strong>). Head-to-head bilingual benchmark across <strong>17,849 words / 1,458 samples</strong> (7 groups): <strong>TelKey v4.0.0: 62 wrong (99.65%, 3.47/1k, 2,981 ms)</strong> vs <strong>open-source bilingual IME (ref.): 82 wrong (99.54%, 4.59/1k, 4,756 ms)</strong> — <strong>24.4% fewer errors &amp; 1.60× faster</strong> (Vietnamese corpus: <strong>99.98% / 4,713 words</strong>).</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px;">
+      <h3 style="margin:0 0 10px;font-size:1rem;">
+        <span class="lang-vi">Benchmark song ngữ 17,849 từ (v4.0.0 vs bộ gõ song ngữ mã nguồn mở)</span>
+        <span class="lang-en">17,849-Word Bilingual Benchmark (v4.0.0 vs Open-Source Bilingual IME)</span>
+      </h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Bảng benchmark 8 bộ test song ngữ">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th><span class="lang-vi">Bộ test (số từ)</span><span class="lang-en">Suite (words)</span></th>
+              <th style="text-align:right;">TelKey v4.0.0</th>
+              <th style="text-align:right;"><span class="lang-vi">Tham chiếu mã nguồn mở</span><span class="lang-en">Open-Source IME (ref.)</span></th>
+              <th style="text-align:right;"><span class="lang-vi">Chênh lệch chính xác</span><span class="lang-en">Accuracy Δ</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>vi_standard_spoken</code> (4,713)</td><td style="text-align:right;color:var(--en);font-weight:700;">99.98% (1)</td><td style="text-align:right;">99.92% (4)</td><td style="text-align:right;color:var(--en);">+0.06%</td></tr>
+            <tr><td><code>en_single_words</code> (2,998)</td><td style="text-align:right;color:var(--en);font-weight:700;">99.83% (5)</td><td style="text-align:right;">99.37% (19)</td><td style="text-align:right;color:var(--en);">+0.46%</td></tr>
+            <tr><td><code>hard_cs_stress</code> (336)</td><td style="text-align:right;color:var(--en);font-weight:700;">99.70% (1)</td><td style="text-align:right;">98.81% (4)</td><td style="text-align:right;color:var(--en);">+0.89%</td></tr>
+            <tr><td><code>vsec_real_vi</code> (6,120)</td><td style="text-align:right;color:var(--en);font-weight:700;">99.44% (34)</td><td style="text-align:right;">99.36% (39)</td><td style="text-align:right;color:var(--en);">+0.08%</td></tr>
+            <tr><td><code>community_telex</code> (177)</td><td style="text-align:right;color:var(--en);font-weight:700;">96.05% (7)</td><td style="text-align:right;">92.09% (14)</td><td style="text-align:right;color:var(--en);">+3.96%</td></tr>
+            <tr><td><code>mixed_anh_viet_heldout</code> (1,087)</td><td style="text-align:right;">99.54% (5)</td><td style="text-align:right;">99.91% (1)</td><td style="text-align:right;">−0.37%</td></tr>
+            <tr><td><code>en_sentences</code> (2,418)</td><td style="text-align:right;">99.63% (9)</td><td style="text-align:right;">99.96% (1)</td><td style="text-align:right;">−0.33%</td></tr>
+            <tr class="exclusive"><td><strong>TOTAL (17,849)</strong></td><td style="text-align:right;color:var(--en);"><strong>99.65% (62 lỗi)</strong></td><td style="text-align:right;"><strong>99.54% (82 lỗi)</strong></td><td style="text-align:right;color:var(--en);"><strong>−24.4% lỗi · 1.60× nhanh hơn</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin:10px 0 0;font-size:11.5px;color:var(--fg-dim);line-height:1.55;">
+        <span class="lang-vi">⏱ Tổng thời gian xử lý 17,849 từ (cùng máy thật): <strong>TelKey v4.0.0 = 2,981 ms</strong> vs <strong>Tham chiếu mã nguồn mở = 4,756 ms</strong>.<br>📋 <strong>Phương pháp chuẩn:</strong> <code>1,458</code> mẫu test (câu 2–21 từ, dấu câu, tên riêng, xen Anh–Việt &amp; dữ liệu lỗi đời thực), chạy <strong>1 lượt xác định (deterministic, seed cố định, reset trạng thái sạch sau mỗi câu)</strong> trực tiếp trên engine production Windows 64-bit.<br>💬 <strong>Mẫu câu tiêu biểu:</strong> <em>“tôi vừa deploy server mới lên cloud xong”</em> · <em>“anh cho em xin deadline của Teams với”</em> · <em>“lúc 10:30, bà cụ và ca sĩ gói 25 bộ ấm chén… ở Bình Định”</em>.</span>
+        <span class="lang-en">⏱ Total processing time for 17,849 words (same real PC): <strong>TelKey v4.0.0 = 2,981 ms</strong> vs <strong>Open-Source IME (ref.) = 4,756 ms</strong>.<br>📋 <strong>Methodology:</strong> <code>1,458</code> test samples (2–21 word sentences, punctuation, proper nouns, EN–VI code-switching &amp; real-world error corpora), executed as a <strong>deterministic single pass (fixed seed, clean context reset per item)</strong> directly against the Windows 64-bit production engine.<br>💬 <strong>Representative samples:</strong> <em>“tôi vừa deploy server mới lên cloud xong”</em> · <em>“anh cho em xin deadline của Teams với”</em> · <em>“lúc 10:30, bà cụ và ca sĩ gói 25 bộ ấm chén… ở Bình Định”</em>.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- FULL FEATURE COMPARISON MATRIX -->
+  <section id="matrix" class="reveal">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker"><span class="lang-vi">So sánh đầy đủ tính năng</span><span class="lang-en">Full Feature Matrix</span></div>
+        <h2><span class="lang-vi">Đối chiếu tính năng kỹ thuật (Simple Telex &amp; song ngữ)</span><span class="lang-en">Technical Feature Overview (Simple Telex &amp; Bilingual)</span></h2>
+        <p><span class="lang-vi">Lọc nhanh để xem các <strong>tính năng chuyên biệt cho gõ song ngữ</strong> trên TelKey, các hạng mục tương đương và những điểm thế mạnh của bộ gõ gốc UniKey 4.6 RC2 (đánh giá khách quan, tôn trọng tác giả gốc).</span><span class="lang-en">Filter to inspect <strong>bilingual-focused features</strong> in TelKey, shared capabilities, and the strengths of baseline UniKey 4.6 RC2.</span></p>
+      </div>
+    </div>
+
+    <div class="filter-pills" id="matrixFilters">
+      <button type="button" class="filter-pill active" data-filter="all"><span class="lang-vi">Tất cả</span><span class="lang-en">All</span></button>
+      <button type="button" class="filter-pill" data-filter="exclusive">⭐ <span class="lang-vi">Chuyên biệt TelKey</span><span class="lang-en">TelKey Bilingual</span></button>
+      <button type="button" class="filter-pill" data-filter="core"><span class="lang-vi">Hiệu năng &amp; UX</span><span class="lang-en">Performance &amp; UX</span></button>
+      <button type="button" class="filter-pill" data-filter="unikey"><span class="lang-vi">Thế mạnh UniKey</span><span class="lang-en">UniKey Strengths</span></button>
+    </div>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh tính năng TelKey và UniKey">
+      <table class="cmp" id="cmpTable">
+        <thead>
+          <tr>
+            <th style="width:30%;"><span class="lang-vi">Tính năng</span><span class="lang-en">Feature</span></th>
+            <th style="width:27%;">UniKey 4.6 RC2</th>
+            <th class="col-tk" style="width:43%;">TelKey v4.0.0</th>
+          </tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+
+    <div class="honest-grid">
+      <div class="honest-item">
+        <strong>⚖ <span class="lang-vi">RAM &amp; kích thước thực tế (đo live trên máy)</span><span class="lang-en">Live RAM &amp; Size (Measured on Real PC)</span></strong>
+        <span class="lang-vi"><code>UniKeyNT.exe</code> C++ thuần (<strong>2.41 MB</strong>) chỉ <strong>14.9 MB WS / 3.0 MB Private</strong> (mở 502 ms). TelKey v4.0.0 (<strong>2.48 MB</strong> .exe, .NET/WPF + corpus 118K): nền khay <strong>~39–52 MB WS / 47–64 MB Private</strong> (nén sâu ~33.2 MB); mở Cài đặt Task Manager <strong>193.4 MB</strong> (CPU 0.1%, Disk 0 MB/s, Net 0 Mbps).</span>
+        <span class="lang-en">Pure C++ <code>UniKeyNT.exe</code> (<strong>2.41 MB</strong>) uses just <strong>14.9 MB WS / 3.0 MB Private</strong> (502 ms startup). TelKey v4.0.0 (<strong>2.48 MB</strong> .exe, .NET/WPF + 118K corpus): tray idle <strong>~39–52 MB WS / 47–64 MB Private</strong> (trimmed ~33.2 MB); Settings open <strong>193.4 MB</strong> (CPU 0.1%, Disk 0 MB/s, Net 0 Mbps).</span>
+      </div>
+      <div class="honest-item">
+        <strong>⚖ <span class="lang-vi">Kiểu gõ cổ điển &amp; chuyển mã</span><span class="lang-en">Legacy Methods &amp; Fonts</span></strong>
+        <span class="lang-vi">UniKey có VNI, VIQR và chuyển mã TCVN3/VNI-Win; TelKey tập trung sâu Simple Telex — có nút chuyển về UniKey 1 chạm trong khay.</span>
+        <span class="lang-en">UniKey includes VNI/VIQR &amp; TCVN3/VNI font conversion; TelKey focuses on deep Simple Telex with a 1-click switch-back button.</span>
+      </div>
+      <div class="honest-item">
+        <strong>⚖ <span class="lang-vi">Nền tảng &amp; độ chín</span><span class="lang-en">Platform &amp; Maturity</span></strong>
+        <span class="lang-vi">UniKey 25+ năm tuổi và có ARM64 native; TelKey hỗ trợ Windows 10/11 (64-bit) với Per-Monitor DPI v2, cài 1 chạm &amp; tự cập nhật kiểm chứng SHA-256.</span>
+        <span class="lang-en">UniKey has 25+ years &amp; native ARM64; TelKey supports Windows 10/11 (64-bit) with Per-Monitor DPI v2, 1-click setup &amp; SHA-256 verified updates.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="credit-card">
+      <div class="credit-lines">
+        made with love from Hugo <span style="-webkit-text-fill-color:initial;color:#fb7185;">💖</span><br>
+        Xmas 2026
+      </div>
+    </div>
+    <div class="credit-meta">
+      © 2026 <strong>HugoNguyenAn</strong> · TelKey™ <strong>v4.0.0</strong> (<a href="https://github.com/HugoNguyenAn/TelKey/blob/main/LICENSE.txt">Freeware EULA — All Rights Reserved</a>) ·
+      <a href="TelKey_Guide.html"><span class="lang-vi">Hướng dẫn (HTML)</span><span class="lang-en">User Guide</span></a> ·
+      <a href="https://github.com/HugoNguyenAn/TelKey/releases/latest">GitHub Releases</a> ·
+      <a href="https://github.com/HugoNguyenAn/TelKey/issues/new?template=fake-site-report.yml"><span class="lang-vi">Báo giả mạo</span><span class="lang-en">Report Fake Site</span></a> ·
+      <a href="https://github.com/HugoNguyenAn/TelKey/blob/main/docs/FAKE_SITE_PROTOCOL.md"><span class="lang-vi">Chính chủ GitHub</span><span class="lang-en">GitHub-Only Warning</span></a> ·
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfDXeFNISxD6xQRvgOCSa7WI3XZI6mOh6XFr5U9irfyv3cuYg/viewform"><span class="lang-vi">Góp ý</span><span class="lang-en">Feedback</span></a> ·
+      <a href="https://ko-fi.com/hugonguyenan">Ko-fi</a> ·
+      <span class="lang-vi">100% offline · Zero external CDN</span>
+      <span class="lang-en">100% offline · Zero external CDN</span><br>
+      <span class="lang-vi" style="font-size:11px;opacity:0.85;">Ghi nhận &amp; tôn trọng: UniKey là phần mềm gốc của tác giả Phạm Kim Long (<code>unikey.org</code>). Dữ liệu mở gồm SymSpell (MIT), SCOWL/Hunspell, enwiki (MIT), Viet74K &amp; vietnamese-namedb (MIT), OpenSubtitles (CC BY-SA 4.0). TelKey hoàn toàn độc lập và không liên kết thương hiệu với bất kỳ bộ gõ nào khác.</span>
+      <span class="lang-en" style="font-size:11px;opacity:0.85;">Attribution: UniKey is the original work of Phạm Kim Long (<code>unikey.org</code>). TelKey is unaffiliated; benchmarks are strictly reproducible technical references for bilingual typing on the same PC.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  "use strict";
+
+  // ── 1. Theme & Language ──────────────────────────────────────────────
+  const root = document.documentElement;
+  const btnTheme = document.getElementById("btnTheme");
+  const btnLang = document.getElementById("btnLang");
+
+  function syncThemeIcon() {
+    btnTheme.textContent = root.getAttribute("data-theme") === "light" ? "🌙" : "☀️";
+  }
+  btnTheme.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("telkey_showcase_theme", next); } catch (e) {}
+    syncThemeIcon();
+    drawRadar();
+  });
+  btnLang.addEventListener("click", () => {
+    document.body.classList.toggle("en");
+    try { localStorage.setItem("telkey_showcase_lang", document.body.classList.contains("en") ? "en" : "vi"); } catch (e) {}
+    renderScenarioTabs();
+    renderMatrix(currentMatrixFilter);
+    updateScenarioCopy();
+    updateHeroModeUi();
+    updateDemoTrayUi();
+  });
+  try {
+    const st = localStorage.getItem("telkey_showcase_theme");
+    if (st === "light" || st === "dark") root.setAttribute("data-theme", st);
+    const sl = localStorage.getItem("telkey_showcase_lang");
+    if (sl === "en") document.body.classList.add("en");
+  } catch (e) {}
+  syncThemeIcon();
+
+  const isEn = () => document.body.classList.contains("en");
+  const t = (vi, en) => (isEn() ? en : vi);
+
+  // ── 2. Instant 0ms Toggle Interactive Pills ──────────────────────────
+  let demoVn = true;
+  function updateHeroModeUi() {
+    const dot = document.getElementById("heroModeDot");
+    const txt = document.getElementById("heroModeText");
+    const badge = document.getElementById("navBadge");
+    dot.classList.toggle("en", !demoVn);
+    badge.classList.toggle("en-mode", !demoVn);
+    badge.textContent = demoVn ? "V" : "E";
+    txt.textContent = demoVn ? "VN · Simple Telex" : "EN · English";
+  }
+  function updateDemoTrayUi() { /* replaced by real live benchmark section */ }
+  function toggleInstantMode() {
+    demoVn = !demoVn;
+    updateHeroModeUi();
+    document.getElementById("heroMsChip").textContent = demoVn ? "VN" : "EN";
+    playKeySound("space");
+  }
+  document.getElementById("heroModePill").addEventListener("click", toggleInstantMode);
+  updateHeroModeUi();
+
+  // ── 3. Optional Subtle Web Audio Key Click ───────────────────────────
+  let soundOn = false;
+  let audioCtx = null;
+  const btnSound = document.getElementById("btnSound");
+  btnSound.addEventListener("click", () => {
+    soundOn = !soundOn;
+    btnSound.setAttribute("aria-pressed", String(soundOn));
+    btnSound.innerHTML = (soundOn ? "🔊 " : "🔇 ") + (isEn() ? "Key SFX" : "Âm phím");
+    if (soundOn && !audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+  });
+  function playKeySound(kind) {
+    if (!soundOn || !audioCtx) return;
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(kind === "tab" ? 520 : kind === "space" ? 180 : kind === "bs" ? 260 : 320 + Math.random() * 60, now);
+    osc.frequency.exponentialRampToValueAtTime(90, now + 0.035);
+    gain.gain.setValueAtTime(0.055, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.038);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.04);
+  }
+
+  // ── 4. Virtual Mechanical Keyboard ───────────────────────────────────
+  const kbdRows = [
+    ["1","2","3","4","5","6","7","8","9","0",{k:"Backspace",l:"⌫",cls:"w2"}],
+    [{k:"Tab",l:"Tab",cls:"w15"},"Q","W","E","R","T","Y","U","I","O","P"],
+    [{k:"Caps",l:"Caps",cls:"w175"},"A","S","D","F","G","H","J","K","L",{k:"Enter",l:"↵",cls:"w2"}],
+    [{k:"Shift",l:"⇧",cls:"w225"},"Z","X","C","V","B","N","M",",",".","/"],
+    [{k:"Ctrl",l:"Ctrl",cls:"w15"},{k:"Alt",l:"Alt",cls:"w15"},{k:" ",l:"Space",cls:"space"},{k:"AltR",l:"Alt",cls:"w15"},{k:"CtrlR",l:"Ctrl",cls:"w15"}]
+  ];
+  const keyEls = new Map();
+  const kbdEl = document.getElementById("virtualKbd");
+  kbdRows.forEach(row => {
+    const rowEl = document.createElement("div");
+    rowEl.className = "kbd-row";
+    row.forEach(item => {
+      const obj = typeof item === "string" ? { k: item, l: item, cls: "" } : item;
+      const el = document.createElement("div");
+      el.className = "key" + (obj.cls ? " " + obj.cls : "");
+      el.textContent = obj.l;
+      el.dataset.key = obj.k.toUpperCase();
+      keyEls.set(obj.k.toUpperCase(), el);
+      rowEl.appendChild(el);
+    });
+    kbdEl.appendChild(rowEl);
+  });
+
+  function pulseKey(rawKey, styleKind) {
+    const norm = rawKey === " " ? " " : rawKey === "TAB" ? "TAB" : rawKey === "BACKSPACE" ? "BACKSPACE" : rawKey.toUpperCase();
+    const el = keyEls.get(norm);
+    if (!el) return;
+    const glow = styleKind === "tab" ? "tab-glow" : styleKind === "bs" ? "bs-glow" : styleKind === "space" ? "space-glow" : "";
+    el.classList.add("pressed");
+    if (glow) el.classList.add(glow);
+    clearTimeout(el._tmr);
+    el._tmr = setTimeout(() => {
+      el.classList.remove("pressed", "tab-glow", "bs-glow", "space-glow");
+    }, styleKind === "tab" ? 260 : 120);
+  }
+
+  // ── 5. Scenarios (6 real, honest comparisons) ────────────────────────
+  const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const span = (cls, txt) => `<span class="${cls}">${esc(txt)}</span>`;
+
+  // Each step: { k, u, t, ue?, te?, chip?, eng?, noteU?, noteT?, style?, wait? }
+  function buildWordSteps(raw, uFrames, tFrames, opts) {
+    const steps = [];
+    for (let i = 0; i < raw.length; i++) {
+      const ch = raw[i];
+      steps.push({
+        k: ch,
+        u: uFrames[Math.min(i, uFrames.length - 1)],
+        t: tFrames[Math.min(i, tFrames.length - 1)],
+        style: ch === " " ? "space" : "char"
+      });
+    }
+    if (opts && opts.post) opts.post.forEach(p => steps.push(p));
+    return steps;
+  }
+
+  function makeScenarioFrames(segments) {
+    const frames = [];
+    let uDone = "";
+    let tDone = "";
+    let uErr = 0;
+    let tErr = 0;
+    segments.forEach(seg => {
+      if (seg.type === "word") {
+        const raw = seg.raw;
+        const uSeq = seg.uSeq;
+        const tSeq = seg.tSeq;
+        for (let i = 0; i < raw.length; i++) {
+          const ch = raw[i];
+          const uCur = uSeq ? uSeq[Math.min(i, uSeq.length - 1)] : raw.slice(0, i + 1);
+          const tCur = tSeq ? tSeq[Math.min(i, tSeq.length - 1)] : raw.slice(0, i + 1);
+          frames.push({
+            k: ch,
+            uHtml: uDone + (seg.uFlicker && i === 0 ? span("tok-flicker", uCur) : esc(uCur)),
+            tHtml: tDone + esc(tCur),
+            uErr,
+            tErr,
+            eng: seg.eng || "Simple Telex",
+            style: "char"
+          });
+        }
+        const uWord = seg.uCls ? span(seg.uCls, seg.uFinal) : esc(seg.uFinal);
+        const tWord = seg.tCls ? span(seg.tCls, seg.tFinal) : esc(seg.tFinal);
+        if (seg.uIsErr) uErr += 1;
+        if (seg.tIsErr) tErr += 1;
+        if (seg.space !== false) {
+          frames.push({
+            k: " ",
+            uHtml: uDone + uWord + " ",
+            tHtml: tDone + tWord + " ",
+            uErr,
+            tErr,
+            eng: seg.eng || "Simple Telex",
+            chip: seg.chipBefore || null,
+            style: "space",
+            wait: seg.pauseAfter || 160
+          });
+          if (seg.tabSwap) {
+            frames.push({
+              k: "TAB",
+              uHtml: uDone + uWord + " ",
+              tHtml: tDone + span("tok-chip", seg.tabSwap.to) + " ",
+              uErr,
+              tErr,
+              eng: "[Tab] Chip → habits.json",
+              chip: { from: seg.tabSwap.from, to: seg.tabSwap.to, show: true },
+              style: "tab",
+              wait: 650
+            });
+            tDone += span("tok-chip", seg.tabSwap.to) + " ";
+          } else {
+            tDone += tWord + " ";
+          }
+          uDone += uWord + " ";
+        } else {
+          uDone += uWord;
+          tDone += tWord;
+        }
+      } else if (seg.type === "compound") {
+        // Show two words typed raw/partial then auto-corrected on space!
+        const r = seg.raw;
+        for (let i = 0; i < r.length; i++) {
+          const ch = r[i];
+          const uCur = seg.uPartial ? seg.uPartial[i] : r.slice(0, i + 1);
+          const tCur = seg.tPartial ? seg.tPartial[i] : r.slice(0, i + 1);
+          frames.push({
+            k: ch,
+            uHtml: uDone + esc(uCur),
+            tHtml: tDone + esc(tCur),
+            uErr,
+            tErr,
+            eng: ch === " " ? "CompoundCheck..." : "Simple Telex",
+            style: ch === " " ? "space" : "char"
+          });
+        }
+        uErr += seg.uErrAdd || 1;
+        frames.push({
+          k: " ",
+          uHtml: uDone + span("tok-err", seg.uFinal) + " ",
+          tHtml: tDone + span("tok-fix", seg.tFinal) + " ",
+          uErr,
+          tErr,
+          eng: "Compound2 Auto-Fix ✓",
+          style: "space",
+          wait: 480
+        });
+        uDone += span("tok-err", seg.uFinal) + " ";
+        tDone += span("tok-fix", seg.tFinal) + " ";
+      } else if (seg.type === "undoDemo") {
+        frames.push({
+          k: "BACKSPACE",
+          uHtml: uDone,
+          tHtml: tDone + span("tok-flicker", seg.undone),
+          uErr,
+          tErr,
+          eng: "1-Key Backspace Undo ↺",
+          style: "bs",
+          wait: 520
+        });
+        frames.push({
+          k: " ",
+          uHtml: uDone,
+          tHtml: tDone,
+          uErr,
+          tErr,
+          eng: "Compound2 Restored ✓",
+          style: "space",
+          wait: 220
+        });
+      }
+    });
+    return frames;
+  }
+
+  const scenarios = [
+    {
+      id: "bilingual",
+      labelVi: "1. Song ngữ docs/test",
+      labelEn: "1. Bilingual docs/test",
+      raw: "anh guwir docs cho team QA test sowsm nha",
+      uniTitle: "UniKey 4.6 RC2 (Simple Telex)",
+      uniNoteVi: "Biến docs → dóc dù bật SpellCheck + AutoRestore",
+      uniNoteEn: "Turns docs → dóc even with SpellCheck + AutoRestore",
+      tkNoteVi: "Corpus EN (37,327 từ) giữ sạch docs, team, QA, test",
+      tkNoteEn: "EN Corpus (37,327 words) protects docs, team, QA, test",
+      insightVi: "🎯 <strong>Thực tế 40/40 câu song ngữ:</strong> TelKey không làm sai bất kỳ từ tiếng Anh nào trong câu Việt–Anh.",
+      insightEn: "🎯 <strong>40/40 Bilingual Sentences:</strong> TelKey makes zero errors across 262 mixed EN/VI words.",
+      frames: makeScenarioFrames([
+        { type:"word", raw:"anh", uFinal:"anh", tFinal:"anh", eng:"VN Corpus" },
+        { type:"word", raw:"guwir", uSeq:["g","gu","guw","guwi","gửi"], tSeq:["g","gu","guw","guwi","gửi"], uFinal:"gửi", tFinal:"gửi", eng:"Simple Telex" },
+        { type:"word", raw:"docs", uSeq:["d","do","doc","dóc"], tSeq:["d","do","doc","docs"], uFinal:"dóc", tFinal:"docs", uCls:"tok-err", tCls:"tok-ok", uIsErr:true, eng:"EN Corpus Shield ✓", pauseAfter:340 },
+        { type:"word", raw:"cho", uFinal:"cho", tFinal:"cho", eng:"VN Corpus" },
+        { type:"word", raw:"team", uFinal:"team", tFinal:"team", eng:"EN Corpus" },
+        { type:"word", raw:"QA", uFinal:"QA", tFinal:"QA", eng:"Acronym" },
+        { type:"word", raw:"test", uFinal:"test", tFinal:"test", eng:"EN Corpus" },
+        { type:"word", raw:"sowsm", uSeq:["s","so","sơ","sơs","sớm"], tSeq:["s","so","sơ","sơs","sớm"], uFinal:"sớm", tFinal:"sớm", eng:"Simple Telex" },
+        { type:"word", raw:"nha", uFinal:"nha", tFinal:"nha", eng:"VN Corpus", space:false }
+      ])
+    },
+    {
+      id: "context",
+      labelVi: "2. Ngữ cảnh air / ải",
+      labelEn: "2. Context air / ải",
+      raw: "air treen DDaf Latj  |  tooi vuwowtj air trong game",
+      uniTitle: "UniKey 4.6 RC2 (No Bigram)",
+      uniNoteVi: "Không hiểu ngữ cảnh → 'air trên Đà Lạt' bị đổi thành 'ải'",
+      uniNoteEn: "No context awareness → 'air' always becomes 'ải'",
+      tkNoteVi: "Bigram VN (72,201 cặp) phân biệt chính xác 'air' vs 'ải'",
+      tkNoteEn: "VN Bigrams (72,201 pairs) separate 'air' vs 'ải' cleanly",
+      insightVi: "🧠 <strong>Cùng chuỗi phím <code>a i r</code>:</strong> gặp ngữ cảnh Việt (<em>vượt ... trong game</em>) → <code>ải</code>; ngữ cảnh chung (<em>... trên Đà Lạt</em>) → <code>air</code>.",
+      insightEn: "🧠 <strong>Same <code>a i r</code> keystrokes:</strong> Vietnamese game context → <code>ải</code>; general context → keeps <code>air</code>.",
+      frames: makeScenarioFrames([
+        { type:"word", raw:"air", uSeq:["a","ai","ải"], tSeq:["a","ai","air"], uFinal:"ải", tFinal:"air", uCls:"tok-err", tCls:"tok-ok", uIsErr:true, eng:"Context EN ✓", pauseAfter:320 },
+        { type:"word", raw:"treen", uSeq:["t","tr","tre","tree","trên"], tSeq:["t","tr","tre","tree","trên"], uFinal:"trên", tFinal:"trên", eng:"Simple Telex" },
+        { type:"word", raw:"DDaf", uSeq:["D","Đ","Đa","Đà"], tSeq:["D","Đ","Đa","Đà"], uFinal:"Đà", tFinal:"Đà", eng:"Proper Noun" },
+        { type:"word", raw:"Latj", uSeq:["L","La","Lat","Lạt"], tSeq:["L","La","Lat","Lạt"], uFinal:"Lạt", tFinal:"Lạt", eng:"Proper Noun" },
+        { type:"word", raw:"|", uFinal:"|", tFinal:"|", eng:"Separator", pauseAfter:260 },
+        { type:"word", raw:"tooi", uSeq:["t","to","tô","tôi"], tSeq:["t","to","tô","tôi"], uFinal:"tôi", tFinal:"tôi", eng:"Simple Telex" },
+        { type:"word", raw:"vuwowtj", uSeq:["v","vu","vư","vươ","vươt","vượt","vượt"], tSeq:["v","vu","vư","vươ","vươt","vượt","vượt"], uFinal:"vượt", tFinal:"vượt", eng:"Bigram Trigger" },
+        { type:"word", raw:"air", uSeq:["a","ai","ải"], tSeq:["a","ai","ải"], uFinal:"ải", tFinal:"ải", tCls:"tok-fix", eng:"Bigram VN → ải ✓", pauseAfter:320 },
+        { type:"word", raw:"trong", uFinal:"trong", tFinal:"trong", eng:"VN Corpus" },
+        { type:"word", raw:"game", uFinal:"game", tFinal:"game", eng:"EN Corpus", space:false }
+      ])
+    },
+    {
+      id: "compound",
+      labelVi: "3. Tự sửa cụm từ ghép",
+      labelEn: "3. Compound Auto-Fix",
+      raw: "trair nghiemj  giao dienj  duwx lieuj",
+      uniTitle: "UniKey 4.6 RC2 (Không tự sửa)",
+      uniNoteVi: "Gõ trượt dấu → kẹt nguyên rác phím, phải xóa gõ lại từ đầu",
+      uniNoteEn: "Missed accents remain raw text — must manually retype",
+      tkNoteVi: "CompoundCorrector tự sửa ngay khi bấm Space + Backspace hoàn tác",
+      tkNoteEn: "CompoundCorrector fixes on Space + 1-key Backspace undo",
+      insightVi: "✨ <strong>Hơn gấp đôi điểm sửa lỗi vặt (14/40 vs 6/40):</strong> tự phát hiện cụm 2–3 tiếng rơi dấu/mũ như <code>trải nghiệm</code>, <code>giao diện</code>, <code>dữ liệu</code>.",
+      insightEn: "✨ <strong>2.3× more compound fixes (14/40 vs 6/40):</strong> rescues missed marks in 2–3 word phrases like <code>trải nghiệm</code>, <code>giao diện</code>, <code>dữ liệu</code>.",
+      frames: makeScenarioFrames([
+        { type:"compound", raw:"trair nghiemj", uPartial:["t","tr","tra","trai","trải","trải ","trải n","trải ng","trải ngh","trải nghi","trải nghie","trải nghiem","trải nghiemj"], tPartial:["t","tr","tra","trai","trải","trải ","trải n","trải ng","trải ngh","trải nghi","trải nghie","trải nghiem","trải nghiemj"], uFinal:"trải nghiemj", tFinal:"trải nghiệm", uErrAdd:1 },
+        { type:"compound", raw:"giao dienj", uPartial:["g","gi","gia","giao","giao ","giao d","giao di","giao die","giao dien","giao dienj"], tPartial:["g","gi","gia","giao","giao ","giao d","giao di","giao die","giao dien","giao dienj"], uFinal:"giao dienj", tFinal:"giao diện", uErrAdd:1 },
+        { type:"compound", raw:"duwx lieuj", uPartial:["d","du","dư","dữ","dữ ","dữ l","dữ li","dữ lie","dữ lieu","dữ lieuj"], tPartial:["d","du","dư","dữ","dữ ","dữ l","dữ li","dữ lie","dữ lieu","dữ lieuj"], uFinal:"duwx lieuj", tFinal:"dữ liệu", uErrAdd:1 }
+      ])
+    },
+    {
+      id: "tabchip",
+      labelVi: "4. Chip nổi [Tab] (124)",
+      labelEn: "4. [Tab] Chip (124)",
+      raw: "mowr xem roots [Tab] theme [Tab] trust [Tab]",
+      uniTitle: "UniKey 4.6 RC2 (Không có [Tab] Chip)",
+      uniNoteVi: "Phải xóa gõ lại hoặc bật/tắt Ctrl+Shift cho từng từ mơ hồ",
+      uniNoteEn: "Must delete & retype or toggle Ctrl+Shift for ambiguous words",
+      tkNoteVi: "Bấm 1 phím [Tab] đổi rốt⇄roots, thêm⇄theme, trút⇄trust & tự nhớ",
+      tkNoteEn: "Press [Tab] once to flip rốt⇄roots, thêm⇄theme, trút⇄trust & learn",
+      insightVi: "💜 <strong>200+ preset [Tab] 2 chiều (v4.0.0):</strong> mọi cặp giao thoa EN ∩ VN-Telex (gồm <code>did⇄đi</code>, <code>ef⇄è</code>, <code>there⇄thể</code>, <code>these⇄thế</code>, <code>chips⇄chíp</code>, <code>bits⇄bít</code>, <code>boost⇄bốt</code>, <code>visa⇄vía</code>, <code>var⇄vả</code>) đều hiện chip nổi 2 chiều — 1 chạm <code>Tab</code> là đổi & lưu vào <code>habits.json</code>.",
+      insightEn: "💜 <strong>200+ 2-way [Tab] presets (v4.0.0):</strong> every EN ∩ VN-Telex collision (including <code>did⇄đi</code>, <code>ef⇄è</code>, <code>there⇄thể</code>, <code>these⇄thế</code>, <code>chips⇄chíp</code>, <code>bits⇄bít</code>, <code>boost⇄bốt</code>, <code>visa⇄vía</code>, <code>var⇄vả</code>) pops a 2-way Fluent chip — tap <code>Tab</code> once to flip and teach <code>habits.json</code>.",
+      frames: makeScenarioFrames([
+        { type:"word", raw:"mowr", uSeq:["m","mo","mơ","mở"], tSeq:["m","mo","mơ","mở"], uFinal:"mở", tFinal:"mở", eng:"Simple Telex" },
+        { type:"word", raw:"xem", uFinal:"xem", tFinal:"xem", eng:"VN Corpus" },
+        { type:"word", raw:"roots", uSeq:["r","ro","rô","rôt","rốt"], tSeq:["r","ro","rô","rôt","rốt"], uFinal:"rốt", tFinal:"rốt", uCls:"tok-err", uIsErr:true, eng:"[Tab] Ready: roots", chipBefore:{ from:"rốt", to:"roots", show:true }, tabSwap:{ from:"rốt", to:"roots" } },
+        { type:"word", raw:"theme", uSeq:["t","th","the","them","thêm"], tSeq:["t","th","the","them","thêm"], uFinal:"thêm", tFinal:"thêm", uCls:"tok-err", uIsErr:true, eng:"[Tab] Ready: theme", chipBefore:{ from:"thêm", to:"theme", show:true }, tabSwap:{ from:"thêm", to:"theme" } },
+        { type:"word", raw:"trust", uSeq:["t","tr","tru","trus","trút"], tSeq:["t","tr","tru","trus","trút"], uFinal:"trút", tFinal:"trút", uCls:"tok-err", uIsErr:true, eng:"[Tab] Ready: trust", chipBefore:{ from:"trút", to:"trust", show:true }, tabSwap:{ from:"trút", to:"trust" } }
+      ])
+    },
+    {
+      id: "wflicker",
+      labelVi: "5. Hết nháy chữ w",
+      labelEn: "5. Zero w-Flicker",
+      raw: "window work web word",
+      uniTitle: "UniKey Classic (W đầu từ → ư)",
+      uniNoteVi: "Nháy 'ư' ở đầu 35/469 từ tiếng Anh bắt đầu bằng w!",
+      uniNoteEn: "Flickers 'ư' on 35/469 English words starting with w!",
+      tkNoteVi: "Mượt tuyệt đối, 0 lần nháy chữ ư khi gõ từ tiếng Anh",
+      tkNoteEn: "Silk-smooth typing with 0 'ư' flickers on English words",
+      insightVi: "⚡ <strong>Không còn khó chịu thị giác:</strong> UniKey Classic chớp <code>ưi → win</code>, <code>ưo → work</code>; TelKey giữ thẳng chữ <code>w</code> mượt mà.",
+      insightEn: "⚡ <strong>Zero visual jitter:</strong> UniKey Classic flashes <code>ưi → win</code>, <code>ưo → work</code>; TelKey stays cleanly on <code>w</code>.",
+      frames: makeScenarioFrames([
+        { type:"word", raw:"window", uSeq:["ư","ưi","win","wind","windo","window"], uFlicker:true, uFinal:"window", tFinal:"window", uCls:"tok-flicker", tCls:"tok-ok", uIsErr:true, eng:"Zero Flicker ✓" },
+        { type:"word", raw:"work", uSeq:["ư","ưo","wor","work"], uFlicker:true, uFinal:"work", tFinal:"work", uCls:"tok-flicker", tCls:"tok-ok", uIsErr:true, eng:"Zero Flicker ✓" },
+        { type:"word", raw:"web", uSeq:["ư","ưe","web"], uFlicker:true, uFinal:"web", tFinal:"web", uCls:"tok-flicker", tCls:"tok-ok", uIsErr:true, eng:"Zero Flicker ✓" },
+        { type:"word", raw:"word", uSeq:["ư","ưo","wor","word"], uFlicker:true, uFinal:"word", tFinal:"word", uCls:"tok-flicker", tCls:"tok-ok", uIsErr:true, eng:"Zero Flicker ✓", space:false }
+      ])
+    },
+    {
+      id: "slang",
+      labelVi: "6. Chat Slang & reset",
+      labelEn: "6. Slang z/j/f & reset",
+      raw: "zaayj hoom nay fari reset docs sowsm",
+      uniTitle: "UniKey 4.6 RC2 (Macro OFF + SpellCheck)",
+      uniNoteVi: "Slang z/j/f fail (1/6), reset → rết, docs → dóc!",
+      uniNoteEn: "Slang z/j/f blocked (1/6), reset → rết, docs → dóc!",
+      tkNoteVi: "Slang z/j/f đạt 6/6 + giữ nguyên reset & docs!",
+      tkNoteEn: "Slang z/j/f scores 6/6 + protects reset & docs!",
+      insightVi: "💬 <strong>Gõ chat tự nhiên như người Việt:</strong> hỗ trợ âm đầu teen-code <code>z/j/f</code> (<code>zậy</code>, <code>jì</code>, <code>fải</code>) song song bảo vệ từ kỹ thuật <code>reset</code>, <code>docs</code>.",
+      insightEn: "💬 <strong>Natural Vietnamese chat:</strong> allows informal <code>z/j/f</code> onsets (<code>zậy</code>, <code>jì</code>, <code>fải</code>) while protecting tech terms like <code>reset</code> and <code>docs</code>.",
+      frames: makeScenarioFrames([
+        { type:"word", raw:"zaayj", uFinal:"zaayj", tSeq:["z","za","zâ","zây","zậy"], tFinal:"zậy", uCls:"tok-err", tCls:"tok-ok", uIsErr:true, eng:"Informal z/j/f ✓" },
+        { type:"word", raw:"hoom", uSeq:["h","ho","hô","hôm"], tSeq:["h","ho","hô","hôm"], uFinal:"hôm", tFinal:"hôm", eng:"Simple Telex" },
+        { type:"word", raw:"nay", uFinal:"nay", tFinal:"nay", eng:"VN Corpus" },
+        { type:"word", raw:"fari", uFinal:"fari", tSeq:["f","fa","far","fải"], tFinal:"fải", uCls:"tok-err", tCls:"tok-ok", uIsErr:true, eng:"Macro + z/j/f ✓" },
+        { type:"word", raw:"reset", uSeq:["r","re","res","rese","rết"], tSeq:["r","re","res","rese","reset"], uFinal:"rết", tFinal:"reset", uCls:"tok-err", tCls:"tok-ok", uIsErr:true, eng:"EN Corpus Shield ✓" },
+        { type:"word", raw:"docs", uSeq:["d","do","doc","dóc"], tSeq:["d","do","doc","docs"], uFinal:"dóc", tFinal:"docs", uCls:"tok-err", tCls:"tok-ok", uIsErr:true, eng:"EN Corpus Shield ✓" },
+        { type:"word", raw:"sowsm", uSeq:["s","so","sơ","sơs","sớm"], tSeq:["s","so","sơ","sơs","sớm"], uFinal:"sớm", tFinal:"sớm", eng:"Simple Telex", space:false }
+      ])
+    }
+  ];
+
+  let activeIdx = 0;
+  let frameIdx = 0;
+  let playing = true;
+  let autoTour = true;
+  let speed = 1;
+  let loopTimer = null;
+
+  const tabsEl = document.getElementById("scenarioTabs");
+  const rawPreviewEl = document.getElementById("rawKeysPreview");
+  const uniOut = document.getElementById("uniOutput");
+  const tkOut = document.getElementById("tkOutput");
+  const uniErrBadge = document.getElementById("uniErrBadge");
+  const tkErrBadge = document.getElementById("tkErrBadge");
+  const uniPaneTitle = document.getElementById("uniPaneTitle");
+  const uniNote = document.getElementById("uniNote");
+  const tkNote = document.getElementById("tkNote");
+  const tkEngTag = document.getElementById("tkEngineTag");
+  const insightEl = document.getElementById("scenarioInsight");
+  const stepCounterEl = document.getElementById("stepCounter");
+  const progressFill = document.getElementById("progressFill");
+  const chipFloat = document.getElementById("tabChipFloat");
+  const chipFrom = document.getElementById("tabChipFrom");
+  const chipTo = document.getElementById("tabChipTo");
+  const btnPlayPause = document.getElementById("btnPlayPause");
+  const btnTour = document.getElementById("btnTour");
+
+  function renderScenarioTabs() {
+    tabsEl.innerHTML = "";
+    scenarios.forEach((sc, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.role = "tab";
+      b.ariaSelected = String(idx === activeIdx);
+      b.className = "scenario-tab" + (idx === activeIdx ? " active" : "");
+      b.textContent = isEn() ? sc.labelEn : sc.labelVi;
+      b.addEventListener("click", () => selectScenario(idx, true));
+      tabsEl.appendChild(b);
+    });
+  }
+
+  function updateScenarioCopy() {
+    const sc = scenarios[activeIdx];
+    rawPreviewEl.textContent = sc.raw;
+    uniPaneTitle.textContent = sc.uniTitle;
+    uniNote.textContent = isEn() ? sc.uniNoteEn : sc.uniNoteVi;
+    tkNote.textContent = isEn() ? sc.tkNoteEn : sc.tkNoteVi;
+    insightEl.innerHTML = isEn() ? sc.insightEn : sc.insightVi;
+  }
+
+  function hideChip() { chipFloat.classList.remove("show"); }
+
+  function selectScenario(idx, resetPlay) {
+    clearTimeout(loopTimer);
+    activeIdx = idx;
+    frameIdx = 0;
+    uniOut.innerHTML = "";
+    tkOut.innerHTML = "";
+    uniErrBadge.textContent = isEn() ? "0 errors" : "0 lỗi";
+    tkErrBadge.textContent = isEn() ? "0 errors · Shielded" : "0 lỗi · Đang bảo vệ";
+    tkEngTag.textContent = "Engine: Ready";
+    hideChip();
+    renderScenarioTabs();
+    updateScenarioCopy();
+    progressFill.style.transform = "scaleX(0)";
+    stepCounterEl.textContent = `0 / ${scenarios[activeIdx].frames.length}`;
+    if (resetPlay) {
+      playing = true;
+      btnPlayPause.innerHTML = "⏸ " + t("Tạm dừng", "Pause");
+    }
+    scheduleNext(260);
+  }
+
+  function stepOnce() {
+    const sc = scenarios[activeIdx];
+    if (frameIdx >= sc.frames.length) {
+      if (autoTour) {
+        loopTimer = setTimeout(() => {
+          selectScenario((activeIdx + 1) % scenarios.length, false);
+        }, Math.round(1900 / speed));
+      } else {
+        playing = false;
+        btnPlayPause.innerHTML = "▶ " + t("Chạy lại", "Replay");
+      }
+      return;
+    }
+
+    const f = sc.frames[frameIdx];
+    uniOut.innerHTML = f.uHtml;
+    tkOut.innerHTML = f.tHtml;
+    uniErrBadge.textContent = f.uErr > 0
+      ? (isEn() ? `${f.uErr} issue${f.uErr > 1 ? "s" : ""}` : `${f.uErr} lỗi`)
+      : (isEn() ? "0 issues" : "0 lỗi");
+    tkErrBadge.textContent = isEn() ? `${f.tErr} errors · Protected` : `${f.tErr} lỗi · Bảo vệ sạch`;
+    tkEngTag.textContent = f.eng || "Simple Telex";
+
+    if (f.chip && f.chip.show) {
+      chipFrom.textContent = f.chip.from;
+      chipTo.textContent = f.chip.to;
+      chipFloat.classList.add("show");
+    } else {
+      hideChip();
+    }
+
+    pulseKey(f.k, f.style);
+    playKeySound(f.style);
+
+    frameIdx++;
+    stepCounterEl.textContent = `${frameIdx} / ${sc.frames.length}`;
+    progressFill.style.transform = `scaleX(${(frameIdx / sc.frames.length).toFixed(3)})`;
+
+    const baseDelay = f.wait || (f.k === " " ? 185 : 92);
+    scheduleNext(Math.max(40, Math.round(baseDelay / speed)));
+  }
+
+  function scheduleNext(ms) {
+    clearTimeout(loopTimer);
+    if (!playing) return;
+    loopTimer = setTimeout(stepOnce, ms);
+  }
+
+  btnPlayPause.addEventListener("click", () => {
+    playing = !playing;
+    btnPlayPause.innerHTML = playing
+      ? "⏸ " + t("Tạm dừng", "Pause")
+      : "▶ " + t("Tiếp tục", "Resume");
+    if (playing) {
+      if (frameIdx >= scenarios[activeIdx].frames.length) selectScenario(activeIdx, true);
+      else scheduleNext(80);
+    } else {
+      clearTimeout(loopTimer);
+    }
+  });
+  document.getElementById("btnReplay").addEventListener("click", () => selectScenario(activeIdx, true));
+  btnTour.addEventListener("click", () => {
+    autoTour = !autoTour;
+    btnTour.setAttribute("aria-pressed", String(autoTour));
+    btnTour.innerHTML = autoTour
+      ? "🔁 " + t("Tự chuyển bài: Bật", "Auto-Tour: On")
+      : "⏹ " + t("Tự chuyển bài: Tắt", "Auto-Tour: Off");
+  });
+  document.getElementById("speedSeg").addEventListener("click", e => {
+    const b = e.target.closest("button[data-speed]");
+    if (!b) return;
+    speed = parseFloat(b.dataset.speed);
+    document.querySelectorAll("#speedSeg button").forEach(x => x.classList.toggle("active", x === b));
+  });
+
+  // ── 6. Radar SVG Chart (7 real benchmark categories normalized to %) ─
+  function drawRadar() {
+    const svg = document.getElementById("radarSvg");
+    const isLight = root.getAttribute("data-theme") === "light";
+    const strokeGrid = isLight ? "rgba(15,23,42,0.14)" : "rgba(148,163,184,0.22)";
+    const textCol = isLight ? "#334155" : "#cbd5e1";
+
+    // % scores directly from benchmark: Cat1(25), Cat2(20), Cat3(15), Cat4(15), Cat5(10), Cat6(10), Cat7(5)
+    const labels = [
+      "EN in V-mode",
+      "Bilingual",
+      "Compound Fix",
+      "Pure VN",
+      "Low Fixes",
+      "Code/CLI",
+      "Ecosystem"
+    ];
+    const unikey = [91.0, 92.5, 15.0, 92.5, 77.7, 97.5, 88.0];
+    const telkey = [95.9, 97.5, 35.0, 100.0, 98.7, 97.5, 84.0];
+
+    const cx = 210, cy = 172, R = 116;
+    const n = labels.length;
+    const pt = (idx, pct) => {
+      const a = -Math.PI / 2 + (idx * 2 * Math.PI) / n;
+      const r = (pct / 100) * R;
+      return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+    };
+    let out = "";
+    [25, 50, 75, 100].forEach(lvl => {
+      const d = labels.map((_, i) => pt(i, lvl).join(",")).join(" ");
+      out += `<polygon points="${d}" fill="none" stroke="${strokeGrid}" stroke-width="1"/>`;
+    });
+    labels.forEach((lbl, i) => {
+      const [x, y] = pt(i, 100);
+      const [lx, ly] = pt(i, 122);
+      out += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${strokeGrid}" stroke-width="1"/>`;
+      out += `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" fill="${textCol}" font-size="11.5" font-weight="700">${lbl}</text>`;
+    });
+    const uPts = unikey.map((v, i) => pt(i, v).join(",")).join(" ");
+    const tPts = telkey.map((v, i) => pt(i, v).join(",")).join(" ");
+    out += `<polygon points="${uPts}" fill="rgba(244,63,94,0.18)" stroke="#f43f5e" stroke-width="2.2"/>`;
+    out += `<polygon points="${tPts}" fill="rgba(16,185,129,0.24)" stroke="#10b981" stroke-width="2.6"/>`;
+    unikey.forEach((v, i) => {
+      const [x, y] = pt(i, v);
+      out += `<circle cx="${x}" cy="${y}" r="3.4" fill="#f43f5e"/>`;
+    });
+    telkey.forEach((v, i) => {
+      const [x, y] = pt(i, v);
+      out += `<circle cx="${x}" cy="${y}" r="3.8" fill="#10b981"/>`;
+    });
+    svg.innerHTML = out;
+  }
+
+  // ── 7. Full Comparison Matrix ────────────────────────────────────────
+  const matrixData = [
+    { cat:"exclusive", nameVi:"Từ điển tần suất song ngữ EN/VI", nameEn:"Bilingual EN/VI Frequency Corpus", uni:"❌ Không có", uniCls:"no", tk:"✅ 37,327 từ EN + 9,138 âm tiết VI (tự bảo vệ docs, now, reset, box, row...)", tkCls:"yes" },
+    { cat:"exclusive", nameVi:"Ngữ cảnh Bigram thông minh", nameEn:"Smart Bigram Context Engine", uni:"❌ Không có", uniCls:"no", tk:"✅ 72,201 cặp từ VN — tự phân biệt 'air trên Đà Lạt' vs 'vượt ải trong game'", tkCls:"yes" },
+    { cat:"exclusive", nameVi:"Tự sửa cụm từ ghép 2–3 tiếng", nameEn:"2–3 Word Compound Auto-Fix", uni:"❌ Không có", uniCls:"no", tk:"✅ CompoundCorrector (14/40 vs 6/40) + hoàn tác chỉ 1 phím Backspace", tkCls:"yes" },
+    { cat:"exclusive", nameVi:"Chip nổi [Tab] cho từ mơ hồ", nameEn:"Floating [Tab] Ambiguous Chip", uni:"❌ Không có", uniCls:"no", tk:"✅ 124 preset sẵn (rest, reset, roots, theme, trust...) — 18/19 lỗi EN còn sót bung sẵn [Tab]", tkCls:"yes" },
+    { cat:"exclusive", nameVi:"Bảo vệ hậu tố số nhiều -s tiếng Anh", nameEn:"English Plural -s Protection", uni:"❌ rests→rets, hers→hé, rusts→ruts", uniCls:"no", tk:"✅ 20/23 case pattern & plural (vs 12/23 UniKey live)", tkCls:"yes" },
+    { cat:"exclusive", nameVi:"Tự học thói quen theo app & ngữ cảnh", nameEn:"Per-App Offline Habit Learning", uni:"❌ Không có", uniCls:"no", tk:"✅ Tự ghi nhận trong habits.json (offline 100%), duyệt / xóa / tinh chỉnh từng cặp", tkCls:"yes" },
+    { cat:"exclusive", nameVi:"Phím tắt thêm nhanh & sửa nhanh", nameEn:"Quick-Add & Quick-Fix Hotkeys", uni:"❌ Không có", uniCls:"no", tk:"✅ Alt+. thêm cặp từ trùng ngay lập tức · Alt+/ sửa nhanh từ vừa gõ", tkCls:"yes" },
+    { cat:"core",      nameVi:"Test gõ live thật (54 case Win32 SendInput)", nameEn:"Live Win32 SendInput Test (54 Cases)", uni:"⚠ 14/54 (25.9%)", uniCls:"mid", tk:"✅ 46/54 (85.2% trên cùng máy thật)", tkCls:"yes" },
+    { cat:"exclusive", nameVi:"Chống nháy chữ w khi gõ tiếng Anh", nameEn:"Zero w-Flicker Protection", uni:"❌ Classic nháy 'ư' ở 35/469 từ", uniCls:"no", tk:"✅ Mượt tuyệt đối, 0 lần nháy 'ư' trên web/work/win/window", tkCls:"yes" },
+    { cat:"exclusive", nameVi:"Hỗ trợ slang / teen-code z, j, f", nameEn:"Informal z/j/f Chat Slang", uni:"❌ jif/fari fail (live pass zậy)", uniCls:"no", tk:"✅ 6/6 — zậy, jì, fải, zui hoạt động tự nhiên ngay trong chế độ V", tkCls:"yes" },
+    { cat:"exclusive", nameVi:"Tự phát hiện & bỏ qua ô mật khẩu", nameEn:"Auto Password Field Detection", uni:"❌ Không tự bỏ qua", uniCls:"no", tk:"✅ Off-thread UIA cache — tuyệt đối không phá mật khẩu khi đang gõ", tkCls:"yes" },
+    { cat:"core",      nameVi:"Tốc độ hook & SendInput", nameEn:"Hook Thread & SendInput Engine", uni:"✅ C++ native nhanh", uniCls:"yes", tk:"✅ WH_KEYBOARD_LL ưu tiên cao (avg 18.89 µs/phím full-hook, p50 10.7 µs)", tkCls:"yes" },
+    { cat:"exclusive", nameVi:"Giao diện Win11 Mica / Dark+Light / Song ngữ", nameEn:"Modern Win11 Mica UI + Dark/Light + i18n", uni:"❌ Dialog Win32 cổ điển", uniCls:"no", tk:"✅ WPF Fluent Mica, Per-Monitor DPI v2 sắc nét, chuyển VIE/ENG ngay trong app", tkCls:"yes" },
+    { cat:"exclusive", nameVi:"5 Preset tình huống & Backspace Companion", nameEn:"5 Context Presets & Backspace Companion", uni:"❌ Không có", uniCls:"no", tk:"✅ Chuyển nhanh Chat / Văn bản / Lập trình + 5 mức tần suất Chip [Tab]", tkCls:"yes" },
+    { cat:"exclusive", nameVi:"Kiểm toán 0 kết nối mạng & Zero-Network", nameEn:"Live OS Socket Audit & Zero-Network", uni:"—", uniCls:"", tk:"✅ Xem trực tiếp bảng TCP/UDP ngay trong app (0 kết nối) + công tắc khóa mạng", tkCls:"yes" },
+    { cat:"exclusive", nameVi:"Tự kiểm tra & cập nhật 1 chạm (SHA-256)", nameEn:"1-Click Updater with SHA-256 Check", uni:"❌ Phải tải thủ công", uniCls:"no", tk:"✅ UpdateService đối chiếu SHA256SUMS.txt + bảo toàn 100% rules/habits/từ điển", tkCls:"yes" },
+    { cat:"exclusive", nameVi:"Báo lỗi & Góp ý (0 phím gõ)", nameEn:"Zero-Keystroke Feedback & Bug Report", uni:"—", uniCls:"", tk:"✅ Sao chép tóm tắt kỹ thuật (0 dữ liệu cá nhân) → Google Form / GitHub Issues", tkCls:"yes" },
+    { cat:"exclusive", nameVi:"Chuyển 1 chạm về UniKey", nameEn:"1-Click Switch Back to UniKey", uni:"—", uniCls:"", tk:"✅ Tích hợp ngay trong menu khay khi cần dùng VNI hoặc chuyển mã TCVN3", tkCls:"yes" },
+    { cat:"unikey",    nameVi:"RAM thực tế (đo live trên máy)", nameEn:"Live Memory Footprint (Measured)", uni:"🏆 14.9 MB WS / 3.0 MB Priv (C++ thuần)", uniCls:"yes", tk:"⚠ Khay 39–52 MB WS (nén ~33.2) · Mở UI: 193.4 MB Task Manager", tkCls:"mid" },
+    { cat:"unikey",    nameVi:"Kiểu gõ VNI / VIQR / chuyển mã font", nameEn:"VNI / VIQR / Font Conversion", uni:"🏆 Đầy đủ (TCVN3, VNI-Win)", uniCls:"yes", tk:"⚠ Tập trung sâu Simple Telex (có nút về UniKey 1 chạm)", tkCls:"mid" },
+    { cat:"unikey",    nameVi:"Độ chín & ARM64 native", nameEn:"Maturity & ARM64 Native", uni:"🏆 25+ năm · có ARM64", uniCls:"yes", tk:"⚠ Windows 10/11 (64-bit) · 1038 tests PASS", tkCls:"mid" }
+  ];
+
+  let currentMatrixFilter = "all";
+  function renderMatrix(filter) {
+    currentMatrixFilter = filter;
+    const body = document.getElementById("cmpBody");
+    const rows = matrixData.filter(r => filter === "all" || r.cat === filter);
+    body.innerHTML = rows.map(r => {
+      const badge = r.cat === "exclusive"
+        ? `<span class="tag-excl">${t("Chuyên biệt", "Bilingual")}</span>`
+        : r.cat === "unikey"
+          ? `<span class="tag-honest">${t("Thế mạnh gốc", "Baseline Edge")}</span>`
+          : "";
+      return `<tr class="${r.cat === "exclusive" ? "exclusive" : ""}">
+        <td><div class="feat-name"><span>${esc(isEn() ? r.nameEn : r.nameVi)}</span>${badge}</div></td>
+        <td class="${r.uniCls}">${esc(r.uni)}</td>
+        <td class="col-tk ${r.tkCls}">${esc(r.tk)}</td>
+      </tr>`;
+    }).join("");
+  }
+
+  document.getElementById("matrixFilters").addEventListener("click", e => {
+    const b = e.target.closest("button[data-filter]");
+    if (!b) return;
+    document.querySelectorAll("#matrixFilters .filter-pill").forEach(x => x.classList.toggle("active", x === b));
+    renderMatrix(b.dataset.filter);
+  });
+
+  // ── 8. Scroll Reveal & Bar Animation ─────────────────────────────────
+  function revealElement(el) {
+    el.classList.add("visible");
+    el.querySelectorAll(".bar-fill").forEach(b => b.classList.add("visible"));
+  }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) revealElement(en.target);
+    });
+  }, { threshold: 0.02 });
+  document.querySelectorAll(".reveal").forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight * 1.05) revealElement(el);
+    else observer.observe(el);
+  });
+
+  function revealBarsInView() {
+    document.querySelectorAll(".reveal").forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 1.05) revealElement(el);
+    });
+  }
+  window.addEventListener("load", revealBarsInView);
+  window.addEventListener("resize", revealBarsInView, { passive: true });
+  setTimeout(revealBarsInView, 800);
+
+  // Initial render & kick off live typing arena
+  renderMatrix("all");
+  drawRadar();
+  selectScenario(0, true);
+})();
+</script>
+</body>
+</html>

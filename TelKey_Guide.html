@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TelKey v4.0.0 — Hướng dẫn sử dụng (Bản Lite &amp; Đầy đủ)</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --sidebar: #161923;
+    --card: #1b1f2b;
+    --card-alt: #222736;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #f3f4f8;
+    --text-sec: #b9c0d4;
+    --muted: #848ca4;
+    --accent: #60a5fa;
+    --accent-soft: rgba(96, 165, 250, 0.14);
+    --vn: #e12d48;
+    --en: #3b82f6;
+    --ok: #34d399;
+    --ok-soft: rgba(52, 211, 153, 0.14);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.14);
+    --off: #f87171;
+    --off-soft: rgba(248, 113, 113, 0.13);
+    --code-bg: #11141c;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  }
+  [data-theme="light"] {
+    --bg: #f4f6fb;
+    --sidebar: #ebeff7;
+    --card: #ffffff;
+    --card-alt: #f7f9fc;
+    --border: rgba(15, 23, 42, 0.09);
+    --text: #161a24;
+    --text-sec: #424b62;
+    --muted: #69738d;
+    --accent: #2563eb;
+    --accent-soft: rgba(37, 99, 235, 0.10);
+    --ok: #059669;
+    --ok-soft: rgba(5, 150, 105, 0.10);
+    --warn: #b45309;
+    --warn-soft: rgba(217, 119, 6, 0.11);
+    --off: #dc2626;
+    --off-soft: rgba(220, 38, 38, 0.10);
+    --code-bg: #eef2f8;
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 276px 1fr;
+    min-height: 100vh;
+  }
+  aside {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .badge-v {
+    width: 40px; height: 40px; border-radius: 11px;
+    background: linear-gradient(135deg, #ff4d6d 0%, #e11d48 52%, #9f1239 100%);
+    color: #fff; font-weight: 800; font-size: 20px;
+    display: grid; place-items: center;
+    box-shadow: 0 6px 16px rgba(225, 29, 72, 0.35); flex-shrink: 0;
+  }
+  .badge-e {
+    display: inline-grid; place-items: center;
+    width: 24px; height: 24px; border-radius: 7px;
+    background: linear-gradient(135deg, #60a5fa 0%, #2563eb 52%, #1d4ed8 100%);
+    color: #fff; font-weight: 800; font-size: 13px; vertical-align: middle;
+  }
+  .badge-v-sm {
+    display: inline-grid; place-items: center;
+    width: 24px; height: 24px; border-radius: 7px;
+    background: linear-gradient(135deg, #ff4d6d 0%, #e11d48 52%, #9f1239 100%);
+    color: #fff; font-weight: 800; font-size: 13px; vertical-align: middle;
+  }
+  .brand h1 { font-size: 18px; margin: 0; line-height: 1.2; }
+  .ver {
+    display: inline-block; margin-left: 6px;
+    font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px;
+    background: var(--accent-soft); color: var(--accent); vertical-align: middle;
+  }
+  .brand-sub { font-size: 12px; color: var(--muted); }
+  .mode-switch {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 4px;
+  }
+  .mode-btn {
+    border: none; background: transparent; color: var(--text-sec);
+    border-radius: 7px; padding: 7px 8px; font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .mode-btn.active {
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    border-radius: 8px; padding: 7px 10px; font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  nav { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+  nav a {
+    text-decoration: none; color: var(--text-sec); font-size: 13px;
+    padding: 7px 10px; border-radius: 8px; transition: all 0.15s ease;
+  }
+  nav a:hover { background: var(--accent-soft); color: var(--accent); }
+  .credit {
+    margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border);
+    text-align: center; font-size: 11.5px; color: var(--muted);
+  }
+  main { padding: 34px clamp(20px, 5vw, 56px) 64px; max-width: 1040px; }
+  .hero {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 26px 28px; box-shadow: var(--shadow); margin-bottom: 22px;
+  }
+  .hero h2 { margin: 0 0 8px; font-size: clamp(23px, 3vw, 30px); letter-spacing: -0.02em; }
+  .hero p { margin: 0; color: var(--text-sec); font-size: 14.5px; }
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px; margin-top: 18px;
+  }
+  .stat {
+    background: var(--card-alt); border: 1px solid var(--border);
+    border-radius: 12px; padding: 11px 14px;
+  }
+  .stat strong { display: block; font-size: 18px; color: var(--accent); }
+  .stat span { font-size: 12px; color: var(--muted); }
+  section {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px 26px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  section h3 { margin: 0 0 10px; font-size: 19px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  section h4 { margin: 16px 0 6px; font-size: 14.5px; color: var(--accent); }
+  p, li { color: var(--text-sec); font-size: 14px; }
+  ul, ol { padding-left: 20px; margin: 8px 0; }
+  li { margin-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 6px; font-size: 13.5px; }
+  th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--text); font-weight: 600; background: var(--card-alt); }
+  td { color: var(--text-sec); }
+  kbd {
+    display: inline-block; padding: 2px 7px;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 12px; font-weight: 600; color: var(--text);
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-bottom-width: 2px; border-radius: 6px;
+  }
+  code {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 12.5px; background: var(--code-bg); padding: 2px 6px;
+    border-radius: 5px; color: var(--accent);
+  }
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 14px; overflow-x: auto;
+    font-size: 12.5px; color: var(--text);
+  }
+  .callout {
+    border-radius: 10px; padding: 11px 14px; margin: 12px 0;
+    font-size: 13.5px; border: 1px solid transparent;
+  }
+  .callout.ok { background: var(--ok-soft); border-color: rgba(52, 211, 153, 0.25); color: var(--text); }
+  .callout.warn { background: var(--warn-soft); border-color: rgba(251, 191, 36, 0.28); color: var(--text); }
+
+  /* Lite Mode Cards */
+  .lite-badge {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+  }
+  .lite-tab-block {
+    background: var(--card-alt); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 18px; margin-top: 14px;
+  }
+  .lite-tab-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 8px; flex-wrap: wrap;
+  }
+  .lite-tab-title { font-size: 15.5px; font-weight: 700; color: var(--text); }
+  .lite-item {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px; margin-top: 12px;
+  }
+  .lite-item-title { font-size: 14.5px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+  .on-off-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0;
+  }
+  .state-box {
+    border-radius: 9px; padding: 10px 12px; border: 1px solid var(--border); font-size: 13px;
+  }
+  .state-box.on { background: var(--ok-soft); border-color: rgba(52, 211, 153, 0.28); }
+  .state-box.off { background: var(--off-soft); border-color: rgba(248, 113, 113, 0.28); }
+  .state-tag {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px;
+    border-radius: 5px; margin-bottom: 5px;
+  }
+  .state-box.on .state-tag { background: rgba(52, 211, 153, 0.22); color: var(--ok); }
+  .state-box.off .state-tag { background: rgba(248, 113, 113, 0.22); color: var(--off); }
+  .case-box {
+    background: var(--code-bg); border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0; padding: 10px 13px; margin-top: 10px; font-size: 13px;
+  }
+  .case-box ul { margin: 6px 0 0; padding-left: 18px; }
+
+  .lang-en { display: none; }
+  body.en .lang-vi { display: none; }
+  body.en .lang-en { display: inline; }
+  body.en div.lang-en, body.en section .lang-en-block { display: block; }
+  div.lang-en, .lang-en-block { display: none; }
+  body.en div.lang-vi, body.en .lang-vi-block { display: none; }
+
+  #lite-view { display: block; }
+  #full-view { display: none; }
+  #nav-lite { display: flex; }
+  #nav-full { display: none; }
+  body.mode-full #lite-view { display: none; }
+  body.mode-full #full-view { display: block; }
+  body.mode-full #nav-lite { display: none; }
+  body.mode-full #nav-full { display: flex; }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { position: relative; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+    .on-off-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">
+      <div class="badge-v">V</div>
+      <div>
+        <h1>TelKey <span class="ver">v4.0.0</span></h1>
+        <div class="brand-sub"><span class="lang-vi">Bộ gõ Simple Telex thông minh</span><span class="lang-en">Smart Simple Telex IME</span></div>
+      </div>
+    </div>
+
+    <div class="mode-switch">
+      <button class="mode-btn active" id="btnModeLite" onclick="setMode('lite')">
+        <span class="lang-vi">⚡ Bản Lite</span><span class="lang-en">⚡ Lite Guide</span>
+      </button>
+      <button class="mode-btn" id="btnModeFull" onclick="setMode('full')">
+        <span class="lang-vi">📖 Đầy đủ</span><span class="lang-en">📖 Full Guide</span>
+      </button>
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="btnLang" onclick="toggleLang()">VIE / ENG</button>
+      <button class="btn" id="btnTheme" onclick="toggleTheme()">🌙 / ☀️</button>
+    </div>
+
+    <nav id="nav-lite">
+      <a href="#lite-overview"><span class="lang-vi">⚡ Tổng quan &amp; Phím tắt</span><span class="lang-en">⚡ Overview &amp; Hotkeys</span></a>
+      <a href="#lite-learning"><span class="lang-vi">🧠 Tự học &amp; Thói quen</span><span class="lang-en">🧠 Auto-Learning &amp; Habits</span></a>
+      <a href="#lite-memory"><span class="lang-vi">↳ Tab: Bộ nhớ cá nhân</span><span class="lang-en">↳ Tab: Personal Memory</span></a>
+      <a href="#lite-apps"><span class="lang-vi">↳ Tab: App &amp; Profile</span><span class="lang-en">↳ Tab: Apps &amp; Profiles</span></a>
+      <a href="#lite-chip"><span class="lang-vi">↳ Tab: Chip &amp; Điền dấu</span><span class="lang-en">↳ Tab: Chip &amp; Accents</span></a>
+      <a href="#lite-corpus"><span class="lang-vi">↳ Tab: Kho từ điển</span><span class="lang-en">↳ Tab: Dictionaries</span></a>
+      <a href="#lite-macros"><span class="lang-vi">✍ Gõ tắt &amp; Ngoại lệ</span><span class="lang-en">✍ Macros &amp; Exceptions</span></a>
+    </nav>
+
+    <nav id="nav-full">
+      <a href="#quickstart"><span class="lang-vi">1. Bắt đầu nhanh</span><span class="lang-en">1. Quick Start</span></a>
+      <a href="#tray"><span class="lang-vi">2. Tray Icon &amp; Phím tắt</span><span class="lang-en">2. Tray Icon &amp; Hotkeys</span></a>
+      <a href="#general"><span class="lang-vi">3. Tổng quan &amp; Chung</span><span class="lang-en">3. General &amp; Shortcuts</span></a>
+      <a href="#macros"><span class="lang-vi">4. Gõ tắt &amp; Blacklist</span><span class="lang-en">4. Macros &amp; Blacklist</span></a>
+      <a href="#exceptions"><span class="lang-vi">5. Ngoại lệ tiếng Anh</span><span class="lang-en">5. English Exceptions</span></a>
+      <a href="#habits"><span class="lang-vi">6. Tự học &amp; Bộ nhớ cá nhân</span><span class="lang-en">6. Habits &amp; Personal Memory</span></a>
+      <a href="#ambiguous"><span class="lang-vi">7. Từ trùng [Tab] &amp; Điền dấu</span><span class="lang-en">7. [Tab] Chip &amp; Accents</span></a>
+      <a href="#corpus"><span class="lang-vi">8. Kho từ điển VN / EN</span><span class="lang-en">8. VN / EN Dictionaries</span></a>
+      <a href="#shortcuts"><span class="lang-vi">9. Trung tâm Phím tắt</span><span class="lang-en">9. Shortcut Center</span></a>
+      <a href="#updater"><span class="lang-vi">10. Cập nhật từ xa</span><span class="lang-en">10. Remote Auto-Update</span></a>
+      <a href="#faq"><span class="lang-vi">11. Xử lý sự cố (FAQ)</span><span class="lang-en">11. Troubleshooting (FAQ)</span></a>
+    </nav>
+
+    <div class="credit">vibed by Hugo 💖 Xmas 2026</div>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <h2>
+        <span class="lang-vi">Hướng dẫn sử dụng TelKey v4.0.0</span>
+        <span class="lang-en">TelKey v4.0.0 User Guide</span>
+      </h2>
+      <p style="margin-bottom:12px;">
+        <a href="TelKey_Showcase.html" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:9px;background:rgba(59,130,246,.16);border:1px solid rgba(96,165,250,.45);color:#60a5fa;text-decoration:none;font-weight:600;font-size:13px;">
+          <span class="lang-vi">⚡ Xem So sánh &amp; Demo Gõ Phím: TelKey vs UniKey →</span>
+          <span class="lang-en">⚡ Open Interactive Showcase: TelKey vs UniKey →</span>
+        </a>
+      </p>
+      <p>
+        <span class="lang-vi">Bộ gõ tiếng Việt Simple Telex gọn nhẹ cho Windows 11 — tự phân biệt Việt / Anh, tự học cụm từ cá nhân offline, nhận diện phong cách từng app và đổi phím tắt 1 chạm. Dùng nút <b>⚡ Bản Lite</b> ở thanh bên để đọc nhanh từng mục (Mở / Tắt / Ví dụ thực tế) hoặc <b>📖 Đầy đủ</b> để xem chi tiết kỹ thuật.</span>
+        <span class="lang-en">Lightweight Windows 11 Simple Telex IME — smart VN/EN detection, offline personal phrase memory, per-app style weighting, and 1-click shortcut mapping. Switch between <b>⚡ Lite Guide</b> (quick ON/OFF &amp; examples) and <b>📖 Full Guide</b> in the sidebar.</span>
+      </p>
+      <div class="stats">
+        <div class="stat"><strong>9,138</strong><span class="lang-vi">Âm tiết tiếng Việt</span><span class="lang-en">VN Syllables</span></div>
+        <div class="stat"><strong>72,201</strong><span class="lang-vi">Cụm từ ngữ cảnh VN</span><span class="lang-en">VN Context Bigrams</span></div>
+        <div class="stat"><strong>37,327</strong><span class="lang-vi">Từ tiếng Anh + Tech</span><span class="lang-en">EN + Tech Terms</span></div>
+        <div class="stat"><strong>100% Offline</strong><span class="lang-vi">Tự học cục bộ, bảo mật</span><span class="lang-en">Private local learning</span></div>
+      </div>
+    </div>
+
+    <!-- ==================== BẢN LITE (QUICK-REFERENCE) ==================== -->
+    <div id="lite-view">
+      <section id="lite-overview">
+        <h3>
+          <span class="lite-badge">SECTION</span>
+          <span class="lang-vi">Tổng quan &amp; Phím tắt (Đọc nhanh 30 giây)</span>
+          <span class="lang-en">Overview &amp; Hotkeys (30-Second Cheat Sheet)</span>
+        </h3>
+        <p>
+          <span class="lang-vi">Nhấp trái 1 lần vào icon khay (<span class="badge-v-sm">V</span> / <span class="badge-e">E</span>) để đổi Việt ↔ Anh ngay lập tức (0ms delay), nhấp đúp để mở Cài đặt. Mọi phím tắt đều đổi được trong tab <b>Phím tắt</b>.</span>
+          <span class="lang-en">Single-click tray icon (<span class="badge-v-sm">V</span> / <span class="badge-e">E</span>) to toggle VN ↔ EN instantly, double-click for Settings. All shortcuts are customizable in the <b>Shortcuts</b> tab.</span>
+        </p>
+        <table>
+          <thead>
+            <tr><th><span class="lang-vi">Phím mặc định</span><span class="lang-en">Default Key</span></th><th><span class="lang-vi">Công dụng</span><span class="lang-en">Action</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><td><kbd>Alt</kbd> + <kbd>Space</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd> / <kbd>Alt</kbd>+<kbd>Z</kbd></td><td><span class="lang-vi">Chuyển nhanh Tiếng Việt ↔ Tiếng Anh (3 slot song song).</span><span class="lang-en">Quick VN ↔ EN toggle (3 parallel slots).</span></td></tr>
+            <tr><td><kbd>Tab</kbd> <span class="lang-vi">hoặc</span> <kbd>`</kbd></td><td><span class="lang-vi">Chấp nhận / xoay gợi ý khi <b>Chip nổi</b> đang hiện (phím <code>`</code> chỉ bắt khi Chip nổi — gõ code bình thường).</span><span class="lang-en">Accept / cycle <b>visible Chip</b> candidates (<code>`</code> only triggers while Chip is visible).</span></td></tr>
+            <tr><td><kbd>Alt</kbd> + <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> · <kbd>Esc</kbd></td><td><span class="lang-vi">Chọn nhanh ứng viên #1/#2/#3 trên Chip, hoặc <kbd>Esc</kbd> để đóng Chip.</span><span class="lang-en">Quick-pick Chip candidate #1/#2/#3, or <kbd>Esc</kbd> to dismiss.</span></td></tr>
+            <tr><td><kbd>Alt</kbd> + <kbd>/</kbd></td><td><span class="lang-vi"><b>Sửa nhanh:</b> Xoay vòng sửa từ vừa gõ (VN ↔ EN) ngay lập tức.</span><span class="lang-en"><b>Quick-Fix:</b> Cycle VN ↔ EN for the last typed word.</span></td></tr>
+            <tr><td><kbd>Alt</kbd> + <kbd>.</kbd></td><td><span class="lang-vi"><b>Thêm nhanh:</b> Mở popup lưu cặp từ trùng mới ngay trên app đang gõ.</span><span class="lang-en"><b>Quick-Add:</b> Open popup to save a new ambiguous pair on the fly.</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="lite-learning">
+        <h3>
+          <span class="lite-badge">SECTION</span>
+          <span class="lang-vi">Tự học &amp; Thói quen</span>
+          <span class="lang-en">Auto-Learning &amp; Habits</span>
+        </h3>
+        <p>
+          <span class="lang-vi"><b>Giải thích:</b> TelKey tự quan sát cách bạn gõ, những lần bạn bấm Backspace để sửa dấu, hoặc chọn gợi ý trên Chip để <b>tự thích nghi theo thói quen riêng của bạn</b> — chạy 100% offline trên máy, không gửi dữ liệu đi đâu. Gồm 5 sub-tab bên dưới:</span>
+          <span class="lang-en"><b>Overview:</b> TelKey observes your typing, manual Backspace corrections, and Chip selections to <b>adapt to your personal habits</b> — 100% offline and private. Organized into 5 sub-tabs below:</span>
+        </p>
+
+        <div class="lite-tab-block">
+          <div class="lite-tab-head">
+            <span class="lite-tab-title">Tab: <span class="lang-vi">Từ đã học &amp; Chờ duyệt</span><span class="lang-en">Learned &amp; Pending</span></span>
+          </div>
+          <p style="margin:0;">
+            <span class="lang-vi">Tự học lỗi gõ nhầm đơn lẻ (ví dụ hay gõ thiếu dấu hoặc giữ nguyên từ tiếng Anh). Có 4 mức nhanh: <b>Cân bằng</b> (khuyên dùng), <b>Nhanh</b> (học sớm sau 2 lần), <b>Chờ duyệt</b> (ghi nhận trước, bạn tự bấm Duyệt), và <b>Tùy chỉnh</b>.</span>
+            <span class="lang-en">Learns single-word typing habits (auto-fixes or keeping English words raw). 4 presets: <b>Balanced</b>, <b>Fast</b>, <b>Review</b>, and <b>Custom</b>.</span>
+          </p>
+        </div>
+
+        <div class="lite-tab-block" id="lite-memory">
+          <div class="lite-tab-head">
+            <span class="lite-tab-title">Tab: <span class="lang-vi">Bộ nhớ cá nhân (Personal Memory)</span><span class="lang-en">Personal Memory</span></span>
+          </div>
+          <p style="margin-top:0;">
+            <span class="lang-vi"><b>Giải thích:</b> Khác với bảng từ đơn ở trên, <b>Bộ nhớ cá nhân</b> ghi nhớ <b>cả cụm 2–3 từ có dấu</b> mà bạn thường xuyên gõ (ví dụ <code>các bạn</code>, <code>công ty mình</code>, <code>tự điền</code>), cộng với những lần bạn chọn từ Chip <code>[Tab]</code> hoặc sửa tay bằng Backspace. Lần sau bạn gõ không dấu (<code>cac ban</code>), TelKey ưu tiên cụm quen thuộc của riêng bạn trước.</span>
+            <span class="lang-en"><b>Overview:</b> Unlike single-word habits, <b>Personal Memory</b> learns <b>2–3 word accented phrases</b> you frequently type (e.g., <code>các bạn</code>, <code>tự điền</code>), plus your Chip picks and Backspace soft-fixes. Next time you type accentless (<code>cac ban</code>), TelKey prioritizes your own phrase.</span>
+          </p>
+
+          <!-- Mục 1: Tự học cụm bạn gõ -->
+          <div class="lite-item">
+            <div class="lite-item-title">
+              <span class="lang-vi">Mục 1: Tự học cụm bạn gõ &amp; Tự nhảy sau (lần)</span>
+              <span class="lang-en">Setting 1: Learn typed phrases &amp; Auto-apply after (hits)</span>
+            </div>
+            <div class="on-off-grid">
+              <div class="state-box on">
+                <div class="state-tag"><span class="lang-vi">KHI MỞ (BẬT)</span><span class="lang-en">WHEN ON</span></div>
+                <div>
+                  <span class="lang-vi">Mỗi khi bạn gõ hoàn chỉnh 1 cụm 2–3 từ tiếng Việt có dấu (hoặc chọn trên Chip), TelKey tự lưu vào <code>personal_memory.db.json</code>. Khi đạt đủ ngưỡng <b>Tự nhảy sau</b> (mặc định <b>2 lần</b>), gõ không dấu sẽ tự điền dấu đúng cụm đó.</span>
+                  <span class="lang-en">Saves 2–3 word Vietnamese phrases you type or pick from the Chip into <code>personal_memory.db.json</code>. Once hits reach <b>Auto-apply after</b> (default <b>2</b>), accentless input auto-restores to your preferred phrase.</span>
+                </div>
+              </div>
+              <div class="state-box off">
+                <div class="state-tag"><span class="lang-vi">KHI TẮT</span><span class="lang-en">WHEN OFF</span></div>
+                <div>
+                  <span class="lang-vi">Không tự ghi thêm cụm mới từ lúc gõ phím. Các cụm bạn đã <b>Ghim (+ Thêm &amp; Ghim)</b> trước đó vẫn hoạt động bình thường.</span>
+                  <span class="lang-en">Stops recording new phrases while typing. Existing <b>Pinned</b> phrases still apply normally.</span>
+                </div>
+              </div>
+            </div>
+            <div class="case-box">
+              <b><span class="lang-vi">Ví dụ thực tế:</span><span class="lang-en">Real-world example:</span></b>
+              <span class="lang-vi">Bạn gõ cụm <code>các bạn</code> đủ 2 lần → lần thứ 3 chỉ cần gõ không dấu <code>cac ban</code> + Space, TelKey tự nhảy thành <code>các bạn</code> với lý do <code>personal-memory</code>. Nếu bạn hay gõ nhầm <code>cac ban</code> mà muốn thành <code>các bản</code> và tự sửa tay sau Backspace, TelKey cũng học lại theo sửa tay mới nhất.</span>
+              <span class="lang-en">Type <code>các bạn</code> twice → on the 3rd time, typing <code>cac ban</code> + Space auto-restores to <code>các bạn</code> via <code>personal-memory</code>.</span>
+            </div>
+          </div>
+
+          <!-- Mục 2: Theo phong cách App -->
+          <div class="lite-item">
+            <div class="lite-item-title">
+              <span class="lang-vi">Mục 2: Theo phong cách App (App-style weighting)</span>
+              <span class="lang-en">Setting 2: App-style weighting</span>
+            </div>
+            <div class="on-off-grid">
+              <div class="state-box on">
+                <div class="state-tag"><span class="lang-vi">KHI MỞ (BẬT — Khuyên dùng)</span><span class="lang-en">WHEN ON (Recommended)</span></div>
+                <div>
+                  <span class="lang-vi">TelKey đếm riêng số lần bạn dùng từng cụm ở app <b>trang trọng (<code>formal</code>)</b> (Word, Outlook, Notion, Docs...) và app <b>thân mật (<code>informal</code>)</b> (Zalo, Messenger, Discord...). Khi gõ ở app nào, TelKey cộng điểm ưu tiên cho cụm đúng phong cách của app đó!</span>
+                  <span class="lang-en">Tracks separate counts for <b>formal</b> apps (Word, Outlook, Docs) vs <b>informal</b> apps (Zalo, Messenger, Discord) and boosts the phrase matching the active app's style.</span>
+                </div>
+              </div>
+              <div class="state-box off">
+                <div class="state-tag"><span class="lang-vi">KHI TẮT</span><span class="lang-en">WHEN OFF</span></div>
+                <div>
+                  <span class="lang-vi">Không phân biệt phong cách ứng dụng — chỉ dùng <b>1 bộ đếm tổng chung</b> trên toàn máy. Cụm nào có tổng số lần gõ nhiều nhất sẽ luôn được chọn ở mọi app.</span>
+                  <span class="lang-en">Ignores app context — uses a <b>single global count</b> everywhere. Whichever phrase has the highest total count wins in every app.</span>
+                </div>
+              </div>
+            </div>
+            <div class="case-box">
+              <b><span class="lang-vi">Ví dụ thực tế các case:</span><span class="lang-en">Real-world cases:</span></b>
+              <ul>
+                <li><span class="lang-vi"><b>Case 1 — Chat Zalo vs Viết Email/Word:</b> Ở Zalo (<code>informal</code>) bạn hay gõ <code>cảm ơn nhìu</code> / <code>zậy nha</code>, còn ở Outlook/Word (<code>formal</code>) bạn gõ <code>cảm ơn nhiều</code> / <code>vậy nhé</code>. <b>Khi MỞ:</b> gõ ở Zalo giữ đúng kiểu chat, sang Outlook tự ưu tiên văn phong lịch sự. <b>Khi TẮT:</b> nếu bạn chat Zalo nhiều hơn, Outlook cũng bị kéo theo thói quen chat.</span><span class="lang-en"><b>Case 1 — Zalo Chat vs Email/Word:</b> Informal chat phrases stay in Zalo while polite formal phrases stay in Outlook/Word when ON; when OFF, high-frequency chat habits bleed into emails.</span></li>
+                <li><span class="lang-vi"><b>Case 2 — Cụm không dấu trùng nghĩa theo việc:</b> Gõ <code>cac ban</code> trong Word/Excel bạn hay viết <code>các bản</code> (các bản báo cáo), còn trong Messenger bạn hay viết <code>các bạn</code>. <b>Khi MỞ:</b> Word tự ưu tiên <code>các bản</code>, Messenger ưu tiên <code>các bạn</code>. <b>Khi TẮT:</b> cả 2 app đều nhảy cùng 1 kết quả có tổng lần cao hơn.</span><span class="lang-en"><b>Case 2 — Role-dependent phrases:</b> <code>cac ban</code> resolves to <code>các bản</code> (reports) in Word and <code>các bạn</code> (friends) in Messenger when ON.</span></li>
+                <li><span class="lang-vi"><b>Case 3 — Đã bấm Ghim (Pin):</b> Những cụm bạn chủ động bấm <b>Ghim</b> hoặc <b>+ Thêm &amp; Ghim</b> luôn được ưu tiên cao nhất ở mọi app (trừ app đang tắt <code>off</code>).</span><span class="lang-en"><b>Case 3 — Pinned phrases:</b> Manually <b>Pinned</b> phrases always take top priority across apps.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Mục 3: Portable DB -->
+          <div class="lite-item">
+            <div class="lite-item-title">
+              <span class="lang-vi">Mục 3: Sao lưu &amp; Chuyển máy (<code>.telkeydb</code>)</span>
+              <span class="lang-en">Setting 3: Backup &amp; Portable Database (<code>.telkeydb</code>)</span>
+            </div>
+            <ul style="margin-bottom:0;">
+              <li><span class="lang-vi"><b>Xuất Database (.telkeydb):</b> Đóng gói toàn bộ Bộ nhớ cá nhân + Thói quen + Quy tắc thành 1 file duy nhất để mang sang máy khác hoặc cất sao lưu.</span><span class="lang-en"><b>Export (.telkeydb):</b> Bundles Personal Memory + Habits + Rules into one portable file.</span></li>
+              <li><span class="lang-vi"><b>Nhập &amp; Gộp:</b> Cộng dồn từ điển cá nhân từ máy cũ vào máy hiện tại mà <b>không làm mất</b> dữ liệu đang có.</span><span class="lang-en"><b>Import &amp; Merge:</b> Combines imported memory with your current data without overwriting.</span></li>
+              <li><span class="lang-vi"><b>Khôi phục toàn bộ:</b> Thay thế sạch toàn bộ database hiện tại bằng bản sao lưu <code>.telkeydb</code>.</span><span class="lang-en"><b>Full Restore:</b> Replaces current database with the selected <code>.telkeydb</code> backup.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lite-tab-block" id="lite-apps">
+          <div class="lite-tab-head">
+            <span class="lite-tab-title">Tab: <span class="lang-vi">App loại trừ &amp; Profile</span><span class="lang-en">Excluded Apps &amp; Profiles</span></span>
+          </div>
+          <p style="margin:0;">
+            <span class="lang-vi">Gán chế độ riêng theo tên tiến trình (<code>zalo</code>, <code>outlook</code>, <code>code</code>): <b><code>off</code></b> (tắt tự học/sửa ở Terminal, IDE, Password Manager), <b><code>informal</code></b> (chat thân mật), <b><code>formal</code></b> (văn bản công việc), hoặc <b><code>default</code></b>.</span>
+            <span class="lang-en">Assign per-process modes (<code>zalo</code>, <code>outlook</code>, <code>code</code>): <b><code>off</code></b> (disable in terminals/IDEs), <b><code>informal</code></b>, <b><code>formal</code></b>, or <b><code>default</code></b>.</span>
+          </p>
+        </div>
+
+        <div class="lite-tab-block" id="lite-chip">
+          <div class="lite-tab-head">
+            <span class="lite-tab-title">Tab: <span class="lang-vi">Chip &amp; Điền dấu</span><span class="lang-en">Chip &amp; Accents</span></span>
+          </div>
+          <p style="margin:0;">
+            <span class="lang-vi"><b>Khi MỞ Điền dấu không dấu:</b> Gõ nhanh cụm không dấu (<code>bat dau</code> → <code>bắt đầu</code>). Gặp từ đa nghĩa (<code>tu dien</code> → <i>từ điển / tự điền</i>) sẽ tự chọn theo ngữ cảnh hoặc hiện <b>Chip <code>[Tab]</code> / <code>`</code></b> để bạn bấm đổi 1 chạm. Có thể thêm từ ngữ cảnh trái (←) / phải (→) để tự chọn im lặng không cần hiện Chip.</span>
+            <span class="lang-en"><b>When ON:</b> Restores accentless phrases (<code>bat dau</code> → <code>bắt đầu</code>) and resolves ambiguous pairs via context or the <b><code>[Tab]</code> / <code>`</code> Chip</b>.</span>
+          </p>
+        </div>
+
+        <div class="lite-tab-block" id="lite-corpus">
+          <div class="lite-tab-head">
+            <span class="lite-tab-title">Tab: <span class="lang-vi">Kho từ điển VN / EN</span><span class="lang-en">Dictionaries (VN / EN)</span></span>
+          </div>
+          <p style="margin:0;">
+            <span class="lang-vi">Nạp sẵn 9,138 âm tiết Việt + 72,201 bigram + 37,327 từ tiếng Anh giúp giữ nguyên từ Anh phổ biến (<code>air</code>, <code>fox</code>, <code>docker</code>) thay vì biến thành từ Việt hiếm (<code>ải</code>). Hỗ trợ nạp thêm file <code>.txt/.csv/.tsv/.json</code> riêng.</span>
+            <span class="lang-en">Pre-loaded with 9,138 VN syllables + 72,201 bigrams + 37,327 EN words so common English (<code>air</code>, <code>fox</code>, <code>docker</code>) stays intact.</span>
+          </p>
+        </div>
+      </section>
+
+      <section id="lite-macros">
+        <h3>
+          <span class="lite-badge">SECTION</span>
+          <span class="lang-vi">Gõ tắt, Ngoại lệ &amp; Phím tắt</span>
+          <span class="lang-en">Macros, Exceptions &amp; Shortcuts</span>
+        </h3>
+        <ul>
+          <li><b><span class="lang-vi">Gõ tắt &amp; Blacklist:</span><span class="lang-en">Macros &amp; Blacklist:</span></b> <span class="lang-vi">Mở rộng viết tắt (<code>ddc → đc</code>) và chặn âm vô nghĩa (<code>bỏa</code>) tự hoàn nguyên gốc.</span><span class="lang-en">Expand abbreviations (<code>ddc → đc</code>) and block invalid syllables.</span></li>
+          <li><b><span class="lang-vi">Ngoại lệ tiếng Anh:</span><span class="lang-en">English Exceptions:</span></b> <span class="lang-vi">Giữ nguyên tiền tố/từ tiếng Anh (<code>ex</code>, <code>per</code>, <code>test</code>) và cho phép từ Việt vay mượn (<code>pin</code>, <code>pô</code>) hoặc chat <code>z/j</code> khi cần.</span><span class="lang-en">Keep English prefixes/words raw while allowing specific loanwords or informal slang.</span></li>
+          <li><b><span class="lang-vi">Phím tắt (Tab mới v2.14):</span><span class="lang-en">Shortcuts (New in v2.14):</span></b> <span class="lang-vi">Bấm trực tiếp vào ô phím để gán tổ hợp mới, tự báo đỏ nếu trùng phím. Phím <code>`</code> (Oemtilde) chỉ bắt khi Chip nổi — không bao giờ cản trở gõ Markdown hay code!</span><span class="lang-en">Click any pill to rebind with real-time conflict detection. Backtick <code>`</code> only intercepts when the Chip is visible.</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ==================== BẢN ĐẦY ĐỦ (COMPLETE GUIDE) ==================== -->
+    <div id="full-view">
+      <section id="quickstart">
+        <h3><span class="lang-vi">1. Bắt đầu nhanh</span><span class="lang-en">1. Quick Start</span></h3>
+        <ol>
+          <li><span class="lang-vi">Giải nén gói <code>TelKey-v4.0.0-full-win64.zip</code> vào một thư mục cố định (ví dụ <code>C:\Apps\TelKey\</code>).</span><span class="lang-en">Extract <code>TelKey-v4.0.0-full-win64.zip</code> into a permanent folder (e.g. <code>C:\Apps\TelKey\</code>).</span></li>
+          <li><span class="lang-vi">Tắt hẳn UniKey hoặc bộ gõ tiếng Việt khác nếu đang chạy để tránh tranh nhau hook bàn phím.</span><span class="lang-en">Close UniKey or any other Vietnamese IME if running so two IMEs do not fight over keyboard hooks.</span></li>
+          <li><span class="lang-vi">Chạy <code>TelKey.exe</code> (hoặc <code>INSTALL_START.bat</code> để tự động tạo tác vụ chạy cùng Windows với quyền Administrator).</span><span class="lang-en">Run <code>TelKey.exe</code> (or <code>INSTALL_START.bat</code> to register an elevated startup Task Scheduler task).</span></li>
+          <li><span class="lang-vi">Nhìn xuống khay hệ thống (góc phải taskbar): biểu tượng <span class="badge-v-sm">V</span> màu đỏ là đang gõ <b>Tiếng Việt</b>, <span class="badge-e">E</span> màu xanh là <b>Tiếng Anh</b>.</span><span class="lang-en">Look at the system tray: red <span class="badge-v-sm">V</span> means <b>Vietnamese</b> mode, blue <span class="badge-e">E</span> means <b>English</b> mode.</span></li>
+        </ol>
+        <div class="callout ok">
+          <span class="lang-vi"><b>Mẹo DPI &amp; Điều hướng:</b> TelKey v4.0.0 đi kèm file <code>TelKey.exe.config</code> bật chuẩn .NET 4.8 Per-Monitor DPI v2 + DirectWrite ClearType ở màn hình scale cao (150%–200%). Các trang cài đặt dài đều có nút mũi tên nổi kiểu WinUI ở góc dưới phải để nhảy nhanh xuống từng mục cần chỉnh.</span>
+          <span class="lang-en"><b>DPI &amp; Navigation Tip:</b> TelKey v4.0.0 ships <code>TelKey.exe.config</code> enabling .NET 4.8 Per-Monitor DPI v2 + ClearType on high-DPI displays (150%–200%). Long settings pages include a WinUI-style floating arrow button at bottom-right to jump smoothly between sections.</span>
+        </div>
+      </section>
+
+      <section id="tray">
+        <h3><span class="lang-vi">2. Tray Icon &amp; Hệ thống phím tắt</span><span class="lang-en">2. Tray Icon &amp; Hotkeys</span></h3>
+        <table>
+          <thead>
+            <tr><th><span class="lang-vi">Thao tác / Phím tắt</span><span class="lang-en">Action / Shortcut</span></th><th><span class="lang-vi">Chức năng</span><span class="lang-en">Behavior</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="lang-vi">Nhấp trái <b>1 lần</b> icon khay</span><span class="lang-en"><b>Single left-click</b> tray icon</span></td><td><span class="lang-vi">Đổi nhanh giữa <span class="badge-v-sm">V</span> Tiếng Việt ↔ <span class="badge-e">E</span> Tiếng Anh (tức thì 0ms delay).</span><span class="lang-en">Instant 0ms toggle between <span class="badge-v-sm">V</span> Vietnamese ↔ <span class="badge-e">E</span> English.</span></td></tr>
+            <tr><td><span class="lang-vi">Nhấp trái <b>2 lần</b> icon khay</span><span class="lang-en"><b>Double left-click</b> tray icon</span></td><td><span class="lang-vi">Mở cửa sổ Cài đặt TelKey <b>và tự hoàn nguyên trạng thái V/E</b> về trước khi double-click.</span><span class="lang-en">Opens TelKey Settings <b>and restores the prior V/E state</b> automatically.</span></td></tr>
+            <tr><td><span class="lang-vi">Nhấp chuột phải icon khay</span><span class="lang-en"><b>Right-click</b> tray icon</span></td><td><span class="lang-vi">Menu nhanh: Mở Cài đặt, Thêm nhanh từ trùng, Bật/Tắt Tự học, Mục chờ duyệt, Reload <code>rules.json</code>, Re-hook, Mở Hướng dẫn HTML, Kiểm tra cập nhật, Chuyển về UniKey, Thoát.</span><span class="lang-en">Quick menu: Settings, Quick-Add pair, Auto-Learning toggle, Pending approvals, Reload <code>rules.json</code>, Re-hook, User Guide HTML, Check for Updates, Switch to UniKey, Exit.</span></td></tr>
+            <tr><td><kbd>Alt</kbd> + <kbd>Space</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd> / <kbd>Alt</kbd>+<kbd>Z</kbd></td><td><span class="lang-vi">3 tổ hợp chuyển VN ↔ EN song song (tùy chỉnh tự do trong tab <b>Phím tắt</b>).</span><span class="lang-en">3 parallel VN ↔ EN toggle combos (customizable in the <b>Shortcuts</b> tab).</span></td></tr>
+            <tr><td><kbd>Alt</kbd> + <kbd>/</kbd></td><td><span class="lang-vi">Sửa nhanh từ vừa gõ (xoay vòng gợi ý EN / VN offline — không cần mở app).</span><span class="lang-en">Offline quick-fix on the last word (cycles VN/EN candidates instantly).</span></td></tr>
+            <tr><td><kbd>Alt</kbd> + <kbd>.</kbd></td><td><span class="lang-vi">Mở popup <b>Thêm nhanh từ trùng</b> ngay trên ứng dụng đang gõ (tự điền sẵn từ).</span><span class="lang-en">Opens <b>Quick-Add Ambiguous Pair</b> popup over any app (auto-prefills word).</span></td></tr>
+            <tr><td><kbd>Tab</kbd> / <kbd>`</kbd> / <kbd>Alt</kbd>+<kbd>1..3</kbd> / <kbd>Esc</kbd></td><td><span class="lang-vi">Điều khiển Chip gợi ý khi đang nổi: xoay cặp từ (<kbd>Tab</kbd> hoặc <kbd>`</kbd>), chọn nhanh #1..#3, hoặc đóng Chip (<kbd>Esc</kbd>).</span><span class="lang-en">Control visible Chip: cycle pair (<kbd>Tab</kbd> or <kbd>`</kbd>), quick-pick #1..#3, or dismiss (<kbd>Esc</kbd>).</span></td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd> <span class="lang-vi">(trong Cài đặt)</span><span class="lang-en">(in Settings)</span></td><td><span class="lang-vi">Lưu &amp; áp dụng ngay toàn bộ thay đổi vào <code>rules.json</code>, <code>habits.json</code> &amp; <code>personal_memory.db.json</code>.</span><span class="lang-en">Saves and applies all changes immediately to <code>rules.json</code>, <code>habits.json</code> &amp; <code>personal_memory.db.json</code>.</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="general">
+        <h3><span class="lang-vi">3. Tab Tổng quan &amp; Chung</span><span class="lang-en">3. General &amp; Shortcuts Tab</span></h3>
+        <ul>
+          <li><b><span class="lang-vi">Bật gõ tắt (Macros):</span><span class="lang-en">Enable Text Macros:</span></b> <span class="lang-vi">Mở rộng từ viết tắt khi gõ Space/Enter/Tab (ví dụ <code>ddc → đc</code>, <code>mng → mọi người</code>).</span><span class="lang-en">Expands abbreviations on Space/Enter/Tab (e.g. <code>ddc → đc</code>).</span></li>
+          <li><b><span class="lang-vi">Phím tắt chuyển đổi (#1, #2, #3):</span><span class="lang-en">Toggle Hotkeys (#1, #2, #3):</span></b> <span class="lang-vi">Tùy bật và bấm trực tiếp vào pill phím để đổi ngay (đồng bộ 2 chiều với tab <b>Phím tắt</b>).</span><span class="lang-en">Toggle and rebind directly via inline pills (synced 2-way with the <b>Shortcuts</b> tab).</span></li>
+          <li><b><span class="lang-vi">Dùng <code>[ ]</code> cho ơ / ư &amp; <code>w</code> đứng một mình:</span><span class="lang-en"><code>[ ]</code> for ơ/ư &amp; standalone <code>w</code>:</span></b> <span class="lang-vi">Mặc định tắt để giữ nguyên ngoặc vuông và ký tự <code>w</code> khi lập trình hoặc gõ tiếng Anh.</span><span class="lang-en">Off by default to keep square brackets and standalone <code>w</code> intact when coding or typing English.</span></li>
+          <li><b><span class="lang-vi">Kiểu bỏ dấu hiện đại (oà, uý):</span><span class="lang-en">Modern tone placement (oà, uý):</span></b> <span class="lang-vi">Tắt nếu muốn kiểu truyền thống (òa, úy).</span><span class="lang-en">Turn off for classic placement (òa, úy).</span></li>
+          <li><b><span class="lang-vi">Thẻ Cập nhật từ xa &amp; Hướng dẫn:</span><span class="lang-en">Remote Updates &amp; User Guide Card:</span></b> <span class="lang-vi">Kiểm tra bản mới trên GitHub Releases, tải &amp; cập nhật 1 chạm, bật/tắt tự kiểm tra khi khởi động và mở lại file HTML này bất cứ lúc nào.</span><span class="lang-en">Check GitHub Releases, download &amp; install in 1 click, toggle startup check, and reopen this guide anytime.</span></li>
+        </ul>
+      </section>
+
+      <section id="macros">
+        <h3><span class="lang-vi">4. Tab Gõ tắt &amp; Blacklist</span><span class="lang-en">4. Macros &amp; Blacklist Tab</span></h3>
+        <ul>
+          <li><b><span class="lang-vi">Bảng Gõ tắt (Macros):</span><span class="lang-en">Macros Table:</span></b> <span class="lang-vi">Thêm phím tắt (vd <code>fari</code>) → kết quả (<code>fải</code>). Nhấp đúp ô để sửa trực tiếp, nhấn <kbd>Delete</kbd> hoặc nút Xóa để bỏ.</span><span class="lang-en">Add trigger (e.g. <code>fari</code>) → replacement (<code>fải</code>). Double-click any cell to edit inline, press <kbd>Delete</kbd> to remove.</span></li>
+          <li><b><span class="lang-vi">Blacklist (Chặn biến dạng):</span><span class="lang-en">Blacklist:</span></b> <span class="lang-vi">Danh sách các âm vô nghĩa hoặc dễ gõ nhầm không được phép xuất hiện (vd <code>bỏa</code>, <code>gển</code>). Khi engine định tạo ra từ nằm trong blacklist, nó sẽ hoàn nguyên về ký tự gốc.</span><span class="lang-en">Unwanted syllables blocked from forming; when encountered, TelKey falls back cleanly to raw ASCII.</span></li>
+        </ul>
+      </section>
+
+      <section id="exceptions">
+        <h3><span class="lang-vi">5. Tab Ngoại lệ tiếng Anh</span><span class="lang-en">5. English Exceptions Tab</span></h3>
+        <p><span class="lang-vi">Cấu hình các danh sách ngoại lệ chuyên sâu (mỗi dòng hoặc cách nhau bởi dấu phẩy):</span><span class="lang-en">Fine-tune exception lists stored in <code>rules.json</code>:</span></p>
+        <ul>
+          <li><code>forceRawPrefixes</code>: <span class="lang-vi">Tiền tố tự động giữ nguyên tiếng Anh (vd <code>ex</code>, <code>per</code>, <code>ext</code>, <code>zero</code>, <code>zoom</code>).</span><span class="lang-en">Prefixes kept raw in English (e.g. <code>ex</code>, <code>per</code>, <code>ext</code>, <code>zero</code>, <code>zoom</code>).</span></li>
+          <li><code>forceRawWords</code>: <span class="lang-vi">Từ đơn luôn giữ nguyên tiếng Anh (vd <code>test</code>, <code>per</code>, <code>pest</code>).</span><span class="lang-en">Whole words always kept raw (e.g. <code>test</code>, <code>per</code>, <code>pest</code>).</span></li>
+          <li><code>allowVietnameseWords</code> / <code>allowPOnsetSyllables</code>: <span class="lang-vi">Từ Việt vay mượn bắt đầu bằng <code>p-</code> (<code>pé</code>, <code>pin</code>, <code>pô</code>, <code>píc</code>...).</span><span class="lang-en">Loan Vietnamese words starting with <code>p-</code>.</span></li>
+          <li><code>allowInformalZJWords</code>: <span class="lang-vi">Từ chat thân mật kiểu teen/slang với <code>z</code>/<code>j</code> (<code>zậy</code>, <code>jì</code>, <code>zui</code>...).</span><span class="lang-en">Informal chat words using <code>z</code>/<code>j</code>.</span></li>
+          <li><code>allowStandaloneSingleVowel</code>: <span class="lang-vi">Nguyên âm đơn có dấu (<code>à</code>, <code>á</code>, <code>ỉ</code>, <code>ư</code>...).</span><span class="lang-en">Standalone accented single vowels.</span></li>
+        </ul>
+      </section>
+
+      <section id="habits">
+        <h3><span class="lang-vi">6. Tab Tự học &amp; Bộ nhớ cá nhân</span><span class="lang-en">6. Habits &amp; Personal Memory Tab</span></h3>
+        <h4>6.1. <span class="lang-vi">Từ đã học &amp; Chờ duyệt</span><span class="lang-en">Learned &amp; Pending Rules</span></h4>
+        <ul>
+          <li><span class="lang-vi">Chọn nhanh 4 mức (Preset): <b>Cân bằng</b>, <b>Nhanh</b>, <b>Chờ duyệt</b>, hoặc <b>Tùy chỉnh</b> các ngưỡng <i>Auto sửa</i>, <i>Giữ EN</i>, <i>Phản đối tắt</i>, <i>Quên (ngày)</i>.</span><span class="lang-en">Quick presets: <b>Balanced</b>, <b>Fast</b>, <b>Review-First</b>, or <b>Custom</b> thresholds.</span></li>
+          <li><span class="lang-vi">Sửa trực tiếp cột <b>Thành ✎</b>, <b>Duyệt (Bật)</b>, <b>Tắt/Bật</b>, <b>Chốt vào rules.json</b>, hoặc <b>Export / Import</b> file <code>habits.json</code>.</span><span class="lang-en">Edit <b>Output ✎</b> inline, Approve, Toggle, Promote into <code>rules.json</code>, or Export/Import <code>habits.json</code>.</span></li>
+        </ul>
+        <h4>6.2. <span class="lang-vi">Bộ nhớ cá nhân (Personal Memory &amp; .telkeydb)</span><span class="lang-en">Personal Memory &amp; .telkeydb</span></h4>
+        <ul>
+          <li><b><span class="lang-vi">Tự học cụm 2–3 từ + Left Anchor:</span><span class="lang-en">2–3 Word Phrase Learning + Left Anchor:</span></b> <span class="lang-vi">Lưu vào <code>personal_memory.db.json</code> khi bạn gõ cụm có dấu, chọn trên Chip, hoặc sửa tay sau Backspace (soft-fix). Khi đạt ngưỡng <b>Tự nhảy sau</b> (mặc định 2 lần), gõ không dấu sẽ tự phục hồi theo thói quen của bạn.</span><span class="lang-en">Records accented phrases, Chip picks, and Backspace soft-fixes in <code>personal_memory.db.json</code>.</span></li>
+          <li><b><span class="lang-vi">Theo phong cách App:</span><span class="lang-en">App-Style Weighting:</span></b> <span class="lang-vi">Khi <b>MỞ</b>, phân tách tần suất <code>formal</code> (Word, Outlook, Docs) vs <code>informal</code> (Zalo, Messenger) để mỗi app dùng đúng văn phong. Khi <b>TẮT</b>, dùng chung 1 bộ đếm toàn cục.</span><span class="lang-en">When <b>ON</b>, separates <code>formal</code> vs <code>informal</code> frequency counts per app; when <b>OFF</b>, uses global counts.</span></li>
+          <li><b><span class="lang-vi">Xuất / Nhập &amp; Gộp / Khôi phục (<code>.telkeydb</code>):</span><span class="lang-en">Export / Merge / Restore (<code>.telkeydb</code>):</span></b> <span class="lang-vi">Đóng gói toàn bộ dữ liệu cá nhân (<code>manifest.json</code>, <code>personal_memory.db.json</code>, <code>habits.json</code>, <code>rules.json</code>) thành 1 file di động để chuyển máy hoặc sao lưu.</span><span class="lang-en">Portable bundle containing all personal memory, habits, and rules.</span></li>
+        </ul>
+        <h4>6.3. <span class="lang-vi">App loại trừ &amp; Profile</span><span class="lang-en">Excluded Apps &amp; Per-App Profiles</span></h4>
+        <ul>
+          <li><span class="lang-vi">Tự động tạm tắt Telex ở terminal / IDE / quản lý mật khẩu (<code>cmd</code>, <code>powershell</code>, <code>code</code>, <code>devenv</code>, <code>keepass</code>, <code>1password</code>, <code>bitwarden</code>...).</span><span class="lang-en">Built-in exclusions keep terminals, IDEs, and password managers untouched automatically.</span></li>
+          <li><span class="lang-vi">Gán profile riêng (<code>default</code>, <code>informal</code>, <code>formal</code>, <code>off</code>) cho từng tiến trình <code>.exe</code>.</span><span class="lang-en">Assign per-process modes (<code>default</code>, <code>informal</code>, <code>formal</code>, <code>off</code>).</span></li>
+        </ul>
+      </section>
+
+      <section id="ambiguous">
+        <h3><span class="lang-vi">7. Từ trùng, Chip [Tab] &amp; Tiny AI phân xử song ngữ (v4.0.0)</span><span class="lang-en">7. [Tab] Chip &amp; Tiny AI Bilingual Tie-Breaker (v4.0.0)</span></h3>
+        <ul>
+          <li><b><span class="lang-vi">Điền dấu cụm từ/câu không dấu:</span><span class="lang-en">Accentless Phrase Restoration:</span></b> <span class="lang-vi">Tự nhận diện cụm gõ không dấu (<code>bat dau → bắt đầu</code>, <code>quyen loi → quyền lợi</code>), tự bảo vệ tên riêng viết hoa giữa câu (<code>gap Tuan</code>), <code>snake_case</code>, <code>camelCase</code>, số và URL.</span><span class="lang-en">Restores accentless phrases while protecting Mid-sentence Proper Names, <code>snake_case</code>, <code>camelCase</code>, numbers, and URLs.</span></li>
+          <li><b><span class="lang-vi">Chip gợi ý <code>[Tab]</code> / <code>`</code>:</span><span class="lang-en"><code>[Tab]</code> / <code>`</code> Suggestion Chip:</span></b> <span class="lang-vi">Hiện ngay cạnh con trỏ cho từ đa nghĩa (vd <code>rus → rút / rust</code>, <code>tu dien → từ điển / tự điền</code>). Bấm <kbd>Tab</kbd>, <kbd>`</kbd> hoặc <kbd>Alt+1..3</kbd> để đổi và tự học lựa chọn.</span><span class="lang-en">Appears near the caret for ambiguous words/phrases; press <kbd>Tab</kbd>, <kbd>`</kbd>, or <kbd>Alt+1..3</kbd> to swap and learn.</span></li>
+          <li><b><span class="lang-vi">Ngữ cảnh thông minh (Im lặng):</span><span class="lang-en">Silent Context Matching:</span></b> <span class="lang-vi">Nhập các từ đứng trước (←) hoặc sau (→) cách nhau bởi <code>/</code> hoặc <code>,</code> (vd <code>install/using</code> → <code>rust</code>; <code>tiền/kinh</code> → <code>rút</code>).</span><span class="lang-en">Add left/right context words separated by <code>/</code> or <code>,</code> to resolve silently without showing the chip.</span></li>
+          <li><b><span class="lang-vi">Cuộn mượt không snap &amp; nút nhảy mục WinUI:</span><span class="lang-en">Zero-snap scroll &amp; WinUI section jump:</span></b> <span class="lang-vi">Lăn chuột qua bảng <code>DataGrid</code> / <code>ListBox</code> / <code>ComboBox</code> mượt xuống thẻ dưới không bị mất scroll hay snap hút ngược; góc dưới phải có nút mũi tên nhảy nhanh từng mục.</span><span class="lang-en">Smooth mouse-wheel pass-through across nested tables/lists with zero snap-back, plus floating WinUI jump pill.</span></li>
+        </ul>
+      </section>
+
+      <section id="corpus">
+        <h3><span class="lang-vi">8. Kho từ điển VN / EN tích hợp</span><span class="lang-en">8. Built-in VN / EN Dictionaries</span></h3>
+        <ul>
+          <li><span class="lang-vi">Tích hợp &amp; tự nạp offline ngay bên trong <code>TelKey.exe</code> (không cần tải thêm file): <b>9,138 âm tiết VN + 72,201 bigram ngữ cảnh</b> và <b>37,327 từ tiếng Anh + thuật ngữ kỹ thuật</b>.</span><span class="lang-en">Bundled and auto-loaded offline inside <code>TelKey.exe</code> (no extra files needed): <b>9,138 VN syllables + 72,201 bigrams</b> and <b>37,327 EN words + tech terms</b>.</span></li>
+          <li><span class="lang-vi">Hỗ trợ nạp thêm file từ điển riêng (<code>.txt</code>, <code>.tsv</code>, <code>.csv</code>, <code>.json</code>) cho cả Tiếng Việt và Tiếng Anh, cũng như nút <b>Khôi phục mặc định</b> an toàn bất cứ lúc nào.</span><span class="lang-en">Import extra VN or EN dictionaries (<code>.txt</code>, <code>.tsv</code>, <code>.csv</code>, <code>.json</code>) or restore built-in defaults anytime.</span></li>
+        </ul>
+      </section>
+
+      <section id="shortcuts">
+        <h3><span class="lang-vi">9. Trung tâm Phím tắt (Unified Shortcut Mapping)</span><span class="lang-en">9. Shortcut Mapping Center</span></h3>
+        <ul>
+          <li><span class="lang-vi">Map toàn bộ phím tắt trên 1 trang duy nhất: 3 slot VN ↔ EN, Chip chính (<kbd>Tab</kbd>), Chip phụ (<kbd>`</kbd> <code>Oemtilde</code>), chọn nhanh (#1/#2/#3), đóng Chip (<kbd>Esc</kbd>), Sửa nhanh (<kbd>Alt+/</kbd>), Thêm nhanh (<kbd>Alt+.</kbd>).</span><span class="lang-en">Unified rebinding for all 3 VN ↔ EN slots, Chip primary/secondary, Quick-Pick #1..#3, Dismiss, Quick-Fix, and Quick-Add.</span></li>
+          <li><span class="lang-vi">Tự phát hiện trùng phím real-time (hiện banner cảnh báo đỏ), hỗ trợ <kbd>Backspace</kbd> để tắt phím và nút <b>Khôi phục tất cả mặc định</b>.</span><span class="lang-en">Real-time conflict detection banner, <kbd>Backspace</kbd> to disable a slot, and <b>Reset All Defaults</b>.</span></li>
+          <li><span class="lang-vi">Phím <code>`</code> (Oemtilde) được bảo vệ thông minh: chỉ bắt khi Chip đang nổi, bỏ qua <code>Shift+`</code> (<code>~</code>) và tự tắt trong các app code bị loại trừ.</span><span class="lang-en">Backtick <code>`</code> only intercepts when Chip is visible, ignoring <code>Shift+`</code> and excluded code apps.</span></li>
+        </ul>
+      </section>
+
+      <section id="updater">
+        <h3><span class="lang-vi">10. Cập nhật tự động từ xa (kiểu G-Helper)</span><span class="lang-en">10. Remote Auto-Update (G-Helper Style)</span></h3>
+        <p><span class="lang-vi">Mỗi khi có bản mới, TelKey giúp bạn cập nhật cực dễ trong 1 lần bấm:</span><span class="lang-en">Whenever a new version ships, TelKey updates itself in one click:</span></p>
+        <ol>
+          <li><span class="lang-vi">TelKey tự kiểm tra <code>https://api.github.com/repos/HugoNguyenAn/TelKey/releases/latest</code> (hoặc <code>updateManifestUrl</code> trong <code>rules.json</code>).</span><span class="lang-en">Checks GitHub Releases API (or custom <code>updateManifestUrl</code> in <code>rules.json</code>).</span></li>
+          <li><span class="lang-vi">Nếu có bản mới hơn, nút <b>⬆ vX.Y.Z</b> hiện ngay ở thanh bên, trong thẻ Cập nhật và trên menu Tray.</span><span class="lang-en">When newer, an <b>⬆ vX.Y.Z</b> button appears in the sidebar, General tab, and Tray menu.</span></li>
+          <li><span class="lang-vi">Bấm cập nhật → tải gói <code>.zip</code>, thoát an toàn, thay thế file chương trình &amp; từ điển mặc định và <b>tự mở lại TelKey</b>.</span><span class="lang-en">Click Update → downloads <code>.zip</code>, exits cleanly, replaces binaries &amp; default corpus, and <b>restarts TelKey automatically</b>.</span></li>
+        </ol>
+        <div class="callout ok">
+          <span class="lang-vi"><b>Bảo toàn dữ liệu tuyệt đối:</b> Trình cập nhật <b>KHÔNG BAO GIỜ</b> ghi đè <code>rules.json</code>, <code>habits.json</code>, <code>personal_memory.db.json</code> hay từ điển riêng bạn đã import.</span>
+          <span class="lang-en"><b>Data-safe:</b> The updater <b>NEVER</b> overwrites your existing <code>rules.json</code>, <code>habits.json</code>, <code>personal_memory.db.json</code>, or custom dictionaries.</span>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h3><span class="lang-vi">11. Xử lý sự cố (FAQ)</span><span class="lang-en">11. Troubleshooting (FAQ)</span></h3>
+        <ul>
+          <li><b><span class="lang-vi">Không gõ được trong ứng dụng chạy quyền Admin (Task Manager, cmd, game):</span><span class="lang-en">Not typing in elevated apps:</span></b> <span class="lang-vi">Kiểm tra mục <i>Quyền Admin: Đang bật</i> trong menu chuột phải Tray (TelKey đã yêu cầu Admin qua manifest).</span><span class="lang-en">Verify <i>Admin Rights: Active</i> in the tray context menu.</span></li>
+          <li><b><span class="lang-vi">Cảm giác phím bị kẹt sau khi Sleep/Wake:</span><span class="lang-en">Hook feels stuck after Sleep/Wake:</span></b> <span class="lang-vi">Nhấp chuột phải icon khay → <b>Khởi động lại bộ gõ (Re-hook)</b>.</span><span class="lang-en">Right-click tray icon → <b>Restart Keyboard Hook (Re-hook)</b>.</span></li>
+          <li><b><span class="lang-vi">Gõ bị lặp ký tự / ra dấu lạ:</span><span class="lang-en">Double characters / strange marks:</span></b> <span class="lang-vi">Đảm bảo đã tắt UniKey, các bộ gõ khác hoặc Windows Vietnamese Telex mặc định cùng lúc.</span><span class="lang-en">Make sure UniKey, other Vietnamese IMEs, and Windows built-in Telex are closed.</span></li>
+          <li><b><span class="lang-vi">Chữ trên màn hình scale cao (150%–200%) bị mờ:</span><span class="lang-en">Blurry text on high-DPI monitors:</span></b> <span class="lang-vi">Đảm bảo file <code>TelKey.exe.config</code> nằm cùng thư mục với <code>TelKey.exe</code>.</span><span class="lang-en">Keep <code>TelKey.exe.config</code> next to <code>TelKey.exe</code>.</span></li>
+          <li><b><span class="lang-vi">Muốn về lại cấu hình gốc sạch sẽ:</span><span class="lang-en">Reset to clean defaults:</span></b> <span class="lang-vi">Thoát TelKey, xóa <code>rules.json</code> / <code>habits.json</code> / <code>personal_memory.db.json</code> rồi mở lại — TelKey sẽ tự tạo lại mặc định.</span><span class="lang-en">Exit TelKey, delete config JSON files, and relaunch to regenerate defaults.</span></li>
+        </ul>
+        <div class="callout warn">
+          <span class="lang-vi"><b>⚠ Cảnh báo nguồn tải chính thức:</b> TelKey™ CHỈ được phát hành tại <a href="https://github.com/HugoNguyenAn/TelKey/releases">github.com/HugoNguyenAn/TelKey/releases</a> — KHÔNG có website tải riêng ở bất cứ đâu. Báo cáo trang giả mạo: <a href="https://github.com/HugoNguyenAn/TelKey/issues/new?template=fake-site-report.yml">Fake Site Report</a> · <a href="https://github.com/HugoNguyenAn/TelKey/blob/main/docs/FAKE_SITE_PROTOCOL.md">Quy trình xử lý</a>.</span>
+          <span class="lang-en"><b>⚠ Official Source Warning:</b> TelKey™ is ONLY released at <a href="https://github.com/HugoNguyenAn/TelKey/releases">github.com/HugoNguyenAn/TelKey/releases</a> — NO standalone download website anywhere. Report fake sites: <a href="https://github.com/HugoNguyenAn/TelKey/issues/new?template=fake-site-report.yml">Fake Site Report</a> · <a href="https://github.com/HugoNguyenAn/TelKey/blob/main/docs/FAKE_SITE_PROTOCOL.md">Takedown Protocol</a>.</span>
+        </div>
+        <div class="callout warn">
+          <span class="lang-vi"><b>Open-Source Corpus Credits (v4.0.0):</b> Kiến trúc O(1) ngoại tuyến gồm <b>88K từ EN sạch</b> (<code>TelKey 37K</code> + <code>SymSpell en-80k</code> + <code>Hunspell/SCOWL</code> + <code>MorphyNet</code> + <code>OPUS-2024</code> lọc sạch + <code>rime-ice</code> tech), <b>78K VI bigrams</b> + <b>16K fixed collocations</b> (<code>tabidots/vn-freqs</code> Leipzig+OpenSub, <code>undertheseanlp/dictionary</code> 78K, <code>Viet74K</code>/<code>Viet39K</code>, <code>ibus-bamboo vietnamese.cm.dict</code>) và <b>1,039 tên riêng VN</b> (<code>vietnamese-namedb</code> MIT).</span>
+          <span class="lang-en"><b>Open-Source Corpus Credits (v4.0.0):</b> Offline O(1) engine combining <b>88K clean EN words</b> (<code>TelKey 37K</code> + <code>SymSpell en-80k</code> + <code>Hunspell/SCOWL</code> + <code>MorphyNet</code> + filtered <code>OPUS-2024</code> + <code>rime-ice</code> tech), <b>78K VI bigrams</b> + <b>16K fixed collocations</b> (<code>tabidots/vn-freqs</code> Leipzig+OpenSub, <code>undertheseanlp/dictionary</code> 78K, <code>Viet74K</code>/<code>Viet39K</code>, <code>ibus-bamboo vietnamese.cm.dict</code>), and <b>1,039 VN proper names</b> (<code>vietnamese-namedb</code> MIT).</span>
+        </div>
+        <div class="callout warn">
+          <span class="lang-vi"><b>TelKey v4.0.0</b> — Mã nguồn &amp; đóng gói đầy đủ · <b>vibed by Hugo 💖 Xmas 2026</b></span>
+          <span class="lang-en"><b>TelKey v4.0.0</b> — Full standalone package · <b>vibed by Hugo 💖 Xmas 2026</b></span>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+  function setMode(mode) {
+    var isFull = mode === 'full';
+    document.body.classList.toggle('mode-full', isFull);
+    var btnLite = document.getElementById('btnModeLite');
+    var btnFull = document.getElementById('btnModeFull');
+    if (btnLite) btnLite.classList.toggle('active', !isFull);
+    if (btnFull) btnFull.classList.toggle('active', isFull);
+    try { localStorage.setItem('telkey_guide_mode', isFull ? 'full' : 'lite'); } catch (e) {}
+  }
+  function toggleLang() {
+    document.body.classList.toggle('en');
+    try { localStorage.setItem('telkey_guide_lang', document.body.classList.contains('en') ? 'en' : 'vi'); } catch (e) {}
+  }
+  function toggleTheme() {
+    var root = document.documentElement;
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('telkey_guide_theme', next); } catch (e) {}
+  }
+  (function init() {
+    try {
+      var savedMode = localStorage.getItem('telkey_guide_mode');
+      setMode(savedMode === 'full' ? 'full' : 'lite');
+      var savedLang = localStorage.getItem('telkey_guide_lang');
+      if (savedLang === 'en') document.body.classList.add('en');
+      var savedTheme = localStorage.getItem('telkey_guide_theme');
+      if (savedTheme === 'light' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) {}
+  })();
+</script>
+</body>
+</html>

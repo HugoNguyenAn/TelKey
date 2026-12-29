@@ -1,0 +1,4 @@
+# Exclude offline HTML documentation/showcase pages from GitHub's language statistics bar
+# so this binary-only Windows app repository does not show a misleading "HTML 100%" bar.
+*.html linguist-detectable=false
+*.htm linguist-detectable=false

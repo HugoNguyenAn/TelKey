@@ -1,0 +1,5 @@
+# TelKey v3.1.1 Cryptographic Prior-Art Commitment (0-cost, no source disclosed)
+# Copyright (c) 2026 HugoNguyenAn. All Rights Reserved.
+# Reproducible source digest command (private repo): git archive --format=tar f73074ccbdf0f2fdb00198ceb471873cc136c3f2 | sha256sum
+4bbe4769a979f14cdf885d2a7032b4921b9ab6809dbed662944c5dd38fda1082  SHA256SUMS.txt
+c9461b3a097eabc209023c00bf96266c47cf1d3c47aea0e12789ac63f05a3309  TelKey-source-f73074c.tar

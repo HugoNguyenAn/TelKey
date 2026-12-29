@@ -1,0 +1,47 @@
+===============================================================================
+TelKey™ — Third-Party & Attribution Notice / Ghi nhận thành phần bên thứ ba
+Copyright © 2026 HugoNguyenAn. All Rights Reserved.
+===============================================================================
+
+This file supplements LICENSE.txt (Proprietary Freeware EULA).
+Tệp này bổ sung cho LICENSE.txt (Thỏa thuận bản quyền phần mềm miễn phí độc quyền).
+
+1. PROPRIETARY CORE / LÕI ĐỘC QUYỀN
+   - TelKey™ executable binaries, installer, Telex engine logic, Backspace
+     companion & [Tab] Chip heuristics, UI/UX design, icons, offline HTML
+     documentation/showcase, and dictionary scoring/integration are proprietary
+     works of HugoNguyenAn.
+   - Official source: https://github.com/HugoNguyenAn/TelKey
+   - Cryptographic prior-art proofs: see ./proof/ and ./SHA256SUMS.txt
+
+2. PLATFORM & RUNTIME / NỀN TẢNG HỆ THỐNG
+   - Microsoft .NET Framework 4.x and Windows Win32 / WPF / WinForms APIs are
+     trademarks and system components of Microsoft Corporation, already provided
+     by Windows 10/11 (not redistributed as third-party installers by TelKey™).
+
+3. REFERENCE DICTIONARY / WORDLIST DATASETS / TỪ ĐIỂN & DANH SÁCH TỪ THAM CHIẾU
+   - TelKey™ incorporates formatted/curated local lookup tables derived from
+     widely available Vietnamese (Viet74K-compatible vocabulary & frequency
+     statistics) and English (common & technical frequency wordlist) linguistic
+     resources strictly for offline local typing quality.
+   - Any underlying public wordlist data remains subject to its respective
+     originators' acknowledgments. TelKey™ does not claim exclusive copyright
+     over raw public-domain words of the Vietnamese or English languages;
+     proprietary rights apply to TelKey's original software, scoring algorithms,
+     selection, formatting, and integrated engine.
+
+4. README BADGES & VISUALS / HUY HIỆU HIỂN THỊ README
+   - Status badges displayed in README.md / README.en.md are rendered via
+     Shields.io (only on GitHub web pages). The TelKey™ desktop application,
+     TelKey_Showcase.html, and TelKey_Guide.html operate 100% offline with zero
+     external CDN requests.
+
+5. TRADEMARKS / NHÃN HIỆU
+   - "TelKey™" and "HugoNguyenAn" identify the official software and author.
+   - "Windows" and ".NET" are trademarks of Microsoft Corporation.
+   - "UniKey" (referenced solely for feature comparison and import compatibility)
+     is the product/mark of its respective author (Phạm Kim Long).
+   - "Ko-fi" is a trademark of its respective operator.
+   - All third-party marks belong to their respective owners and are mentioned
+     solely for factual identification or interoperability, with no implied
+     affiliation or endorsement.

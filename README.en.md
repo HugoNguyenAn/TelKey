@@ -1,0 +1,232 @@
+<p align="center">
+  <a href="README.md"><img src="https://img.shields.io/badge/Ng%C3%B4n%20ng%E1%BB%AF-Ti%E1%BA%BFng%20Vi%E1%BB%87t-555555?style=flat-square" alt="Tiếng Việt" /></a>
+  <a href="README.en.md"><img src="https://img.shields.io/badge/Language-English-0067C0?style=flat-square" alt="English" /></a>
+</p>
+
+# TelKey™ v4.0.0 — Smart Telex Companion (100% Offline Local)
+
+[![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-0078D4?logo=windows)](https://github.com/HugoNguyenAn/TelKey/releases/latest)
+[![Offline](https://img.shields.io/badge/Network-0%20Connections%20(Offline)-107C10)](#100-offline-proof--zero-telemetry)
+[![License](https://img.shields.io/badge/License-Freeware%20EULA%20(%C2%A9%20HugoNguyenAn)-blue)](LICENSE.txt)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/hugonguyenan)
+
+**TelKey™** is a **Smart Telex Companion** for Windows built for **effortless bilingual Vietnamese–English typing**: **type clean English even while Vietnamese (`V`) mode stays active**, cutting out annoying `V/E` toggling, with offline habit learning, a smart `[Tab]` Chip — and **100% local offline operation on your PC**.
+
+> [!NOTE]
+> **TelKey™** is free for personal, educational, and everyday use by **HugoNguyenAn** (see [`LICENSE.txt`](LICENSE.txt)). If you find it helpful, feel free to buy a coffee below!
+
+> [!WARNING]
+> **SOLE OFFICIAL DOWNLOAD SOURCE: [`github.com/HugoNguyenAn/TelKey/releases`](https://github.com/HugoNguyenAn/TelKey/releases)**
+> **TelKey™ has NO standalone download website anywhere** (no `.com`, `.vn`, `.net`, `.io`, landing page, or third-party mirror). Any other source offering TelKey™ is unauthorized and may be counterfeit or contain malware.
+> 🚨 Found a fake site? **[Report it fast on GitHub](https://github.com/HugoNguyenAn/TelKey/issues/new?template=fake-site-report.yml)** · **[Anti-Fake & Takedown Protocol (`docs/FAKE_SITE_PROTOCOL.md`)](docs/FAKE_SITE_PROTOCOL.md)**
+
+---
+
+## Interface Preview & Live Demo (Full HD)
+
+![TelKey v4.0.0 Showcase Hero (Full HD)](docs/showcase-hero.png)
+
+### Side-by-Side Bilingual Typing Preview (ref. UniKey 4.6 RC2)
+
+![Live Demo illustrating bilingual typing](docs/showcase-live-demo.gif)
+
+*Full interactive demo (virtual mechanical keyboard, dark/light toggle, key sounds, 6 scenarios, radar chart): download/open [`TelKey_Showcase.html`](TelKey_Showcase.html) locally (100% offline, zero external CDNs).*
+
+---
+
+## Signature Feature: Seamless Bilingual Typing & Local Habit Learning
+
+[![Bilingual Typing & Smart Local Learning — Full HD](docs/showcase-autolearn.png)](docs/showcase-autolearn.png)
+
+> **Stay in `V` mode and still type clean English.** Whether you mix Vietnamese with English at work (`đang review code xong deploy`), write variable names, or chat fast, TelKey reads surrounding context to preserve English words naturally — **dramatically reducing `V ↔ E` switching**.
+
+| Mechanism | Everyday Experience (100% On Your PC) |
+|---|---|
+| 🌐 **Seamless bilingual typing** | Keep `V` mode on and type English or technical terms cleanly without mangled accents. |
+| 🧠 **Personal phrase memory** | Remembers your favorite phrases locally; **Pin / Review / Delete** and back up via **`.telkeydb`**. |
+| ✨ **Accent restore & 2–3 word fixes** | Fast accentless typing or minor slips are restored naturally from sentence context. |
+| ⌨️ **`[Tab]` Chip & Backspace companion** | Fixing a word with Backspace or hitting an ambiguous pair pops a subtle suggestion chip (**5 frequency levels**). |
+| 🎛️ **One-tap presets & per-app rules** | Switch between Balanced, Minimal, Chat, Office, and Developer presets; customize rules per application. |
+| 🛡️ **Privacy filter & gentle decay** | Automatically skips passwords, URLs, emails, and numbers; unused items fade out cleanly. |
+
+---
+
+### Real Windows UI v4.0.0 (Light & Dark · Habit Learning · 0-Connection Audit)
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="docs/app-general-dark.png"><img src="docs/app-general-dark.png" alt="TelKey v4.0.0 Dark Mode" width="100%" /></a><br/>
+      <sub><b>General — Dark Mode</b> · <b>Quick Setup</b> right at the top</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="docs/app-general-light.png"><img src="docs/app-general-light.png" alt="TelKey v4.0.0 Light Mode" width="100%" /></a><br/>
+      <sub><b>General — Light Mode</b> · Click image for Full HD</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="docs/app-habits-dark.jpg"><img src="docs/app-habits-dark.jpg" alt="TelKey v4.0.0 Learning &amp; Habits Tab" width="100%" /></a><br/>
+      <sub><b>Learning &amp; Habits (sample data):</b> Presets, <code>[Tab]</code> Chip frequency, Personal Memory &amp; <code>.telkeydb</code></sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="docs/app-privacy-dark.png"><img src="docs/app-privacy-dark.png" alt="Live Network Audit: 0 active connections" width="100%" /></a><br/>
+      <sub><b>About &amp; Privacy:</b> Live OS audit confirms <b>0 TCP/UDP connections</b> + SHA-256 + password protection</sub>
+    </td>
+  </tr>
+</table>
+
+### v4.0.0 Technical Benchmark (642 Cases & Win32 SendInput — ref. UniKey 4.6 RC2)
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="docs/showcase-benchmark.png"><img src="docs/showcase-benchmark.png" alt="Benchmark v4.0.0 & 7-Axis Radar Chart" width="100%" /></a><br/>
+      <sub><b>642-Case Benchmark (v4.0.0): 87.56/100</b> (+8.25 vs UniKey-Simple 79.31 · Core VN <b>40/40</b> · <b>57%</b> fewer manual fixes: 49 → 21)</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="docs/showcase-matrix.png"><img src="docs/showcase-matrix.png" alt="Feature Comparison & Live RAM v4.0.0" width="100%" /></a><br/>
+      <sub><b>Feature Overview &amp; Live RAM:</b> <code>SendInput</code> live <b>46/54 (85.2%)</b> · ref. UniKeyNT.exe <b>14/54 (25.9%)</b> · Tray idle: ~39–52 MB WS (trimmed ~33.2 MB) · Settings open: <b>193.4 MB</b> (CPU 0.1%, Net 0 Mbps)</sub>
+    </td>
+  </tr>
+</table>
+
+| Benchmark (Dec 29, 2026) | Ref. UniKey 4.6 RC2 *(Build 230919)* | **TelKey v4.0.0** | Transparent Note |
+|---|---:|---:|---|
+| **642-Case Production Engine Score** | 79.31 / 100 | **87.56 / 100** *(+8.25)* | Up from 86.86 in v2.10 (`Default`: 87.46) |
+| **Live Win32 `SendInput` (54 Cases)** | 14 / 54 *(25.9%)* | **46 / 54 *(85.2%)*** | Sequential live runs on the same real PC (no conflicting hooks) |
+| **English Words in `V` Mode** | 427/469 *(91.0%)* | **450/469 *(95.9%)*** | **18/19** remaining misses offer a `[Tab]` chip |
+| **Core Vietnamese (`aaa/eee/ooo/ddd`...)** | 37/40 model *(live passes 4 escapes)* | **40/40 *(100%)*** | Up from 37/40 in v2.10 |
+| **Manual Corrections Needed (811 units)** | 49 | **21 *(−57%)*** | Down from 24 in v2.10 |
+| **EN Plural `-s` & Pattern-Aware** | 12/23 *(52.2%)* | **20/23 *(87.0%)*** | Protects `rests`, `resets`, `hers`, `rusts` |
+| **2–3 Word Compound Auto-Fix** | 6/40 *(15%)* | **14/40 *(35%)*** | 1-key `Backspace` undo |
+| **Full-Hook Latency / Live Idle RAM** | **14.9 MB WS / 3.0 MB Priv** | avg **18.89 µs/key** · **30.9 MB WS / 49.3 MB Priv** | UniKey uses less RAM, 502 ms startup |
+
+#### 17,849-Word Bilingual Benchmark (v4.0.0 — Dec 30, 2026 vs Open-Source IME Reference)
+
+> **1,213/1,213 unit tests PASS** · `TinyAI v2`: **50.6 ns/lookup** · `TinyAI v3`: **1.29 µs/call** · 17,849 words elapsed: **2,981 ms** *(**1.60× faster** than reference `4,756 ms`)*
+
+| Suite (words) | **TelKey v4.0.0** | Open-Source Bilingual IME *(ref.)* | Accuracy Δ |
+|---|---:|---:|---:|
+| `vi_standard_spoken` (4,713) | **99.98%** *(1 wrong)* | 99.92% *(4 wrong)* | **+0.06%** |
+| `en_single_words` (2,998) | **99.83%** *(5 wrong)* | 99.37% *(19 wrong)* | **+0.46%** |
+| `hard_cs_stress` (336) | **99.70%** *(1 wrong)* | 98.81% *(4 wrong)* | **+0.89%** |
+| `vsec_real_vi` (6,120) | **99.44%** *(34 wrong)* | 99.36% *(39 wrong)* | **+0.08%** |
+| `community_telex` (177) | **96.05%** *(7 wrong)* | 92.09% *(14 wrong)* | **+3.96%** |
+| `mixed_anh_viet_heldout` (1,087) | 99.54% *(5 wrong)* | 99.91% *(1 wrong)* | −0.37% |
+| `en_sentences` (2,418) | 99.63% *(9 wrong)* | 99.96% *(1 wrong)* | −0.33% |
+| **TOTAL (17,849 words)** | **99.65% *(62 wrong · 3.47/1k)*** | 99.54% *(82 wrong · 4.59/1k)* | **−24.4% errors · 1.60× faster** |
+
+> **Scope & methodology:** `1,458` test items (`17,849` words: 2–21 word sentences with punctuation/proper nouns, real-world VSEC corpus, EN–VI code-switching & community edge cases), run as a **deterministic pass (fixed seed, clean context reset per item)** directly against the Windows 64-bit production engine on the same PC. Sample prompts: *“tôi vừa deploy server mới lên cloud xong”*, *“anh cho em xin deadline của Teams với”*, *“lúc 10:30, bà cụ và ca sĩ gói 25 bộ ấm chén… ở Bình Định”*. *(`vi_standard_spoken` combines `240` standard + `242` conversational Vietnamese sentences = `4,713` words, `1` error.)*
+
+> *Note:* **UniKey** (by **Phạm Kim Long**, `unikey.org`) is native C++ so it uses significantly less RAM — both tools target different scopes. TelKey is independent, unaffiliated, and does not replace the UniKey brand.
+
+---
+
+## One-Click Install
+
+[![Download TelKeySetup v4.0.0](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_TelKeySetup--v4.0.0.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.0.0.exe)
+
+1. Click the blue button above to download **`TelKeySetup-v4.0.0.exe`** directly (no extraction required).
+2. Double-click the downloaded installer.
+   > [!IMPORTANT]
+   > **If Windows SmartScreen appears ("Windows protected your PC"):** Because community builds are unsigned (no commercial EV code-signing certificate yet), verify the SHA-256 hash below, then click **More info → Run anyway**.
+3. Keep the default options (Start Menu shortcut, launch with Windows) → click **Install** → **Launch TelKey now**.
+
+---
+
+## Portable Build & SHA-256 Verification
+
+- **Portable (`.zip`, includes 1-click auto-updater):** [`TelKey-v4.0.0-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.0.0-full-win64.zip)
+- **All Releases:** [github.com/HugoNguyenAn/TelKey/releases](https://github.com/HugoNguyenAn/TelKey/releases)
+- **Integrity Checksums:** [`SHA256SUMS.txt`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/SHA256SUMS.txt)
+
+Verify integrity in PowerShell before running:
+
+```powershell
+Get-FileHash .\TelKeySetup-v4.0.0.exe -Algorithm SHA256
+# Compare directly against SHA256SUMS.txt on the Release page
+```
+
+---
+
+## 💬 Feedback & Bug Reports
+
+- 👉 **[Submit Feedback / Bug Report via Google Form](https://docs.google.com/forms/d/e/1FAIpQLSfDXeFNISxD6xQRvgOCSa7WI3XZI6mOh6XFr5U9irfyv3cuYg/viewform)**
+- 👉 **[Open a GitHub Issue (Bug / Feature)](https://github.com/HugoNguyenAn/TelKey/issues/new/choose)**
+- 🚨 **[Report Fake / Impersonation Site Fast](https://github.com/HugoNguyenAn/TelKey/issues/new?template=fake-site-report.yml)** · full protocol in **[`docs/FAKE_SITE_PROTOCOL.md`](docs/FAKE_SITE_PROTOCOL.md)**
+- 🔒 **Private Security / DMCA Reports:** see [`SECURITY.md`](SECURITY.md)
+
+*Tip:* Inside TelKey → **About & Privacy**, click **Copy & Open Feedback Form** to quickly copy your Windows/TelKey version (zero keystrokes included).
+
+---
+
+## ☕ Buy Me a Coffee
+
+TelKey™ is released **free** for personal use. If it saves you time and frustration, feel free to support **HugoNguyenAn**:
+
+<table>
+  <tr>
+    <td align="center" width="220">
+      <img src="docs/donate_qr.jpg" alt="QR Support TelKey (Vietnam)" width="170" /><br/>
+      <sub><b>Vietnam:</b> Scan QR to tip any amount!</sub>
+    </td>
+    <td valign="top">
+      <p><b>International Users:</b> Support via PayPal / card:</p>
+      <p>
+        <a href="https://ko-fi.com/hugonguyenan" target="_blank">
+          <img src="https://img.shields.io/badge/Ko--fi-Support%20Hugo%20Nguyen%20An-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support on Ko-fi" />
+        </a>
+      </p>
+      <p><i>Direct link: <a href="https://ko-fi.com/hugonguyenan">ko-fi.com/hugonguyenan</a> — Thank you for fueling future TelKey updates &amp; upcoming apps!</i></p>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Key Highlights in TelKey™ v4.0.0
+
+- **Smart `[Tab]` Chips for Typical EN–VI Pairs & Plural `-s` Protection (v4.0.0):** Common collisions like **`rest ↔ rét`**, **`reset ↔ rết`**, **`es ↔ é`**, **`test ↔ tét`**, **`der ↔ dẻ`**, **`her ↔ hẻ`**, **`air ↔ ải`**, **`vis ↔ ví`**, **`list ↔ lít`**, **`most ↔ mót`**, **`cost ↔ cót`**, **`room ↔ rôm`**, **`seen ↔ sên`**, **`sense ↔ sến`**, **`tree ↔ trê`**, **`host ↔ hót`**, **`chips ↔ chíp`**, **`bits ↔ bít`** and any real Vietnamese word collision now show the **`[Tab]` chip** even in *Smart / Moderate / Minimal* modes (only non-word syllables like `să`/`ră`/`lă` stay hidden unless set to *Always*); keeps the chip alive after **`Space`** and learns when you press **`Tab`**; distinguishes English keystroke patterns (`reset` `e-s-e`) from Vietnamese (`reest`/`reets` → `rết`, `chân rết`); protects English `-s` plurals (`rests`, `resets`, `hers`, `rusts`).
+- **Streamlined Sidebar, 1.2× Simple Mode Scaling & 2027 Year of the Goat Card (v3.2.1):** Moved **Full / Simple** onto the same row as **Light/Dark** and **VI/EN** (order: **Find settings / added words (`Ctrl+F`)** → **`Light/Dark` | `Full/Simple` | `VI/EN`** → **`Guide` | `Update`**); bumped **Full Mode** text scale to `1.06×` and integrated **scroll-wheel Zoom `100%–150%` (2% steps)** remembered independently for both **Full** (`100%`) and **Simple** (`112%`) directly on the toggle button; redesigned the **New Year 2027 card** in emerald green & gold foil with crisp vector **lucky envelope & goat** plus subtle **glare-free cursor glow**; synced update-checker version with the main app.
+- **Bilingual Focus & Habit Learning Visuals (v3.1.7):** Added the Full HD `showcase-autolearn.png` diagram and a clean demo screenshot of *Learning & Habits*, fixed **`Ctrl + Shift`** assignment & switching across all toggle slots (`#1`, `#2`, `#3`) including direct key capture, moved **Quick Setup** to the top of *General*, restored labels for the 3 habit checkboxes, simplified friendly wording, and bundled built-in assets more compactly (**~1.0 MB**).
+- **Anti-Fake Warning & Quick Report (v3.1.3):** Prominent **GitHub-only official source warnings (no standalone download site)** across the app, installer, Quick Setup, README & docs; added an in-app **Quick Fake-Site Report** box (zero background telemetry), the **`fake-site-report.yml`** Issue Form, and a full takedown protocol in [`docs/FAKE_SITE_PROTOCOL.md`](docs/FAKE_SITE_PROTOCOL.md).
+
+- **Smart Telex Companion:** Learns your typing habits offline, handles flexible Vietnamese tone placement, and intelligently preserves English/technical words.
+- **5 Scenario Presets + Composable *"Occasional Coding"* & *"Standard Orthography"* toggles:** Switch smoothly between fast chat, formal writing, coding, and bilingual typing.
+- **5 `[Tab]` Chip Frequency Levels & Smart Backspace Companion:** When deleting back to fix a word or fighting rigid IME rules, TelKey offers an instant `[Tab]` suggestion chip.
+- **Live Memory Footprint & Ko-fi (v3.1.x–v4.0.0):** Compacts memory after dictionary load (live idle tray: **39–52 MB WS / 47–64 MB Private**, trimmed **~33.2 MB WS / 46.4 MB Private**); **real Task Manager reading with Settings open**: **193.4 MB RAM** (WS 251.5 / Priv 246.6 MB), **CPU 0.1%**, **Disk 0 MB/s**, **Network 0 Mbps**. *(Live `UniKeyNT.exe` baseline: 14.9 MB WS / 3.0 MB Private.)* Includes a zero-keystroke feedback button and the official Ko-fi support page.
+- **Windows 11 Fluent UI (Light/Dark & Per-Monitor DPI v2):** Automatically follows Windows light/dark theme and stays razor-sharp at high DPI scaling.
+
+---
+
+## 100% Offline Proof & Zero Telemetry
+
+All keyboard hooking and dictionary scoring happen locally on your PC — **zero keystrokes or personal data ever leave your device**:
+
+- **Built-in Live OS Socket Audit:** Open **About & Privacy** to inspect live TCP/UDP sockets owned by `TelKey.exe` (**0 active network connections**).
+- **Zero-Network Toggle:** Hard-blocks all application networking (including update checks).
+- **Password Guard:** Automatically suspends typing intervention and learning inside password fields.
+- **Independent Verification:** Double-check with Windows Resource Monitor (`resmon`), Windows Firewall, `netstat`, or read [`docs/PRIVACY_VERIFICATION.md`](docs/PRIVACY_VERIFICATION.md) and [`docs/GUIDE.md`](docs/GUIDE.md).
+
+---
+
+## Copyright, Trademarks & Timestamp Proof
+
+- **Ownership & Copyright:** **`Copyright © 2026 HugoNguyenAn. All Rights Reserved.`** (`TelKey™` — Proprietary Freeware, **not** open-source).
+- **Full Bilingual EULA (VI–EN):** [`LICENSE.txt`](LICENSE.txt) — free for personal, educational, and ordinary office typing; prohibits resale, commercial bundling, unauthorized mirroring/repacking, reverse engineering, stripping attribution, or impersonation.
+- **Third-Party Attribution:** [`NOTICE.txt`](NOTICE.txt) · **Security & DMCA Reporting:** [`SECURITY.md`](SECURITY.md).
+- **Cryptographic Timestamp Proofs (0-cost):** [`proof/`](proof/) — independently verifiable **RFC 3161** (DigiCert & FreeTSA) and **OpenTimestamps** (Bitcoin) proofs with zero source code disclosed.
+
+---
+
+## Frequently Asked Questions (FAQ)
+
+- **Is there a macOS version?**
+  TelKey currently supports **Windows 10/11 (64-bit)** because it relies on a Win32 low-level keyboard hook (`WH_KEYBOARD_LL`) and WPF/WinForms. A native macOS version requires a separate Swift rewrite and an Apple Developer certificate, planned once community support makes it feasible.
+- **How is TelKey built?**
+  Built with **AI-assisted / vibe-coding** workflows, verified by **1021 automated unit tests**, audited for **0 live network connections** on Windows, and dogfooded daily on real machines.
+
+---
+
+<sub>🌐 Xem bản Tiếng Việt đầy đủ tại **[`README.md`](README.md)**.</sub>

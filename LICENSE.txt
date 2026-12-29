@@ -1,0 +1,228 @@
+===============================================================================
+TelKey™ — Smart Telex Companion (100% Offline Local)
+END-USER LICENSE AGREEMENT / THỎA THUẬN BẢN QUYỀN SỬ DỤNG PHẦN MỀM (FREEWARE EULA)
+
+Copyright © 2026 HugoNguyenAn. All Rights Reserved.
+Phiên bản áp dụng / Applicable Release: v3.1.7 (Effective Date: 2026-12-29)
+Kênh phân phối chính thức / Official Repository:
+  https://github.com/HugoNguyenAn/TelKey
+===============================================================================
+
+-------------------------------------------------------------------------------
+PHẦN I — TIẾNG VIỆT (BẢN ĐẦY ĐỦ)
+-------------------------------------------------------------------------------
+
+QUAN TRỌNG: Vui lòng đọc kỹ thỏa thuận này trước khi tải xuống, cài đặt hoặc
+sử dụng phần mềm TelKey™. Việc bạn tải xuống, cài đặt hoặc sử dụng TelKey™
+đồng nghĩa với việc bạn chấp nhận toàn bộ các điều khoản dưới đây.
+
+1. QUYỀN SỞ HỮU & SỞ HỮU TRÍ TUỆ
+   - TelKey™ (bao gồm tệp thực thi, trình cài đặt, kiến trúc và thuật toán xử
+     lý Telex, bộ quy tắc gợi ý/ngữ cảnh, giao diện đồ họa, biểu tượng, tài
+     liệu hướng dẫn, trang giới thiệu và cách tích hợp/tối ưu bộ từ điển) là
+     tài sản trí tuệ độc quyền của tác giả cá nhân hoạt động dưới bút danh
+     "HugoNguyenAn" ("Tác giả").
+   - Phần mềm này là PHẦN MỀM ĐÓNG MÃ MIỄN PHÍ (Proprietary Freeware), KHÔNG
+     phải phần mềm mã nguồn mở (Open Source). Phần mềm chỉ được cấp phép sử
+     dụng, KHÔNG phải được bán hay chuyển nhượng quyền sở hữu.
+   - Quyền tác giả phát sinh tự động ngay khi tác phẩm được sáng tạo và được
+     bảo hộ theo Luật Sở hữu trí tuệ Việt Nam (bao gồm quyền đứng tên thật
+     hoặc bút danh theo Điều 19), Công ước Berne về bảo hộ các tác phẩm văn
+     học và nghệ thuật, Hiệp định WTO/TRIPS và các điều ước quốc tế liên quan.
+
+2. CẤP PHÉP SỬ DỤNG MIỄN PHÍ (FREEWARE LICENSE)
+   - Tác giả cấp cho bạn quyền sử dụng CÓ GIỚI HẠN, KHÔNG ĐỘC QUYỀN, KHÔNG
+     CHUYỂN NHƯỢNG, KHÔNG ĐƯỢC CẤP PHÉP LẠI và CÓ THỂ THU HỒI để tải về, cài
+     đặt và sử dụng miễn phí các bản phát hành chính thức nguyên bản của
+     TelKey™ cho:
+     (a) Mục đích cá nhân, học tập và nghiên cứu hợp pháp; và
+     (b) Công việc văn phòng/chuyên môn hàng ngày của cá nhân người dùng.
+   - Miễn phí không đồng nghĩa với cho phép khai thác thương mại, phân phối
+     lại hoặc tích hợp vào sản phẩm/dịch vụ của bên thứ ba.
+
+3. CÁC HÀNH VI BỊ NGHIÊM CẤM
+   Trừ khi được Tác giả chấp thuận trước bằng văn bản, bạn KHÔNG ĐƯỢC:
+   (a) Bán, cho thuê, thu phí truy cập, thương mại hóa, hoặc đóng gói TelKey™
+       vào bất kỳ sản phẩm thương mại, gói phần mềm trả phí hay dịch vụ nào;
+   (b) Tự ý tải lên lại (re-upload), sao chép lưu trữ công khai (mirror), phân
+       phối lại qua kho tải bên thứ ba, torrent, hoặc đóng gói lại (repack)
+       kèm quảng cáo, trình tải trung gian hay phần mềm khác (khuyến khích chỉ
+       chia sẻ đường dẫn trực tiếp tới trang GitHub chính thức);
+   (c) Dịch ngược (decompile), tháo rời (disassemble), phân tích ngược
+       (reverse engineer), bẻ khóa, vá nhị phân (patch) hoặc cố tình trích
+       xuất mã nguồn / bảng trọng số & thuật toán độc quyền của TelKey™ (trừ
+       phạm vi tối thiểu mà pháp luật bắt buộc không thể từ bỏ);
+   (d) Chỉnh sửa tệp thực thi, tạo sản phẩm phái sinh, hoặc gỡ bỏ/che khuất/
+       sửa đổi thông báo bản quyền (©), nhãn hiệu (™) và ghi công Tác giả;
+   (e) Mạo danh Tác giả, mạo danh bản phát hành chính thức, hoặc sử dụng tên
+       TelKey™ để gây hiểu nhầm hay phát tán tệp chứa mã độc.
+
+4. KÊNH PHÂN PHỐI CHÍNH THỨC & KIỂM CHỨNG TOÀN VẸN
+   - Mọi bản phát hành chính thức duy nhất được đăng tải tại:
+     https://github.com/HugoNguyenAn/TelKey (mục Releases).
+   - Mỗi bản phát hành đi kèm tệp kiểm chứng mã băm `SHA256SUMS.txt` và hồ sơ
+     bằng chứng dấu thời gian mật mã (RFC 3161 & OpenTimestamps) trong thư mục
+     `proof/`. Mọi bản cài đặt không khớp mã SHA-256 chính thức đều KHÔNG được
+     Tác giả xác nhận hoặc chịu trách nhiệm.
+
+5. NHÃN HIỆU & THƯƠNG HIỆU
+   - "TelKey™", biểu trưng/icon, nhận diện hình ảnh và tên hiệu "HugoNguyenAn"
+     thuộc quyền sở hữu riêng của Tác giả. Thỏa thuận này KHÔNG cấp bất kỳ
+     quyền sử dụng nhãn hiệu hoặc ngụ ý được Tác giả bảo trợ nào.
+
+6. THÀNH PHẦN BÊN THỨ BA
+   - Ghi nhận đối với nền tảng hệ thống và nguồn dữ liệu tham chiếu bên thứ ba
+     (nếu có) được trình bày đầy đủ trong tệp `NOTICE.txt` đi kèm.
+
+7. ỦNG HỘ TỰ NGUYỆN (DONATIONS)
+   - Mọi khoản ủng hộ tự nguyện (QR ngân hàng, Ko-fi hoặc kênh tương đương) chỉ
+     mang tính chất hỗ trợ tinh thần/duy trì phát triển, KHÔNG tạo ra quyền sở
+     hữu, cổ phần, hợp đồng bảo đảm dịch vụ hay quyền phân phối thương mại.
+
+8. CHẤM DỨT TỰ ĐỘNG
+   - Giấy phép này tự động chấm dứt ngay lập tức nếu bạn vi phạm bất kỳ điều
+     khoản nào tại Mục 3. Khi chấm dứt, bạn phải ngừng sử dụng và xóa bỏ mọi
+     bản sao vi phạm. Các điều khoản về Quyền sở hữu, Miễn trừ bảo hành, Giới
+     hạn trách nhiệm và Bảo vệ bản quyền tiếp tục có hiệu lực.
+
+9. MIỄN TRỪ BẢO HÀNH ("AS IS")
+   - PHẦN MỀM ĐƯỢC CUNG CẤP "NGUYÊN TRẠNG" ("AS IS") VÀ "NHƯ HIỆN CÓ" ("AS
+     AVAILABLE"), KHÔNG KÈM THEO BẤT KỲ CAM ĐOAN HAY BẢO ĐẢM NÀO, DÙ RÕ RÀNG
+     HAY NGỤ Ý, BAO GỒM NHƯNG KHÔNG GIỚI HẠN Ở BẢO ĐẢM VỀ TÍNH THƯƠNG MẠI,
+     PHÙ HỢP CHO MỤC ĐÍCH CỤ THỂ, TÍNH LIÊN TỤC KHÔNG LỖI HAY KHÔNG VI PHẠM.
+
+10. GIỚI HẠN TRÁCH NHIỆM
+    - TRONG PHẠM VI TỐI ĐA PHÁP LUẬT CHO PHÉP, TRONG MỌI TRƯỜNG HỢP TÁC GIẢ
+      ("HugoNguyenAn") KHÔNG CHỊU TRÁCH NHIỆM ĐỐI VỚI BẤT KỲ THIỆT HẠI TRỰC
+      TIẾP, GIÁN TIẾP, NGẪU NHIÊN, ĐẶC BIỆT, HỆ QUẢ HOẶC MẤT DỮ LIỆU / LỢI
+      NHUẬN / GIÁN ĐOẠN CÔNG VIỆC NÀO PHÁT SINH TỪ VIỆC SỬ DỤNG HOẶC KHÔNG THỂ
+      SỬ DỤNG PHẦN MỀM, KỂ CẢ KHI ĐÃ ĐƯỢC CẢNH BÁO VỀ KHẢ NĂNG XẢY RA THIỆT HẠI.
+
+11. THỰC THI BẢN QUYỀN (DMCA), LUẬT ÁP DỤNG & CẤP PHÉP THƯƠNG MẠI
+    - Mọi hành vi sao chép, phân phối trái phép, mạo danh hoặc phá hoại bản
+      quyền có thể bị xử lý theo Luật Sở hữu trí tuệ Việt Nam, Công ước Berne,
+      Hiệp định TRIPS và cơ chế gỡ bỏ bản quyền quốc tế (bao gồm thông báo
+      DMCA theo 17 U.S.C. § 512 trên GitHub, công cụ tìm kiếm và nhà cung cấp
+      dịch vụ lưu trữ).
+    - Nhu cầu cấp phép thương mại/doanh nghiệp hoặc báo cáo vi phạm bản quyền/
+      bảo mật: vui lòng liên hệ riêng theo hướng dẫn tại `SECURITY.md` hoặc
+      trang GitHub chính thức của dự án.
+
+12. TÍNH ĐỘC LẬP, BẢO LƯU QUYỀN & NGÔN NGỮ ƯU TIÊN
+    - Nếu bất kỳ điều khoản nào bị cơ quan có thẩm quyền tuyên vô hiệu, các
+      điều khoản còn lại vẫn giữ nguyên hiệu lực. Mọi quyền không được cấp rõ
+      ràng trong thỏa thuận này đều được Tác giả bảo lưu toàn bộ.
+    - Trong trường hợp có khác biệt giải thích giữa bản Tiếng Việt và bản Tiếng
+      Anh, bản Tiếng Việt sẽ được ưu tiên áp dụng trong phạm vi pháp luật cho
+      phép.
+
+
+-------------------------------------------------------------------------------
+PART II — ENGLISH (FULL TEXT)
+-------------------------------------------------------------------------------
+
+IMPORTANT: Read this End-User License Agreement ("Agreement") carefully before
+downloading, installing, or using TelKey™. By downloading, installing, or using
+the Software, you agree to be bound by all terms below.
+
+1. OWNERSHIP & INTELLECTUAL PROPERTY
+   - TelKey™ (including executables, installer, Telex engine architecture and
+     algorithms, heuristic/context rules, UI/UX design, icons, documentation,
+     showcase materials, and curated dictionary integration) is the proprietary
+     intellectual property of the individual author publishing under the
+     pseudonym "HugoNguyenAn" ("Author").
+   - This Software is PROPRIETARY FREEWARE — NOT open-source software. It is
+     licensed for use only, NOT sold or transferred.
+   - Copyright arises automatically upon creation and is protected worldwide
+     under the Berne Convention, the WTO/TRIPS Agreement, and the Law on
+     Intellectual Property of Vietnam (including author pseudonym rights under
+     Article 19).
+
+2. GRANT OF FREEWARE LICENSE
+   - Subject to strict compliance with this Agreement, the Author grants you a
+     limited, non-exclusive, non-transferable, non-sublicensable, revocable
+     license to download, install, and use unmodified official builds of
+     TelKey™ free of charge for:
+     (a) personal, educational, and lawful individual research purposes; and
+     (b) ordinary individual office or workplace typing.
+   - Free availability does NOT authorize commercial exploitation, bundling,
+     or redistribution by third parties.
+
+3. STRICT RESTRICTIONS
+   Unless expressly authorized in writing by the Author, you may NOT:
+   (a) sell, rent, lease, sublicense, monetize, charge fees for access to, or
+       incorporate TelKey™ into any commercial product, paid package, or
+       service;
+   (b) redistribute, mirror, re-upload to third-party download portals or
+       torrents, or repackage/bundle TelKey™ with advertisements, wrappers,
+       or other software (direct linking to the official GitHub repository is
+       welcomed and encouraged);
+   (c) reverse engineer, decompile, disassemble, patch, crack, or attempt to
+       derive source code or extract proprietary heuristic/weight data (except
+       solely to the extent expressly permitted by non-waivable local law);
+   (d) modify executables, create derivative works, or remove, obscure, or
+       alter any copyright (©), trademark (™), or attribution notice; or
+   (e) impersonate the Author or official releases, or use the TelKey™ name to
+       mislead users or distribute tampered/malicious binaries.
+
+4. OFFICIAL DISTRIBUTION & INTEGRITY
+   - The sole official distribution channel is:
+     https://github.com/HugoNguyenAn/TelKey (Releases section).
+   - Official releases are accompanied by `SHA256SUMS.txt` and independent
+     cryptographic timestamp proofs (RFC 3161 & OpenTimestamps) under `proof/`.
+     Copies failing SHA-256 verification are unauthorized and unverified.
+
+5. TRADEMARKS & BRAND RIGHTS
+   - "TelKey™", associated logos/icons, visual identity, and the "HugoNguyenAn"
+     author brand are retained exclusively by the Author. No trademark license
+     or endorsement is granted except factual reference to the official project.
+
+6. THIRD-PARTY NOTICES
+   - Acknowledgments for platform frameworks and referenced dictionary datasets
+     (if any) appear in the accompanying `NOTICE.txt` file.
+
+7. VOLUNTARY DONATIONS
+   - Optional tips/donations (via QR transfer, Ko-fi, or similar platforms)
+     solely support ongoing development. They do NOT confer ownership, equity,
+     warranty obligations, SLA guarantees, or commercial redistribution rights.
+
+8. AUTOMATIC TERMINATION
+   - This license terminates automatically and immediately upon any breach of
+     Section 3. Upon termination, you must cease using and delete all
+     unauthorized copies. Sections 1, 5, 9, 10, 11, and 12 survive termination.
+
+9. DISCLAIMER OF WARRANTY ("AS IS")
+   - THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF
+     ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+     OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, UNINTERRUPTED
+     OPERATION, AND NON-INFRINGEMENT.
+
+10. LIMITATION OF LIABILITY
+    - TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE
+      AUTHOR ("HugoNguyenAn") BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+      SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES, INCLUDING LOSS OF DATA,
+      PROFITS, OR BUSINESS INTERRUPTION, ARISING OUT OF OR IN CONNECTION WITH
+      THE USE OR INABILITY TO USE THE SOFTWARE, EVEN IF ADVISED OF THE
+      POSSIBILITY OF SUCH DAMAGES.
+
+11. COPYRIGHT ENFORCEMENT (DMCA), GOVERNING LAW & COMMERCIAL LICENSING
+    - Unauthorized copying, mirroring, repacking, or infringement may be
+      enforced under the Law on Intellectual Property of Vietnam, the Berne
+      Convention, the TRIPS Agreement, and international takedown procedures
+      (including DMCA notices under 17 U.S.C. § 512 submitted to GitHub,
+      search engines, and hosting providers).
+    - For commercial/enterprise licensing inquiries, security issues, or
+      copyright/impersonation reports, refer to `SECURITY.md` or the official
+      GitHub repository channels.
+
+12. SEVERABILITY, RESERVATION OF RIGHTS & LANGUAGE PRECEDENCE
+    - If any provision is held unenforceable, the remaining provisions stay in
+      full force. All rights not expressly granted herein are reserved by the
+      Author.
+    - In the event of any discrepancy between the Vietnamese and English texts,
+      the Vietnamese text shall prevail to the extent permitted by applicable
+      law.
+
+===============================================================================
+© 2026 HugoNguyenAn · TelKey™ — All Rights Reserved.
+===============================================================================
