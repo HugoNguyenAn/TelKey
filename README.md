@@ -3,7 +3,7 @@
   <a href="README.en.md"><img src="https://img.shields.io/badge/Language-English-555555?style=flat-square" alt="English" /></a>
 </p>
 
-# TelKey™ v4.1.1 — Set It & Forget It Bilingual Telex Companion (100% Offline)
+# TelKey™ v4.2.0 — Set It & Forget It Bilingual Telex Companion (100% Offline)
 
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-0078D4?logo=windows)](https://github.com/HugoNguyenAn/TelKey/releases/latest)
 [![Offline](https://img.shields.io/badge/Network-0%20Connections%20(Offline)-107C10)](#chứng-minh-100-offline--không-thu-thập-dữ-liệu)
@@ -24,7 +24,7 @@
 
 ## Xem trước giao diện & Live Demo (Full HD)
 
-![TelKey v4.1.1 Showcase Hero (Full HD)](docs/showcase-hero.png)
+![TelKey v4.2.0 Showcase Hero (Full HD)](docs/showcase-hero.png)
 
 ### Minh họa gõ song ngữ song song (tham chiếu UniKey 4.6 RC2)
 
@@ -52,22 +52,22 @@
 
 ---
 
-### Giao diện thật trên Windows v4.1.1 (Sáng, Tối & Tết Việt Nam · Thống kê & Heatmap · Tự học · 0 kết nối mạng)
+### Giao diện thật trên Windows v4.2.0 (Sáng, Tối & Tết Việt Nam · Thống kê & Heatmap · Tự học · 0 kết nối mạng)
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <a href="docs/app-general-dark.png"><img src="docs/app-general-dark.png" alt="TelKey v4.1.1 Giao diện Tối" width="100%" /></a><br/>
+      <a href="docs/app-general-dark.png"><img src="docs/app-general-dark.png" alt="TelKey v4.2.0 Giao diện Tối" width="100%" /></a><br/>
       <sub><b>Tổng quan &amp; Chung — Dark Mode</b> · Nút <b>Thiết lập nhanh</b> ngay đầu trang</sub>
     </td>
     <td align="center" width="50%">
-      <a href="docs/app-general-light.png"><img src="docs/app-general-light.png" alt="TelKey v4.1.1 Giao diện Sáng" width="100%" /></a><br/>
+      <a href="docs/app-general-light.png"><img src="docs/app-general-light.png" alt="TelKey v4.2.0 Giao diện Sáng" width="100%" /></a><br/>
       <sub><b>Tổng quan &amp; Chung — Light Mode</b> · Bấm ảnh để xem Full HD</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <a href="docs/app-habits-dark.jpg"><img src="docs/app-habits-dark.jpg" alt="TelKey v4.1.1 Tab Tự học &amp; Thói quen" width="100%" /></a><br/>
+      <a href="docs/app-habits-dark.jpg"><img src="docs/app-habits-dark.jpg" alt="TelKey v4.2.0 Tab Tự học &amp; Thói quen" width="100%" /></a><br/>
       <sub><b>Tự học &amp; Thói quen (dữ liệu mẫu):</b> Kịch bản gõ, tần suất Chip <code>[Tab]</code>, Bộ nhớ cá nhân &amp; <code>.telkeydb</code></sub>
     </td>
     <td align="center" width="50%">
@@ -77,22 +77,22 @@
   </tr>
 </table>
 
-### Đo chuẩn kỹ thuật v4.1.1 (642 case & Win32 SendInput — tham chiếu UniKey 4.6 RC2)
+### Đo chuẩn kỹ thuật v4.2.0 (642 case & Win32 SendInput — tham chiếu UniKey 4.6 RC2)
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <a href="docs/showcase-benchmark.png"><img src="docs/showcase-benchmark.png" alt="Biểu đồ Benchmark v4.1.1 & Radar 7 hạng mục" width="100%" /></a><br/>
-      <sub><b>Benchmark 642 case (v4.1.1): 87.56/100</b> (+8.25 vs UniKey-Simple 79.31 · Core VN <b>40/40</b> · giảm <b>57%</b> lần sửa tay: 49 → 21)</sub>
+      <a href="docs/showcase-benchmark.png"><img src="docs/showcase-benchmark.png" alt="Biểu đồ Benchmark v4.2.0 & Radar 7 hạng mục" width="100%" /></a><br/>
+      <sub><b>Benchmark 642 case (v4.2.0): 87.56/100</b> (+8.25 vs UniKey-Simple 79.31 · Core VN <b>40/40</b> · giảm <b>57%</b> lần sửa tay: 49 → 21)</sub>
     </td>
     <td align="center" width="50%">
-      <a href="docs/showcase-matrix.png"><img src="docs/showcase-matrix.png" alt="Bảng so sánh tính năng & RAM thực tế v4.1.1" width="100%" /></a><br/>
+      <a href="docs/showcase-matrix.png"><img src="docs/showcase-matrix.png" alt="Bảng so sánh tính năng & RAM thực tế v4.2.0" width="100%" /></a><br/>
       <sub><b>Đối chiếu tính năng &amp; RAM đo thật:</b> Live <code>SendInput</code> <b>46/54 (85.2%)</b> · tham chiếu UniKeyNT.exe <b>14/54 (25.9%)</b> · Khay nền: ~39–52 MB WS (nén ~33.2 MB) · Mở Cài đặt: <b>193.4 MB</b> (CPU 0.1%, Net 0 Mbps)</sub>
     </td>
   </tr>
 </table>
 
-| Bài kiểm tra (30/12/2026) | Tham chiếu UniKey 4.6 RC2 *(Build 230919)* | **TelKey v4.1.1** | Ghi chú minh bạch |
+| Bài kiểm tra (30/12/2026) | Tham chiếu UniKey 4.6 RC2 *(Build 230919)* | **TelKey v4.2.0** | Ghi chú minh bạch |
 |---|---:|---:|---|
 | **Tổng điểm 642 case (lõi production)** | 79.31 / 100 | **87.56 / 100** *(+8.25)* | Tăng từ 86.86 ở v2.10 (`Default`: 87.46) |
 | **Test gõ live Win32 `SendInput` (54 case)** | 14 / 54 *(25.9%)* | **46 / 54 *(85.2%)*** | Đo tuần tự trên cùng máy thật, không bật song song hook |
@@ -103,11 +103,11 @@
 | **Tự sửa cụm 2–3 tiếng** | 6/40 *(15%)* | **14/40 *(35%)*** | Hoàn tác 1 phím `Backspace` |
 | **Độ trễ full-hook / RAM nền thật** | **14.9 MB WS / 3.0 MB Priv** | avg **18.89 µs/phím** · nền **31.0 MB WS / 49.4 MB Priv** | Mở cửa sổ UI WPF: ~147–209 MB |
 
-#### Benchmark song ngữ 17,849 từ (v4.1.1 — 30/12/2026 vs tham chiếu mã nguồn mở)
+#### Benchmark song ngữ 17,849 từ (v4.2.0 — 30/12/2026 vs tham chiếu mã nguồn mở)
 
-> **1,243/1,243 unit tests PASS** · `TinyAI v2`: **39.7 ns/lookup** · `TinyAI v3`: **1.11 µs/call** · Xử lý 17,849 từ: **99.69%** *(giảm thêm **7 lỗi** so với v4.0.0: `62 → 55` lỗi · **`−32.9%` lỗi** so với tham chiếu `82` lỗi)*
+> **1,286/1,286 unit tests PASS** · `TinyAI v2`: **39.7 ns/lookup** · `TinyAI v3`: **1.11 µs/call** · Xử lý 17,849 từ: **99.69%** *(giảm thêm **7 lỗi** so với v4.0.0: `62 → 55` lỗi · **`−32.9%` lỗi** so với tham chiếu `82` lỗi)*
 
-| Bộ test (số từ) | **TelKey v4.1.1** | Bộ gõ song ngữ mã nguồn mở *(ref.)* | Chênh lệch chính xác |
+| Bộ test (số từ) | **TelKey v4.2.0** | Bộ gõ song ngữ mã nguồn mở *(ref.)* | Chênh lệch chính xác |
 |---|---:|---:|---:|
 | `vi_standard_spoken` (4,713) | **99.98%** *(1 lỗi)* | 99.92% *(4 lỗi)* | **+0.06%** |
 | `en_single_words` (2,998) | **99.83%** *(5 lỗi)* | 99.37% *(19 lỗi)* | **+0.46%** |
@@ -126,9 +126,9 @@
 
 ## Cài 1 chạm
 
-[![Tải TelKeySetup v4.1.1](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_T%E1%BA%A3i_b%E1%BA%A3n_c%C3%A0i_%C4%91%E1%BA%B7t_TelKeySetup--v4.1.1.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.1.1.exe)
+[![Tải TelKeySetup v4.2.0](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_T%E1%BA%A3i_b%E1%BA%A3n_c%C3%A0i_%C4%91%E1%BA%B7t_TelKeySetup--v4.2.0.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.2.0.exe)
 
-1. Bấm nút xanh ở trên để tải trực tiếp **`TelKeySetup-v4.1.1.exe`** (không cần giải nén).
+1. Bấm nút xanh ở trên để tải trực tiếp **`TelKeySetup-v4.2.0.exe`** (không cần giải nén).
 2. Nhấp đúp file vừa tải để cài đặt.
    > [!IMPORTANT]
    > **Nếu Windows hiện màn hình xanh SmartScreen ("Windows protected your PC"):** Do bản cộng đồng chưa mua chứng thư số thương mại, bạn chỉ cần bấm **More info** (Thông tin thêm) → **Run anyway** (Vẫn chạy).
@@ -138,14 +138,14 @@
 
 ## Portable & Kiểm chứng SHA-256
 
-- **Bản Portable (`.zip`, hỗ trợ auto-updater 1 chạm):** [`TelKey-v4.1.1-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.1.1-full-win64.zip)
+- **Bản Portable (`.zip`, hỗ trợ auto-updater 1 chạm):** [`TelKey-v4.2.0-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.2.0-full-win64.zip)
 - **Tất cả phiên bản Releases:** [github.com/HugoNguyenAn/TelKey/releases](https://github.com/HugoNguyenAn/TelKey/releases)
 - **File kiểm chứng toàn vẹn:** [`SHA256SUMS.txt`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/SHA256SUMS.txt)
 
 Kiểm tra nhanh mã SHA-256 bằng PowerShell trước khi chạy:
 
 ```powershell
-Get-FileHash .\TelKeySetup-v4.1.1.exe -Algorithm SHA256
+Get-FileHash .\TelKeySetup-v4.2.0.exe -Algorithm SHA256
 # Đối chiếu trực tiếp với SHA256SUMS.txt tại trang Release
 ```
 
@@ -186,7 +186,7 @@ TelKey được phát hành **miễn phí** cho cá nhân. Nếu bạn thấy h�
 
 ---
 
-## Điểm nổi bật trên TelKey™ v4.1.1
+## Điểm nổi bật trên TelKey™ v4.2.0
 
 - **🧧 Giao diện Tết Việt Nam (Xuân Đinh Mùi 2027):** Bấm vào chữ **`(i)`** trong thẻ *Chúc mừng năm mới 2027!* để bật/tắt ngay chủ đề sơn mài đỏ thẫm + vàng mai hoàng gia.
 - **📊 Thống kê gõ phím & Heatmap 12 tuần (100% cục bộ):** Đếm số từ mỗi ngày, số lần bấm `[Tab]` chấp nhận gợi ý, từ gõ nhiều nhất (Top 8), chuỗi ngày gõ và biểu đồ nhiệt 84 ngày (bật/tắt **Đếm** & **Heatmap** tùy ý, bỏ qua hoàn toàn ô mật khẩu/email/URL/số).
@@ -195,7 +195,7 @@ TelKey được phát hành **miễn phí** cho cá nhân. Nếu bạn thấy h�
 - **⚡ Phân xử ngữ cảnh siêu nhanh & chống nháy dấu (100% offline):** Gõ xen Anh–Việt mượt tự nhiên, không bị nháy dấu khó chịu khi đang gõ dở từ tiếng Anh — xử lý tức thì ngay trên máy.
 - **🔠 Bảo vệ câu IN HOA tiếng Việt & khôi phục dấu tự nhiên:** Gõ câu tiếng Việt viết hoa toàn bộ (vd `ĐANG VIẾT HOA NÓ`) không bị nhận nhầm thành viết tắt tiếng Anh; cụm từ gõ lướt thiếu dấu được điền dấu tự nhiên theo ngữ cảnh.
 
-- **Chip `[Tab]` chuẩn cho mọi cặp EN–VI điển hình & bảo vệ hậu tố `-s` (v4.1.1):** Các cặp quen thuộc như **`rest ↔ rét`**, **`reset ↔ rết`**, **`es ↔ é`**, **`test ↔ tét`**, **`der ↔ dẻ`**, **`her ↔ hẻ`**, **`air ↔ ải`**, **`vis ↔ ví`**, **`list ↔ lít`**, **`most ↔ mót`**, **`cost ↔ cót`**, **`room ↔ rôm`**, **`seen ↔ sên`**, **`sense ↔ sến`**, **`tree ↔ trê`**, **`host ↔ hót`**, **`chips ↔ chíp`**, **`bits ↔ bít`**... và mọi từ EN trùng từ Việt có nghĩa thật đều hiện **chip `[Tab]`** ngay cả ở chế độ *Thông minh / Vừa / Ít* (chỉ ẩn âm không phải từ Việt như `să`/`ră`/`lă`); giữ chip sống sau **`Space`** & tự học ngay khi bấm **`Tab`**; nhận diện pattern gõ Anh (`reset` `e-s-e`) vs Việt (`reest`/`reets` → `rết`, `chân rết`); bảo vệ số nhiều tiếng Anh (`rests`, `resets`, `hers`, `rusts`).
+- **Chip `[Tab]` chuẩn cho mọi cặp EN–VI điển hình & bảo vệ hậu tố `-s` (v4.2.0):** Các cặp quen thuộc như **`rest ↔ rét`**, **`reset ↔ rết`**, **`es ↔ é`**, **`test ↔ tét`**, **`der ↔ dẻ`**, **`her ↔ hẻ`**, **`air ↔ ải`**, **`vis ↔ ví`**, **`list ↔ lít`**, **`most ↔ mót`**, **`cost ↔ cót`**, **`room ↔ rôm`**, **`seen ↔ sên`**, **`sense ↔ sến`**, **`tree ↔ trê`**, **`host ↔ hót`**, **`chips ↔ chíp`**, **`bits ↔ bít`**... và mọi từ EN trùng từ Việt có nghĩa thật đều hiện **chip `[Tab]`** ngay cả ở chế độ *Thông minh / Vừa / Ít* (chỉ ẩn âm không phải từ Việt như `să`/`ră`/`lă`); giữ chip sống sau **`Space`** & tự học ngay khi bấm **`Tab`**; nhận diện pattern gõ Anh (`reset` `e-s-e`) vs Việt (`reest`/`reets` → `rết`, `chân rết`); bảo vệ số nhiều tiếng Anh (`rests`, `resets`, `hers`, `rusts`).
 - **Thanh bên gọn mới, cỡ chữ Đầy đủ / Đơn giản 1.2× & Thiệp Xuân Đinh Mùi 2027 (v3.2.1):** Đưa công tắc **Đầy đủ / Đơn giản** ra hàng ngang cùng **`Sáng/Tối`** và **`VI/EN`** (thứ tự: **Tìm cài đặt / từ đã thêm** → **`Sáng/Tối` | `Đầy đủ/Đơn giản` | `VI/EN`** → **`Hướng dẫn` | `Cập nhật`**); nâng cỡ chữ **Đầy đủ** bằng cỡ Đơn giản cũ (`1.06×`) và tích hợp **lăn chuột chỉnh Thu phóng `100%–150%` (bước `2%`)** lưu riêng cho cả **Đầy đủ** (`100%`) và **Đơn giản** (`112%`) ngay trên nút; thiệp năm mới **nền xanh ngọc – chữ vàng kim** kèm **bao lì xì**, **con dê** vector sắc nét & **glow ánh vàng dịu theo chuột** (không chói mắt); sửa đồng bộ phiên bản kiểm tra cập nhật.
 - **Gõ song ngữ Anh–Việt & Tự học trực quan (v3.2.0):** Bổ sung sơ đồ Full HD `showcase-autolearn.png`, ảnh demo sạch tab *Tự học & Thói quen*, sửa lỗi phím tắt **`Ctrl + Shift`** (bấm trực tiếp hoặc dùng nút nhanh đều hoạt động cho mọi ô `#1`, `#2`, `#3`), đưa nút **Thiết lập nhanh** lên ngay đầu *Tổng quan & Chung*, hiện đầy đủ nhãn 3 tùy chọn trong *Tự học & Thói quen*, gọn nhẹ câu chữ thân thiện và đóng gói tài nguyên tích hợp gọn hơn (**~1.0 MB**).
 - **Chống giả mạo & Báo cáo nhanh (v3.1.3):** Thêm cảnh báo rõ **chỉ tải chính thức tại GitHub (không có website tải riêng)** trong app, bộ cài, Thiết lập nhanh, README & tài liệu; thêm ô **Báo cáo trang / bản giả mạo nhanh** ngay trong app (không gửi ngầm), mẫu Issue **`fake-site-report.yml`** và quy trình xử lý/gỡ bỏ đầy đủ tại [`docs/FAKE_SITE_PROTOCOL.md`](docs/FAKE_SITE_PROTOCOL.md).
@@ -203,7 +203,7 @@ TelKey được phát hành **miễn phí** cho cá nhân. Nếu bạn thấy h�
 - **Smart Telex Companion:** Tự học thói quen gõ, bỏ dấu linh hoạt, xử lý thông minh khi gõ xen kẽ tiếng Anh kỹ thuật.
 - **5 Preset tình huống + kết hợp *"Thi thoảng code"* & *"Ưu tiên chính tả chuẩn"*:** Chuyển nhanh giữa Chat nhanh, Văn bản chuẩn, Lập trình, Gõ song ngữ...
 - **5 mức tần suất Chip `[Tab]` & Backspace Companion:** Khi xóa lùi (`Backspace`) sửa chữ hoặc kẹt rule cũ, TelKey bung Chip `[Tab]` gợi ý sửa ngay.
-- **RAM đo thật & Ko-fi (v3.1.x–v4.1.1):** Nén bộ nhớ sau khi nạp từ điển (khay nền live: **39–52 MB WS / 47–64 MB Private**, nén sâu **~33.2 MB WS / 46.4 MB Private**); **thực tế Task Manager khi mở cửa sổ Cài đặt**: **193.4 MB RAM** (WS 251.5 / Priv 246.6 MB), **CPU 0.1%**, **Disk 0 MB/s**, **Network 0 Mbps**. *(Đo đối chiếu trực tiếp `UniKeyNT.exe`: 14.9 MB WS / 3.0 MB Private.)* Tích hợp nút góp ý Google Form (0 phím gõ) và cổng Donate Ko-fi chính thức.
+- **RAM đo thật & Ko-fi (v3.1.x–v4.2.0):** Nén bộ nhớ sau khi nạp từ điển (khay nền live: **39–52 MB WS / 47–64 MB Private**, nén sâu **~33.2 MB WS / 46.4 MB Private**); **thực tế Task Manager khi mở cửa sổ Cài đặt**: **193.4 MB RAM** (WS 251.5 / Priv 246.6 MB), **CPU 0.1%**, **Disk 0 MB/s**, **Network 0 Mbps**. *(Đo đối chiếu trực tiếp `UniKeyNT.exe`: 14.9 MB WS / 3.0 MB Private.)* Tích hợp nút góp ý Google Form (0 phím gõ) và cổng Donate Ko-fi chính thức.
 - **Giao diện Fluent Windows 11 (Light/Dark & Per-Monitor DPI v2):** Tự đồng bộ sáng/tối theo Windows, sắc nét trên mọi độ phân giải.
 
 ---
@@ -233,7 +233,7 @@ TelKey xử lý toàn bộ hook bàn phím và từ điển hoàn toàn trên m�
 - **Có bản cho macOS không?**
   Hiện TelKey hỗ trợ **Windows 10/11 (64-bit)**. Bản cho macOS cần viết lại riêng + chứng chỉ Apple Developer và nằm trong kế hoạch khi có đủ nguồn lực/ủng hộ từ cộng đồng.
 - **TelKey được phát triển như thế nào?**
-  Phát triển theo hướng **AI-assisted / vibe-coding**, kiểm soát chất lượng bằng **1,243 bài kiểm thử tự động**, kiểm toán **0 kết nối mạng thực tế** trên Windows và sử dụng hằng ngày trên máy thật.
+  Phát triển theo hướng **AI-assisted / vibe-coding**, kiểm soát chất lượng bằng **1,286 bài kiểm thử tự động**, kiểm toán **0 kết nối mạng thực tế** trên Windows và sử dụng hằng ngày trên máy thật.
 
 ---
 
