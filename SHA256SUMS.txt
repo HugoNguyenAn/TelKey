@@ -1,3 +1,3 @@
-ab73000933a5eecc714a9828d444dd9a84e1e0ad298efe3ac84fdd2b9a1e72a9  TelKeySetup-v4.3.3.exe
-7e19bf7f7f30ee4ed58c036c42beeafd7f4b460f3910ff5cd4a2306cb86f0927  TelKey-v4.3.3-full-win64.zip
-209c3026c9f506794415ccc35d055fd3e2c8e32d1ca73db520741d6ba10f3d29  TelKey.exe
+fd5e19b84227bc667c29a56bfff5d7bf730fdcf3ecdef3418174ebd69adcbd06  TelKeySetup-v4.3.4.exe
+f794af5bc31b2085bfa32236f3be510ca4cd78a5aee6d0249708b68f94599ded  TelKey-v4.3.4-full-win64.zip
+6ae5a98e2dd59e132ca7b45e1bc7776fce6d051913e3856d3cc04e9b8f349137  TelKey.exe
