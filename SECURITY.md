@@ -11,7 +11,7 @@
 > [!WARNING]
 > **TelKey™ KHÔNG có bất kỳ website tải riêng nào** (không `.com`, `.vn`, `.net`, blog hay trang tải hộ). Mọi nguồn ngoài GitHub dưới đây đều là trái phép / nghi giả mạo.
 
-- Chỉ bản phát hành mới nhất (**`v3.1.7`**) tại **[GitHub Releases](https://github.com/HugoNguyenAn/TelKey/releases/latest)** được hỗ trợ.
+- Chỉ bản phát hành mới nhất (**`v4.3.3`**) tại **[GitHub Releases](https://github.com/HugoNguyenAn/TelKey/releases/latest)** được hỗ trợ.
 - Luôn đối chiếu mã băm **`SHA-256`** với tệp **`SHA256SUMS.txt`** đi kèm trên trang Release trước khi cài đặt.
 - Bằng chứng thời điểm mật mã (0đ, RFC 3161 & OpenTimestamps) của bản phát hành được lưu công khai tại thư mục [`proof/`](proof/).
 
@@ -35,7 +35,7 @@ Nếu bạn phát hiện trang web/kho tải khác **reup, gắn quảng cáo/ma
 > [!WARNING]
 > **TelKey™ has NO standalone download website anywhere.** Any download source outside the official GitHub repository below is unauthorized and may be counterfeit or contain malware.
 
-- Only the latest release (**`v3.1.7`**) from **[GitHub Releases](https://github.com/HugoNguyenAn/TelKey/releases/latest)** is officially supported.
+- Only the latest release (**`v4.3.3`**) from **[GitHub Releases](https://github.com/HugoNguyenAn/TelKey/releases/latest)** is officially supported.
 - Always verify file integrity against **`SHA256SUMS.txt`** published alongside each release.
 - Independent cryptographic timestamp proofs (RFC 3161 & OpenTimestamps) are published in [`proof/`](proof/).
 
