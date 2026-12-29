@@ -22,7 +22,7 @@
 
 ---
 
-## Xem trước giao diện & Live Demo (Full HD)
+## Live Demo
 
 ![TelKey v4.3.4 Showcase Hero (Full HD)](docs/showcase-hero.png)
 
