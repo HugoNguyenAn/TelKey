@@ -11,7 +11,7 @@
 > [!WARNING]
 > **TelKey™ KHÔNG có bất kỳ website tải riêng nào** (không `.com`, `.vn`, `.net`, blog hay trang tải hộ). Mọi nguồn ngoài GitHub dưới đây đều là trái phép / nghi giả mạo.
 
-- Chỉ bản phát hành mới nhất (**`v4.4.2`**) tại **[GitHub Releases](https://github.com/HugoNguyenAn/TelKey/releases/latest)** được hỗ trợ.
+- Chỉ bản phát hành mới nhất (**`v4.4.3`**) tại **[GitHub Releases](https://github.com/HugoNguyenAn/TelKey/releases/latest)** được hỗ trợ.
 - Luôn đối chiếu mã băm **`SHA-256`** với tệp **`SHA256SUMS.txt`** đi kèm trên trang Release trước khi cài đặt.
 - Bằng chứng thời điểm mật mã (0đ, RFC 3161 & OpenTimestamps) của bản phát hành được lưu công khai tại thư mục [`proof/`](proof/).
 
