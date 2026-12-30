@@ -3,7 +3,7 @@
   <a href="README.en.md"><img src="https://img.shields.io/badge/Language-English-0067C0?style=flat-square" alt="English" /></a>
 </p>
 
-# TelKey™ v4.3.5 — Set It & Forget It Bilingual Telex Companion (100% Offline Local)
+# TelKey™ v4.3.6 — Set It & Forget It Bilingual Telex Companion (100% Offline Local)
 
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-0078D4?logo=windows)](https://github.com/HugoNguyenAn/TelKey/releases/latest)
 [![Offline](https://img.shields.io/badge/Network-0%20Connections%20(Offline)-107C10)](#100-offline-proof--zero-telemetry)
@@ -24,7 +24,7 @@
 
 ## Interface Preview & Live Demo (Full HD)
 
-![TelKey v4.3.5 Showcase Hero (Full HD)](docs/showcase-hero.png)
+![TelKey v4.3.6 Showcase Hero (Full HD)](docs/showcase-hero.png)
 
 ### Side-by-Side Bilingual Typing Preview (ref. UniKey 4.6 RC2)
 
@@ -126,9 +126,9 @@
 
 ## One-Click Install
 
-[![Download TelKeySetup v4.3.5](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_TelKeySetup--v4.3.5.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.3.5.exe)
+[![Download TelKeySetup v4.3.6](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_TelKeySetup--v4.3.6.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.3.6.exe)
 
-1. Click the blue button above to download **`TelKeySetup-v4.3.5.exe`** directly (no extraction required).
+1. Click the blue button above to download **`TelKeySetup-v4.3.6.exe`** directly (no extraction required).
 2. Double-click the downloaded installer.
    > [!IMPORTANT]
    > **If Windows SmartScreen appears ("Windows protected your PC"):** Because community builds are unsigned (no commercial EV code-signing certificate yet), verify the SHA-256 hash below, then click **More info → Run anyway**.
@@ -138,14 +138,14 @@
 
 ## Portable Build & SHA-256 Verification
 
-- **Portable (`.zip`, includes 1-click auto-updater):** [`TelKey-v4.3.5-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.3.5-full-win64.zip)
+- **Portable (`.zip`, includes 1-click auto-updater):** [`TelKey-v4.3.6-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.3.6-full-win64.zip)
 - **All Releases:** [github.com/HugoNguyenAn/TelKey/releases](https://github.com/HugoNguyenAn/TelKey/releases)
 - **Integrity Checksums:** [`SHA256SUMS.txt`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/SHA256SUMS.txt)
 
 Verify integrity in PowerShell before running:
 
 ```powershell
-Get-FileHash .\TelKeySetup-v4.3.5.exe -Algorithm SHA256
+Get-FileHash .\TelKeySetup-v4.3.6.exe -Algorithm SHA256
 # Compare directly against SHA256SUMS.txt on the Release page
 ```
 
@@ -186,7 +186,9 @@ TelKey™ is released **free** for personal use. If it saves you time and frustr
 
 ---
 
-## Key Highlights in TelKey™ v4.3.5
+## Key Highlights in TelKey™ v4.3.6
+
+- **🛡️ Systemic Clean Self-Learning Guard (`v4.3.6`):** Stops accidental fast-typing slips from auto-creating keep-English rules or drifting ambiguous pair scores toward English. Protects common Vietnamese words (`bản`, `là`, `đã`, `mà`, `hệ`, `trường`, `mã`, `sét`, `bút`...), automatically prunes polluted learned entries on startup, and preserves all preset/vault preferences on save.
 
 - **🔤 Fixed Uppercase `DD`→`Đ` & Stronger Vietnamese-First Bilingual Guard (`v4.3.5`):** Pure uppercase Telex pairs (`DD`→`Đ`, `AA`→`Â`, `EE`→`Ê`, `OO`→`Ô`, `UW`→`Ư`) and late-Shift `dD`→`đ` now convert cleanly even at sentence start or with CapsLock on, while preventing preceding English/tech words (like `git push`) from overriding common Vietnamese words (`có`, `gì`, `sẽ`, `bên`, `thêm`, `tên`, `quên`, `cả`, `cơ`, `thê`, `hán`...) and stopping runaway auto-English count drift when skipping `[Tab]`.
 

@@ -3,7 +3,7 @@
   <a href="README.en.md"><img src="https://img.shields.io/badge/Language-English-555555?style=flat-square" alt="English" /></a>
 </p>
 
-# TelKey™ v4.3.5 - Powerful Telex Companion
+# TelKey™ v4.3.6 - Powerful Telex Companion
 
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-0078D4?logo=windows)](https://github.com/HugoNguyenAn/TelKey/releases/latest)
 [![Offline](https://img.shields.io/badge/Network-0%20Connections%20(Offline)-107C10)](#chứng-minh-100-offline--không-thu-thập-dữ-liệu)
@@ -24,7 +24,7 @@
 
 ## Live Demo
 
-![TelKey v4.3.5 Showcase Hero (Full HD)](docs/showcase-hero.png)
+![TelKey v4.3.6 Showcase Hero (Full HD)](docs/showcase-hero.png)
 
 ### Minh họa gõ song ngữ song song (tham chiếu UniKey 4.6 RC2)
 
@@ -126,9 +126,9 @@
 
 ## Cài 1 chạm
 
-[![Tải TelKeySetup v4.3.5](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_T%E1%BA%A3i_b%E1%BA%A3n_c%C3%A0i_%C4%91%E1%BA%B7t_TelKeySetup--v4.3.5.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.3.5.exe)
+[![Tải TelKeySetup v4.3.6](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_T%E1%BA%A3i_b%E1%BA%A3n_c%C3%A0i_%C4%91%E1%BA%B7t_TelKeySetup--v4.3.6.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.3.6.exe)
 
-1. Bấm nút xanh ở trên để tải trực tiếp **`TelKeySetup-v4.3.5.exe`** (không cần giải nén).
+1. Bấm nút xanh ở trên để tải trực tiếp **`TelKeySetup-v4.3.6.exe`** (không cần giải nén).
 2. Nhấp đúp file vừa tải để cài đặt.
    > [!IMPORTANT]
    > **Nếu Windows hiện màn hình xanh SmartScreen ("Windows protected your PC"):** Do bản cộng đồng chưa mua chứng thư số thương mại, bạn chỉ cần bấm **More info** (Thông tin thêm) → **Run anyway** (Vẫn chạy).
@@ -138,14 +138,14 @@
 
 ## Portable & Kiểm chứng SHA-256
 
-- **Bản Portable (`.zip`, hỗ trợ auto-updater 1 chạm):** [`TelKey-v4.3.5-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.3.5-full-win64.zip)
+- **Bản Portable (`.zip`, hỗ trợ auto-updater 1 chạm):** [`TelKey-v4.3.6-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.3.6-full-win64.zip)
 - **Tất cả phiên bản Releases:** [github.com/HugoNguyenAn/TelKey/releases](https://github.com/HugoNguyenAn/TelKey/releases)
 - **File kiểm chứng toàn vẹn:** [`SHA256SUMS.txt`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/SHA256SUMS.txt)
 
 Kiểm tra nhanh mã SHA-256 bằng PowerShell trước khi chạy:
 
 ```powershell
-Get-FileHash .\TelKeySetup-v4.3.5.exe -Algorithm SHA256
+Get-FileHash .\TelKeySetup-v4.3.6.exe -Algorithm SHA256
 # Đối chiếu trực tiếp với SHA256SUMS.txt tại trang Release
 ```
 
@@ -186,7 +186,9 @@ TelKey được phát hành **miễn phí** cho cá nhân. Nếu bạn thấy h�
 
 ---
 
-## Điểm nổi bật trên TelKey™ v4.3.5
+## Điểm nổi bật trên TelKey™ v4.3.6
+
+- **🛡️ Chặn tận gốc lỗi tự học lệch làm kẹt Telex (`v4.3.6`):** Ngừng tự động ghi nhận nhầm từ gõ nhanh/lỗi phím thành quy tắc giữ tiếng Anh hay cộng điểm ngược cho cặp từ trùng. Bảo vệ trọn vẹn các từ tiếng Việt phổ biến (`bản`, `là`, `đã`, `mà`, `hệ`, `trường`, `mã`, `sét`, `bút`...), tự dọn sạch quy tắc rác khi khởi động và giữ nguyên đầy đủ tùy chọn cá nhân khi tự lưu.
 
 - **🔤 Sửa dứt điểm gõ chữ hoa `DD`→`Đ` và giữ đúng mạch tiếng Việt (`v4.3.5`):** Không còn kẹt chữ `DD` thành `DD` hay `AA`→`AA` khi bật CapsLock / đầu câu (kể cả lỗi thả Shift trễ `dD`→`đ`), đồng thời chặn tình trạng từ kỹ thuật đứng trước (`git push`...) lấn sang các từ tiếng Việt phổ biến (`có`, `gì`, `sẽ`, `bên`, `thêm`, `tên`, `quên`, `cả`, `cơ`, `thê`, `hán`...) và dừng tự tăng điểm tiếng Anh khi bỏ qua `[Tab]`.
 
