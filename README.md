@@ -4,9 +4,10 @@
   <a href="README.en.md"><img src="https://img.shields.io/badge/Language-English-555555?style=flat-square" alt="English" /></a>
 </p>
 
-# TelKey™ v4.4.5 - Powerful Telex Companion
+# TelKey™ v4.4.6 - Powerful Telex Companion
 
-> **v4.4.5:** Cải thiện gõ từ đầu tiên (`bajn/banj → bạn`, `caafn/caanf → cần`, `af → à`) không cần học trước, bật mặc định trong trình soạn mã và terminal.
+> **v4.4.6:** Giữ thứ tự Space và Backspace khi gõ nhanh; “Gõ thử & chỉnh ưu tiên” giúp kiểm tra `af/vaf/laf → à/và/là`. `toát ↔ toast` đổi bằng `[Tab]`, `looxci → lỗi`.
+
 
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-0078D4?logo=windows)](https://github.com/HugoNguyenAn/TelKey/releases/latest)
 [![Offline](https://img.shields.io/badge/Network-0%20Connections%20(Offline)-107C10)](#chứng-minh-100-offline--không-thu-thập-dữ-liệu)
@@ -27,7 +28,7 @@
 
 ## Live Demo
 
-![TelKey v4.4.5 Showcase Hero (Full HD)](docs/showcase-hero.png)
+![TelKey v4.4.6 Showcase Hero (Full HD)](docs/showcase-hero.png)
 
 ### Minh họa gõ song ngữ song song (tham chiếu UniKey 4.6 RC2)
 
@@ -129,9 +130,9 @@
 
 ## Cài 1 chạm
 
-[![Tải TelKeySetup v4.4.5](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_T%E1%BA%A3i_b%E1%BA%A3n_c%C3%A0i_%C4%91%E1%BA%B7t_TelKeySetup--v4.4.5.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.4.5.exe)
+[![Tải TelKeySetup v4.4.6](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_T%E1%BA%A3i_b%E1%BA%A3n_c%C3%A0i_%C4%91%E1%BA%B7t_TelKeySetup--v4.4.6.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.4.6.exe)
 
-1. Bấm nút xanh ở trên để tải trực tiếp **`TelKeySetup-v4.4.5.exe`** (không cần giải nén).
+1. Bấm nút xanh ở trên để tải trực tiếp **`TelKeySetup-v4.4.6.exe`** (không cần giải nén).
 2. Nhấp đúp file vừa tải để cài đặt.
    > [!IMPORTANT]
    > **Nếu Windows hiện màn hình xanh SmartScreen ("Windows protected your PC"):** Do bản cộng đồng chưa mua chứng thư số thương mại, bạn chỉ cần bấm **More info** (Thông tin thêm) → **Run anyway** (Vẫn chạy).
@@ -141,14 +142,14 @@
 
 ## Portable & Kiểm chứng SHA-256
 
-- **Bản Portable (`.zip`, hỗ trợ auto-updater 1 chạm):** [`TelKey-v4.4.5-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.4.5-full-win64.zip)
+- **Bản Portable (`.zip`, hỗ trợ auto-updater 1 chạm):** [`TelKey-v4.4.6-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.4.6-full-win64.zip)
 - **Tất cả phiên bản Releases:** [github.com/HugoNguyenAn/TelKey/releases](https://github.com/HugoNguyenAn/TelKey/releases)
 - **File kiểm chứng toàn vẹn:** [`SHA256SUMS.txt`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/SHA256SUMS.txt)
 
 Kiểm tra nhanh mã SHA-256 bằng PowerShell trước khi chạy:
 
 ```powershell
-Get-FileHash .\TelKeySetup-v4.4.5.exe -Algorithm SHA256
+Get-FileHash .\TelKeySetup-v4.4.6.exe -Algorithm SHA256
 # Đối chiếu trực tiếp với SHA256SUMS.txt tại trang Release
 ```
 
@@ -189,11 +190,11 @@ TelKey được phát hành **miễn phí** cho cá nhân. Nếu bạn thấy h�
 
 ---
 
-## Điểm nổi bật trên TelKey™ v4.4.5
+## Điểm nổi bật trên TelKey™ v4.4.6
 
 - **⌨️ Hấp thụ trượt phím liền kề `c↔x` & `f↔d` với `[Tab]` đảo 2 chiều (`v4.4.5`):** Gõ nhanh chạm nhẹ phím kế cận không còn bật thành chuỗi chữ thô (`goxc/gocx → gõ`, `hojcx/hojxc → học`, `mafd/madf → mà`, `bafd → bà`, `gafd → gà`, `vafd → và`, `lafmd → làm`, `chuwcx → chữ`, `sawnxc → sẵn`, `truwowcsx → trước`, `giowfd → giờ`), luôn bấm **`[Tab]`** để đảo qua lại 2 chiều về chữ gốc.
 
-- **🇻🇳 Gõ đảo thứ tự `gi + w + o → giơ` & không mất chữ `k` khi hụt `Space` (`v4.4.5`):** Cả `giowis`, `giowsi`, `giwois`, `giwosi` đều ra **`giới`** (`giwof → giờ`, `giwor → giở`, `giwox → giỡ`, `giwoj → giợ`, `giwoif/giwofi → giời`). Ưu tiên tách không phá hủy trước khi tự sửa (`dduowjck → được k`, `dudowjck → được k`, `dduowjck o → được ko`, `dduowjcko → được ko`), cứu lỗi trễ phím `Space` (`cuarm ình → của mình`, vẫn đảo `[Tab]` được) và bật đầy đủ sửa lỗi gõ nhanh ngay trong khung chat Antigravity (cũng hỗ trợ mặc định ở VS Code/Terminal).
+- **🇻🇳 Gõ đảo thứ tự `gi + w + o → giơ` & không mất chữ `k` khi hụt `Space` (`v4.4.6`):** Cả `giowis`, `giowsi`, `giwois`, `giwosi` đều ra **`giới`** (`giwof → giờ`, `giwor → giở`, `giwox → giỡ`, `giwoj → giợ`, `giwoif/giwofi → giời`). Ưu tiên tách không phá hủy trước khi tự sửa (`dduowjck → được k`, `dudowjck → được k`, `dduowjck o → được ko`, `dduowjcko → được ko`), cứu lỗi trễ phím `Space` (`cuarm ình → của mình`, vẫn đảo `[Tab]` được) và bật đầy đủ sửa lỗi gõ nhanh ngay trong khung chat Antigravity (cũng hỗ trợ mặc định ở VS Code/Terminal).
 
 - **🔄 Hết lỗi `[Tab]` + gõ tiếp & `Esc` giữ vùng nhớ cũ (`v4.4.3`):** Đổi từ tiếng Việt sang tiếng Anh bằng `[Tab]` (vd `mã → max`) rồi gõ tiếp luôn giữ đúng chữ Anh (`max+TAB+imum → maximum`, hết sạch `mãimum` và đảo chữ). Bấm `Esc` đóng chip cũng reset sạch vùng nhớ gõ.
 
@@ -263,3 +264,4 @@ TelKey xử lý toàn bộ hook bàn phím và từ điển hoàn toàn trên m�
 ---
 
 <sub>🌐 Prefer English? Read the full English documentation in **[`README.en.md`](README.en.md)**.</sub>
+
