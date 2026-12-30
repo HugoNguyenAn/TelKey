@@ -3,7 +3,7 @@
   <a href="README.en.md"><img src="https://img.shields.io/badge/Language-English-0067C0?style=flat-square" alt="English" /></a>
 </p>
 
-# TelKey™ v4.4.3 — Set It & Forget It Bilingual Telex Companion (100% Offline Local)
+# TelKey™ v4.4.4 — Set It & Forget It Bilingual Telex Companion (100% Offline Local)
 
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-0078D4?logo=windows)](https://github.com/HugoNguyenAn/TelKey/releases/latest)
 [![Offline](https://img.shields.io/badge/Network-0%20Connections%20(Offline)-107C10)](#100-offline-proof--zero-telemetry)
@@ -24,7 +24,7 @@
 
 ## Interface Preview & Live Demo (Full HD)
 
-![TelKey v4.4.3 Showcase Hero (Full HD)](docs/showcase-hero.png)
+![TelKey v4.4.4 Showcase Hero (Full HD)](docs/showcase-hero.png)
 
 ### Side-by-Side Bilingual Typing Preview (ref. UniKey 4.6 RC2)
 
@@ -126,9 +126,9 @@
 
 ## One-Click Install
 
-[![Download TelKeySetup v4.4.3](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_TelKeySetup--v4.4.3.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.4.3.exe)
+[![Download TelKeySetup v4.4.4](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_TelKeySetup--v4.4.4.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.4.4.exe)
 
-1. Click the blue button above to download **`TelKeySetup-v4.4.3.exe`** directly (no extraction required).
+1. Click the blue button above to download **`TelKeySetup-v4.4.4.exe`** directly (no extraction required).
 2. Double-click the downloaded installer.
    > [!IMPORTANT]
    > **If Windows SmartScreen appears ("Windows protected your PC"):** Because community builds are unsigned (no commercial EV code-signing certificate yet), verify the SHA-256 hash below, then click **More info → Run anyway**.
@@ -138,14 +138,14 @@
 
 ## Portable Build & SHA-256 Verification
 
-- **Portable (`.zip`, includes 1-click auto-updater):** [`TelKey-v4.4.3-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.4.3-full-win64.zip)
+- **Portable (`.zip`, includes 1-click auto-updater):** [`TelKey-v4.4.4-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.4.4-full-win64.zip)
 - **All Releases:** [github.com/HugoNguyenAn/TelKey/releases](https://github.com/HugoNguyenAn/TelKey/releases)
 - **Integrity Checksums:** [`SHA256SUMS.txt`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/SHA256SUMS.txt)
 
 Verify integrity in PowerShell before running:
 
 ```powershell
-Get-FileHash .\TelKeySetup-v4.4.3.exe -Algorithm SHA256
+Get-FileHash .\TelKeySetup-v4.4.4.exe -Algorithm SHA256
 # Compare directly against SHA256SUMS.txt on the Release page
 ```
 
@@ -186,7 +186,11 @@ TelKey™ is released **free** for personal use. If it saves you time and frustr
 
 ---
 
-## Key Highlights in TelKey™ v4.4.3
+## Key Highlights in TelKey™ v4.4.4
+
+- **⌨️ Adjacent `c↔x` & `f↔d` Slip Absorption with 2-Way `[Tab]` Revert (`v4.4.4`):** Brushing a neighboring key while typing fast no longer flashes broken raw text (`goxc/gocx → gõ`, `hojcx/hojxc → học`, `mafd/madf → mà`, `bafd → bà`, `gafd → gà`, `vafd → và`, `lafmd → làm`, `chuwcx → chữ`, `sawnxc → sẵn`, `truwowcsx → trước`, `giowfd → giờ`), and **`[Tab]`** always toggles back and forth to the raw text anytime.
+
+- **🇻🇳 Out-of-Order `gi + w + o → giơ` & Non-Destructive Space-Miss Splitting (`v4.4.4`):** Both `giowis`/`giowsi` and `giwois`/`giwosi` output **`giới`** (`giwof → giờ`, `giwor → giở`, `giwox → giỡ`, `giwoj → giợ`, `giwoif/giwofi → giời`). Prioritizes splitting over deleting a letter (`dduowjck → được k`, `dudowjck → được k`, `dduowjck o → được ko`, `dduowjcko → được ko`), rescues late-Space rollover (`cuarm ình → của mình`, reversible via `[Tab]`), and enables fast-typing slip rescue inside Antigravity chat (while keeping VS Code/Terminals protected).
 
 - **🔄 Fixed `[Tab]` Continuation & `Esc` Reset (`v4.4.3`):** Switching a word from Vietnamese to English via `[Tab]` (e.g. `mã → max`) now keeps English locked as you keep typing (`max+TAB+imum → maximum`, no more `mãimum` or scrambled letters). Pressing `Esc` to dismiss cleanly resets the typing buffer.
 
