@@ -4,9 +4,9 @@
   <a href="README.en.md"><img src="https://img.shields.io/badge/Language-English-0067C0?style=flat-square" alt="English" /></a>
 </p>
 
-# TelKey™ v4.4.6 — Set It & Forget It Bilingual Telex Companion (100% Offline Local)
+# TelKey™ v4.4.7 — Set It & Forget It Bilingual Telex Companion (100% Offline Local)
 
-> **v4.4.6:** Keeps Space and Backspace in order during fast typing. “Test typing & preferences” previews `af/vaf/laf → à/và/là`; `[Tab]` toggles `toát ↔ toast`, and `looxci → lỗi`.
+> **v4.4.7:** Cleaner Vietnamese Telex: `chaajm → chậm`, `CHAAJM → CHẬM`; `chaa` + `Space` stays `châ` instead of being rewritten into another word. Useful fast-typing fixes such as `hieju → hiệu` still work.
 
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-0078D4?logo=windows)](https://github.com/HugoNguyenAn/TelKey/releases/latest)
 [![Offline](https://img.shields.io/badge/Network-0%20Connections%20(Offline)-107C10)](#100-offline-proof--zero-telemetry)
@@ -27,7 +27,7 @@
 
 ## Interface Preview & Live Demo (Full HD)
 
-![TelKey v4.4.6 Showcase Hero (Full HD)](docs/showcase-hero.png)
+![TelKey v4.4.7 Showcase Hero (Full HD)](docs/showcase-hero.png)
 
 ### Side-by-Side Bilingual Typing Preview (ref. UniKey 4.6 RC2)
 
@@ -108,7 +108,7 @@
 
 #### 17,849-Word Bilingual Benchmark (v4.2.0 — Dec 30, 2026 vs Open-Source IME Reference)
 
-> **1,927/1,927 unit tests PASS** · `TinyAI v2`: **39.7 ns/lookup** · `TinyAI v3`: **1.11 µs/call** · 17,849 words: **99.69%** *(**7 fewer errors** vs v4.0.0: `62 → 55` · **`−32.9%` errors** vs reference `82`)*
+> **1,937/1,937 unit tests PASS** · `TinyAI v2`: **39.7 ns/lookup** · `TinyAI v3`: **1.11 µs/call** · 17,849 words: **99.69%** *(**7 fewer errors** vs v4.0.0: `62 → 55` · **`−32.9%` errors** vs reference `82`)*
 
 | Suite (words) | **TelKey v4.2.0** | Open-Source Bilingual IME *(ref.)* | Accuracy Δ |
 |---|---:|---:|---:|
@@ -129,9 +129,9 @@
 
 ## One-Click Install
 
-[![Download TelKeySetup v4.4.6](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_TelKeySetup--v4.4.6.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.4.6.exe)
+[![Download TelKeySetup v4.4.7](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_TelKeySetup--v4.4.7.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.4.7.exe)
 
-1. Click the blue button above to download **`TelKeySetup-v4.4.6.exe`** directly (no extraction required).
+1. Click the blue button above to download **`TelKeySetup-v4.4.7.exe`** directly (no extraction required).
 2. Double-click the downloaded installer.
    > [!IMPORTANT]
    > **If Windows SmartScreen appears ("Windows protected your PC"):** Because community builds are unsigned (no commercial EV code-signing certificate yet), verify the SHA-256 hash below, then click **More info → Run anyway**.
@@ -141,14 +141,14 @@
 
 ## Portable Build & SHA-256 Verification
 
-- **Portable (`.zip`, includes 1-click auto-updater):** [`TelKey-v4.4.6-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.4.6-full-win64.zip)
+- **Portable (`.zip`, includes 1-click auto-updater):** [`TelKey-v4.4.7-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.4.7-full-win64.zip)
 - **All Releases:** [github.com/HugoNguyenAn/TelKey/releases](https://github.com/HugoNguyenAn/TelKey/releases)
 - **Integrity Checksums:** [`SHA256SUMS.txt`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/SHA256SUMS.txt)
 
 Verify integrity in PowerShell before running:
 
 ```powershell
-Get-FileHash .\TelKeySetup-v4.4.6.exe -Algorithm SHA256
+Get-FileHash .\TelKeySetup-v4.4.7.exe -Algorithm SHA256
 # Compare directly against SHA256SUMS.txt on the Release page
 ```
 
@@ -189,7 +189,9 @@ TelKey™ is released **free** for personal use. If it saves you time and frustr
 
 ---
 
-## Key Highlights in TelKey™ v4.4.6
+## Key Highlights in TelKey™ v4.4.7
+
+- **🇻🇳 Clear Telex Stays Intact (`v4.4.7`):** `chaa → châ`, `chaajm → chậm`, and `CHAAJM → CHẬM` are preserved even after pressing `Space`, instead of being rewritten to `cha`, `chà`, `chân`… Older habits can no longer override an unambiguous Telex sequence, while useful fast-typing fixes such as `hieju → hiệu` still work.
 
 - **⌨️ Adjacent `c↔x` & `f↔d` Slip Absorption with 2-Way `[Tab]` Revert (`v4.4.6`):** Brushing a neighboring key while typing fast no longer flashes broken raw text (`goxc/gocx → gõ`, `hojcx/hojxc → học`, `mafd/madf → mà`, `bafd → bà`, `gafd → gà`, `vafd → và`, `lafmd → làm`, `chuwcx → chữ`, `sawnxc → sẵn`, `truwowcsx → trước`, `giowfd → giờ`), and **`[Tab]`** always toggles back and forth to the raw text anytime.
 
@@ -258,7 +260,7 @@ All keyboard hooking and dictionary scoring happen locally on your PC — **zero
 - **Is there a macOS version?**
   TelKey currently supports **Windows 10/11 (64-bit)** because it relies on a Win32 low-level keyboard hook (`WH_KEYBOARD_LL`) and WPF/WinForms. A native macOS version requires a separate Swift rewrite and an Apple Developer certificate, planned once community support makes it feasible.
 - **How is TelKey built?**
-  Built with **AI-assisted / vibe-coding** workflows, verified by **1,927 automated unit tests**, audited for **0 live network connections** on Windows, and dogfooded daily on real machines.
+  Built with **AI-assisted / vibe-coding** workflows, verified by **1,937 automated unit tests**, audited for **0 live network connections** on Windows, and dogfooded daily on real machines.
 
 ---
 

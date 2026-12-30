@@ -4,9 +4,9 @@
   <a href="README.en.md"><img src="https://img.shields.io/badge/Language-English-555555?style=flat-square" alt="English" /></a>
 </p>
 
-# TelKey™ v4.4.6 - Powerful Telex Companion
+# TelKey™ v4.4.7 - Powerful Telex Companion
 
-> **v4.4.6:** Giữ thứ tự Space và Backspace khi gõ nhanh; “Gõ thử & chỉnh ưu tiên” giúp kiểm tra `af/vaf/laf → à/và/là`. `toát ↔ toast` đổi bằng `[Tab]`, `looxci → lỗi`.
+> **v4.4.7:** Gõ Telex chuẩn hơn: `chaajm → chậm`, `CHAAJM → CHẬM`; `chaa` + `Space` giữ `châ`, không bị tự sửa sang từ khác. Các ca sửa gõ nhanh hữu ích như `hieju → hiệu` vẫn hoạt động.
 
 
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-0078D4?logo=windows)](https://github.com/HugoNguyenAn/TelKey/releases/latest)
@@ -28,7 +28,7 @@
 
 ## Live Demo
 
-![TelKey v4.4.6 Showcase Hero (Full HD)](docs/showcase-hero.png)
+![TelKey v4.4.7 Showcase Hero (Full HD)](docs/showcase-hero.png)
 
 ### Minh họa gõ song ngữ song song (tham chiếu UniKey 4.6 RC2)
 
@@ -109,7 +109,7 @@
 
 #### Benchmark song ngữ 17,849 từ (v4.2.0 — 30/12/2026 vs tham chiếu mã nguồn mở)
 
-> **1,927/1,927 unit tests PASS** · `TinyAI v2`: **39.7 ns/lookup** · `TinyAI v3`: **1.11 µs/call** · Xử lý 17,849 từ: **99.69%** *(giảm thêm **7 lỗi** so với v4.0.0: `62 → 55` lỗi · **`−32.9%` lỗi** so với tham chiếu `82` lỗi)*
+> **1,937/1,937 unit tests PASS** · `TinyAI v2`: **39.7 ns/lookup** · `TinyAI v3`: **1.11 µs/call** · Xử lý 17,849 từ: **99.69%** *(giảm thêm **7 lỗi** so với v4.0.0: `62 → 55` lỗi · **`−32.9%` lỗi** so với tham chiếu `82` lỗi)*
 
 | Bộ test (số từ) | **TelKey v4.2.0** | Bộ gõ song ngữ mã nguồn mở *(ref.)* | Chênh lệch chính xác |
 |---|---:|---:|---:|
@@ -130,9 +130,9 @@
 
 ## Cài 1 chạm
 
-[![Tải TelKeySetup v4.4.6](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_T%E1%BA%A3i_b%E1%BA%A3n_c%C3%A0i_%C4%91%E1%BA%B7t_TelKeySetup--v4.4.6.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.4.6.exe)
+[![Tải TelKeySetup v4.4.7](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_T%E1%BA%A3i_b%E1%BA%A3n_c%C3%A0i_%C4%91%E1%BA%B7t_TelKeySetup--v4.4.7.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.4.7.exe)
 
-1. Bấm nút xanh ở trên để tải trực tiếp **`TelKeySetup-v4.4.6.exe`** (không cần giải nén).
+1. Bấm nút xanh ở trên để tải trực tiếp **`TelKeySetup-v4.4.7.exe`** (không cần giải nén).
 2. Nhấp đúp file vừa tải để cài đặt.
    > [!IMPORTANT]
    > **Nếu Windows hiện màn hình xanh SmartScreen ("Windows protected your PC"):** Do bản cộng đồng chưa mua chứng thư số thương mại, bạn chỉ cần bấm **More info** (Thông tin thêm) → **Run anyway** (Vẫn chạy).
@@ -142,14 +142,14 @@
 
 ## Portable & Kiểm chứng SHA-256
 
-- **Bản Portable (`.zip`, hỗ trợ auto-updater 1 chạm):** [`TelKey-v4.4.6-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.4.6-full-win64.zip)
+- **Bản Portable (`.zip`, hỗ trợ auto-updater 1 chạm):** [`TelKey-v4.4.7-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.4.7-full-win64.zip)
 - **Tất cả phiên bản Releases:** [github.com/HugoNguyenAn/TelKey/releases](https://github.com/HugoNguyenAn/TelKey/releases)
 - **File kiểm chứng toàn vẹn:** [`SHA256SUMS.txt`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/SHA256SUMS.txt)
 
 Kiểm tra nhanh mã SHA-256 bằng PowerShell trước khi chạy:
 
 ```powershell
-Get-FileHash .\TelKeySetup-v4.4.6.exe -Algorithm SHA256
+Get-FileHash .\TelKeySetup-v4.4.7.exe -Algorithm SHA256
 # Đối chiếu trực tiếp với SHA256SUMS.txt tại trang Release
 ```
 
@@ -190,7 +190,9 @@ TelKey được phát hành **miễn phí** cho cá nhân. Nếu bạn thấy h�
 
 ---
 
-## Điểm nổi bật trên TelKey™ v4.4.6
+## Điểm nổi bật trên TelKey™ v4.4.7
+
+- **🇻🇳 Giữ đúng Telex rõ ràng, không bị tự sửa nhầm (`v4.4.7`):** `chaa → châ`, `chaajm → chậm`, `CHAAJM → CHẬM` được giữ nguyên kể cả khi bấm `Space`, không còn tự đổi sang `cha`, `chà`, `chân`… Thói quen cũ không thể ghi đè một chuỗi Telex đã rõ ràng, trong khi các ca sửa lỗi gõ nhanh hữu ích như `hieju → hiệu` vẫn hoạt động.
 
 - **⌨️ Hấp thụ trượt phím liền kề `c↔x` & `f↔d` với `[Tab]` đảo 2 chiều (`v4.4.5`):** Gõ nhanh chạm nhẹ phím kế cận không còn bật thành chuỗi chữ thô (`goxc/gocx → gõ`, `hojcx/hojxc → học`, `mafd/madf → mà`, `bafd → bà`, `gafd → gà`, `vafd → và`, `lafmd → làm`, `chuwcx → chữ`, `sawnxc → sẵn`, `truwowcsx → trước`, `giowfd → giờ`), luôn bấm **`[Tab]`** để đảo qua lại 2 chiều về chữ gốc.
 
@@ -259,9 +261,8 @@ TelKey xử lý toàn bộ hook bàn phím và từ điển hoàn toàn trên m�
 - **Có bản cho macOS không?**
   Hiện TelKey hỗ trợ **Windows 10/11 (64-bit)**. Bản cho macOS cần viết lại riêng + chứng chỉ Apple Developer và nằm trong kế hoạch khi có đủ nguồn lực/ủng hộ từ cộng đồng.
 - **TelKey được phát triển như thế nào?**
-  Phát triển theo hướng **AI-assisted / vibe-coding**, kiểm soát chất lượng bằng **1,927 bài kiểm thử tự động**, kiểm toán **0 kết nối mạng thực tế** trên Windows và sử dụng hằng ngày trên máy thật.
+  Phát triển theo hướng **AI-assisted / vibe-coding**, kiểm soát chất lượng bằng **1,937 bài kiểm thử tự động**, kiểm toán **0 kết nối mạng thực tế** trên Windows và sử dụng hằng ngày trên máy thật.
 
 ---
 
 <sub>🌐 Prefer English? Read the full English documentation in **[`README.en.md`](README.en.md)**.</sub>
-
