@@ -4,9 +4,9 @@
   <a href="README.en.md"><img src="https://img.shields.io/badge/Language-English-0067C0?style=flat-square" alt="English" /></a>
 </p>
 
-# TelKey™ v4.4.7 — Set It & Forget It Bilingual Telex Companion (100% Offline Local)
+# TelKey™ v4.4.8 — Set It & Forget It Bilingual Telex Companion (100% Offline Local)
 
-> **v4.4.7:** Cleaner Vietnamese Telex: `chaajm → chậm`, `CHAAJM → CHẬM`; `chaa` + `Space` stays `châ` instead of being rewritten into another word. Useful fast-typing fixes such as `hieju → hiệu` still work.
+> **v4.4.8:** Fixes the on-and-off typing in 4.4.7: the keyboard capture now stays stable during fast typing, so common words such as `không`, `gõ`, `nguyễn`, `chẳng`, `gì`, and `được` no longer fall back to raw text mid-sentence.
 
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-0078D4?logo=windows)](https://github.com/HugoNguyenAn/TelKey/releases/latest)
 [![Offline](https://img.shields.io/badge/Network-0%20Connections%20(Offline)-107C10)](#100-offline-proof--zero-telemetry)
@@ -27,7 +27,7 @@
 
 ## Interface Preview & Live Demo (Full HD)
 
-![TelKey v4.4.7 Showcase Hero (Full HD)](docs/showcase-hero.png)
+![TelKey v4.4.8 Showcase Hero (Full HD)](docs/showcase-hero.png)
 
 ### Side-by-Side Bilingual Typing Preview (ref. UniKey 4.6 RC2)
 
@@ -129,9 +129,9 @@
 
 ## One-Click Install
 
-[![Download TelKeySetup v4.4.7](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_TelKeySetup--v4.4.7.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.4.7.exe)
+[![Download TelKeySetup v4.4.8](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_TelKeySetup--v4.4.8.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.4.8.exe)
 
-1. Click the blue button above to download **`TelKeySetup-v4.4.7.exe`** directly (no extraction required).
+1. Click the blue button above to download **`TelKeySetup-v4.4.8.exe`** directly (no extraction required).
 2. Double-click the downloaded installer.
    > [!IMPORTANT]
    > **If Windows SmartScreen appears ("Windows protected your PC"):** Because community builds are unsigned (no commercial EV code-signing certificate yet), verify the SHA-256 hash below, then click **More info → Run anyway**.
@@ -141,14 +141,14 @@
 
 ## Portable Build & SHA-256 Verification
 
-- **Portable (`.zip`, includes 1-click auto-updater):** [`TelKey-v4.4.7-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.4.7-full-win64.zip)
+- **Portable (`.zip`, includes 1-click auto-updater):** [`TelKey-v4.4.8-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.4.8-full-win64.zip)
 - **All Releases:** [github.com/HugoNguyenAn/TelKey/releases](https://github.com/HugoNguyenAn/TelKey/releases)
 - **Integrity Checksums:** [`SHA256SUMS.txt`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/SHA256SUMS.txt)
 
 Verify integrity in PowerShell before running:
 
 ```powershell
-Get-FileHash .\TelKeySetup-v4.4.7.exe -Algorithm SHA256
+Get-FileHash .\TelKeySetup-v4.4.8.exe -Algorithm SHA256
 # Compare directly against SHA256SUMS.txt on the Release page
 ```
 
@@ -189,7 +189,9 @@ TelKey™ is released **free** for personal use. If it saves you time and frustr
 
 ---
 
-## Key Highlights in TelKey™ v4.4.7
+## Key Highlights in TelKey™ v4.4.8
+
+- **⌨️ Stable Typing, No More On-and-Off Capture (`v4.4.8`):** The keyboard capture is optimized so it is no longer skipped mid-sentence during fast typing; common words such as `không`, `gõ`, `nguyễn`, `chẳng`, `gì`, and `được` are handled consistently.
 
 - **🇻🇳 Clear Telex Stays Intact (`v4.4.7`):** `chaa → châ`, `chaajm → chậm`, and `CHAAJM → CHẬM` are preserved even after pressing `Space`, instead of being rewritten to `cha`, `chà`, `chân`… Older habits can no longer override an unambiguous Telex sequence, while useful fast-typing fixes such as `hieju → hiệu` still work.
 
