@@ -6,7 +6,7 @@
 
 # TelKey™ v4.4.5 - Powerful Telex Companion
 
-> **v4.4.5:** Cải thiện gõ từ đầu tiên (`bajn/banj → bạn`, `caafn/caanf → cần`, `af → à`) không cần học trước; bật mặc định trong khung chat AI, trình soạn mã và terminal.
+> **v4.4.5:** Cải thiện gõ từ đầu tiên (`bajn/banj → bạn`, `caafn/caanf → cần`, `af → à`) không cần học trước, bật mặc định trong trình soạn mã và terminal.
 
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-0078D4?logo=windows)](https://github.com/HugoNguyenAn/TelKey/releases/latest)
 [![Offline](https://img.shields.io/badge/Network-0%20Connections%20(Offline)-107C10)](#chứng-minh-100-offline--không-thu-thập-dữ-liệu)
