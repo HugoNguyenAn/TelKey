@@ -55,7 +55,7 @@
 
 ---
 
-### Giao diện thật trên Windows v4.2.0 (Sáng, Tối & Tết Việt Nam · Thống kê & Heatmap · Tự học · 0 kết nối mạng)
+### Giao diện trên Windows từ v4.2.0 (Sáng, Tối & Tết Việt Nam · Thống kê & Heatmap · Tự học · 0 kết nối mạng)
 
 <table>
   <tr>
