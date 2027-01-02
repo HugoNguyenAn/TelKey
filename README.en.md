@@ -4,9 +4,9 @@
   <a href="README.en.md"><img src="https://img.shields.io/badge/Language-English-0067C0?style=flat-square" alt="English" /></a>
 </p>
 
-# TelKey™ v4.4.10 — Set It & Forget It Bilingual Telex Companion (100% Offline Local)
+# TelKey™ v4.5.0 — Set It & Forget It Bilingual Telex Companion (100% Offline Local)
 
-> **v4.4.10:** Faster, more reliable typing capture — detects and reconnects in under 1 second if Windows temporarily pauses the hook, eliminating long streaks of raw English and half-merged words.
+> **v4.5.0:** Clean Vietnamese-first defaults (`sex → sẽ`, `cow → cơ`), cleaner self-pruning habit learning, suggestion-only slip rescue (`[Tab]`), and broader late-Space rollover recovery (`cuarm ình → của mình`, `cuart ao → của tao`, `truownfgh owpj → trường hợp`).
 
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-0078D4?logo=windows)](https://github.com/HugoNguyenAn/TelKey/releases/latest)
 [![Offline](https://img.shields.io/badge/Network-0%20Connections%20(Offline)-107C10)](#100-offline-proof--zero-telemetry)
@@ -27,7 +27,7 @@
 
 ## Interface Preview & Live Demo (Full HD)
 
-![TelKey v4.4.10 Showcase Hero (Full HD)](docs/showcase-hero.png)
+![TelKey v4.5.0 Showcase Hero (Full HD)](docs/showcase-hero.png)
 
 ### Side-by-Side Bilingual Typing Preview (ref. UniKey 4.6 RC2)
 
@@ -129,9 +129,9 @@
 
 ## One-Click Install
 
-[![Download TelKeySetup v4.4.10](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_TelKeySetup--v4.4.10.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.4.10.exe)
+[![Download TelKeySetup v4.5.0](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_TelKeySetup--v4.5.0.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.5.0.exe)
 
-1. Click the blue button above to download **`TelKeySetup-v4.4.10.exe`** directly (no extraction required).
+1. Click the blue button above to download **`TelKeySetup-v4.5.0.exe`** directly (no extraction required).
 2. Double-click the downloaded installer.
    > [!IMPORTANT]
    > **If Windows SmartScreen appears ("Windows protected your PC"):** Because community builds are unsigned (no commercial EV code-signing certificate yet), verify the SHA-256 hash below, then click **More info → Run anyway**.
@@ -141,14 +141,14 @@
 
 ## Portable Build & SHA-256 Verification
 
-- **Portable (`.zip`, includes 1-click auto-updater):** [`TelKey-v4.4.10-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.4.10-full-win64.zip)
+- **Portable (`.zip`, includes 1-click auto-updater):** [`TelKey-v4.5.0-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.5.0-full-win64.zip)
 - **All Releases:** [github.com/HugoNguyenAn/TelKey/releases](https://github.com/HugoNguyenAn/TelKey/releases)
 - **Integrity Checksums:** [`SHA256SUMS.txt`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/SHA256SUMS.txt)
 
 Verify integrity in PowerShell before running:
 
 ```powershell
-Get-FileHash .\TelKeySetup-v4.4.10.exe -Algorithm SHA256
+Get-FileHash .\TelKeySetup-v4.5.0.exe -Algorithm SHA256
 # Compare directly against SHA256SUMS.txt on the Release page
 ```
 
@@ -189,7 +189,13 @@ TelKey™ is released **free** for personal use. If it saves you time and frustr
 
 ---
 
-## Key Highlights in TelKey™ v4.4.10
+## Key Highlights in TelKey™ v4.5.0
+
+- **🇻🇳 Clean Vietnamese-First Defaults (`v4.5.0`):** Unlearned ambiguous pairs default cleanly to Vietnamese (`sex → sẽ`, `cow → cơ`, `car → cả`), with instant `[Tab]` toggle to English anytime; high-frequency English words colliding with rare Vietnamese syllables (`air`, `host`, `her`, `SaaS`) stay intact.
+
+- **🧠 Cleaner, Self-Pruning Habit Learning (`v4.5.0`):** Immediate Backspace within 3 seconds cancels passive learning so typos never stick; stale learning entries cool down over active typing; repeatedly ignored `[Tab]` suggestions stop nagging; rejected typos stay blocked.
+
+- **🛡️ Safe Slip Rescue & Late-Space Recovery (`v4.5.0`):** Slip suggestions are strictly optional `[Tab]` chips (never silent rewrites), with broader late-Space recovery (`cuarm ình → của mình`, `cuart ao → của tao`, `truownfgh owpj → trường hợp`, `vojngh ay → vọng hay`) and out-of-order `chwo → chơ`, `thwo → thơ`, `nhwo → nhơ`, `trwo → trơ`.
 
 - **⚡ Sub-Second Keyboard Capture Recovery (`v4.4.10`):** Detects and reconnects in under 1 second (previously 8–23 seconds) if the OS temporarily pauses keyboard capture — eliminating long streaks of raw English mid-sentence. Verifies live state before reconnecting so active words are never cut off, and cleanly drops incomplete drafts instead of merging them half-way.
 
