@@ -1,12 +1,12 @@
-<p align="center">
+﻿<p align="center">
 
   <a href="README.md"><img src="https://img.shields.io/badge/Ng%C3%B4n%20ng%E1%BB%AF-Ti%E1%BA%BFng%20Vi%E1%BB%87t-0067C0?style=flat-square" alt="Tiếng Việt" /></a>
   <a href="README.en.md"><img src="https://img.shields.io/badge/Language-English-555555?style=flat-square" alt="English" /></a>
 </p>
 
-# TelKey™ v4.5.1 - Powerful Telex Companion
+# TelKey™ v4.5.2 - Powerful Telex Companion
 
-> **v4.5.1:** Lõi sạch ưu tiên tiếng Việt mặc định (`sex → sẽ`, `cow → cơ`), học thói quen thông minh tự dọn rác, chống trượt chỉ gợi ý `[Tab]` an toàn, cải thiện cứu lỗi trễ `Space` (`cuarm ình → của mình`, `cuart ao → của tao`, `truownfgh owpj → trường hợp`).
+> **v4.5.2:** Lõi sạch ưu tiên tiếng Việt mặc định (`sex → sẽ`, `cow → cơ`), học thói quen thông minh tự dọn rác, chống trượt chỉ gợi ý `[Tab]` an toàn, cải thiện cứu lỗi trễ `Space` (`cuarm ình → của mình`, `cuart ao → của tao`, `truownfgh owpj → trường hợp`).
 
 
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-0078D4?logo=windows)](https://github.com/HugoNguyenAn/TelKey/releases/latest)
@@ -28,7 +28,7 @@
 
 ## Live Demo
 
-![TelKey v4.5.1 Showcase Hero (Full HD)](docs/showcase-hero.png)
+![TelKey v4.5.2 Showcase Hero (Full HD)](docs/showcase-hero.png)
 
 ### Minh họa gõ song ngữ song song (tham chiếu UniKey 4.6 RC2)
 
@@ -130,9 +130,9 @@
 
 ## Cài 1 chạm
 
-[![Tải TelKeySetup v4.5.1](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_T%E1%BA%A3i_b%E1%BA%A3n_c%C3%A0i_%C4%91%E1%BA%B7t_TelKeySetup--v4.5.1.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.5.1.exe)
+[![Tải TelKeySetup v4.5.2](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_T%E1%BA%A3i_b%E1%BA%A3n_c%C3%A0i_%C4%91%E1%BA%B7t_TelKeySetup--v4.5.2.exe-0067C0?style=for-the-badge)](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKeySetup-v4.5.2.exe)
 
-1. Bấm nút xanh ở trên để tải trực tiếp **`TelKeySetup-v4.5.1.exe`** (không cần giải nén).
+1. Bấm nút xanh ở trên để tải trực tiếp **`TelKeySetup-v4.5.2.exe`** (không cần giải nén).
 2. Nhấp đúp file vừa tải để cài đặt.
    > [!IMPORTANT]
    > **Nếu Windows hiện màn hình xanh SmartScreen ("Windows protected your PC"):** Do bản cộng đồng chưa mua chứng thư số thương mại, bạn chỉ cần bấm **More info** (Thông tin thêm) → **Run anyway** (Vẫn chạy).
@@ -142,14 +142,14 @@
 
 ## Portable & Kiểm chứng SHA-256
 
-- **Bản Portable (`.zip`, hỗ trợ auto-updater 1 chạm):** [`TelKey-v4.5.1-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.5.1-full-win64.zip)
+- **Bản Portable (`.zip`, hỗ trợ auto-updater 1 chạm):** [`TelKey-v4.5.2-full-win64.zip`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/TelKey-v4.5.2-full-win64.zip)
 - **Tất cả phiên bản Releases:** [github.com/HugoNguyenAn/TelKey/releases](https://github.com/HugoNguyenAn/TelKey/releases)
 - **File kiểm chứng toàn vẹn:** [`SHA256SUMS.txt`](https://github.com/HugoNguyenAn/TelKey/releases/latest/download/SHA256SUMS.txt)
 
 Kiểm tra nhanh mã SHA-256 bằng PowerShell trước khi chạy:
 
 ```powershell
-Get-FileHash .\TelKeySetup-v4.5.1.exe -Algorithm SHA256
+Get-FileHash .\TelKeySetup-v4.5.2.exe -Algorithm SHA256
 # Đối chiếu trực tiếp với SHA256SUMS.txt tại trang Release
 ```
 
@@ -190,13 +190,13 @@ TelKey được phát hành **miễn phí** cho cá nhân. Nếu bạn thấy h�
 
 ---
 
-## Điểm nổi bật trên TelKey™ v4.5.1
+## Điểm nổi bật trên TelKey™ v4.5.2
 
-- **🇻🇳 Ưu tiên tiếng Việt mặc định rõ ràng (`v4.5.1`):** Các cặp chưa học luôn mặc định tiếng Việt (`sex → sẽ`, `cow → cơ`, `car → cả`), bấm `[Tab]` để đổi sang tiếng Anh bất cứ lúc nào; vẫn giữ các từ tiếng Anh phổ biến trùng âm Việt hiếm (`air`, `host`, `her`, `SaaS`).
+- **🇻🇳 Ưu tiên tiếng Việt mặc định rõ ràng (`v4.5.2`):** Các cặp chưa học luôn mặc định tiếng Việt (`sex → sẽ`, `cow → cơ`, `car → cả`), bấm `[Tab]` để đổi sang tiếng Anh bất cứ lúc nào; vẫn giữ các từ tiếng Anh phổ biến trùng âm Việt hiếm (`air`, `host`, `her`, `SaaS`).
 
-- **🧠 Học thói quen sạch hơn & tự dọn rác (`v4.5.1`):** Xóa ngay trong 3 giây sau khi gõ xong sẽ tự hủy ghi nhận để không học nhầm lỗi; thói quen cũ lâu không dùng tự nguội dần; gợi ý `[Tab]` bị bỏ qua nhiều lần tự ngừng làm phiền; từ bị từ chối hoặc gõ lỗi không còn tự học lại.
+- **🧠 Học thói quen sạch hơn & tự dọn rác (`v4.5.2`):** Xóa ngay trong 3 giây sau khi gõ xong sẽ tự hủy ghi nhận để không học nhầm lỗi; thói quen cũ lâu không dùng tự nguội dần; gợi ý `[Tab]` bị bỏ qua nhiều lần tự ngừng làm phiền; từ bị từ chối hoặc gõ lỗi không còn tự học lại.
 
-- **🛡️ Chống trượt an toàn & cứu trễ `Space` (`v4.5.1`):** Gợi ý chống trượt chỉ hiện chip `[Tab]` (không tự ghi đè chữ đúng), cứu rộng hơn các lỗi bấm trễ dấu cách (`cuarm ình → của mình`, `cuart ao → của tao`, `truownfgh owpj → trường hợp`, `vojngh ay → vọng hay`), hỗ trợ gõ đảo `chwo → chơ`, `thwo → thơ`, `nhwo → nhơ`, `trwo → trơ`.
+- **🛡️ Chống trượt an toàn & cứu trễ `Space` (`v4.5.2`):** Gợi ý chống trượt chỉ hiện chip `[Tab]` (không tự ghi đè chữ đúng), cứu rộng hơn các lỗi bấm trễ dấu cách (`cuarm ình → của mình`, `cuart ao → của tao`, `truownfgh owpj → trường hợp`, `vojngh ay → vọng hay`), hỗ trợ gõ đảo `chwo → chơ`, `thwo → thơ`, `nhwo → nhơ`, `trwo → trơ`.
 
 - **⚡ Khôi phục bộ bắt phím siêu nhanh (`v4.4.10`):** Tự phát hiện và nối lại ngay trong dưới 1 giây (trước đây 8–23 giây) nếu hệ thống tạm ngưng bộ bắt phím — không còn khoảng "mất bàn phím" khiến cả câu rơi thành tiếng Anh thô; có kiểm tra sống/chết trước khi nối lại để không cắt ngang từ đang gõ và bỏ gọn từ dở dang thay vì ghép nửa vời.
 

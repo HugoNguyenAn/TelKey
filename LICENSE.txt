@@ -1,9 +1,9 @@
-===============================================================================
+﻿===============================================================================
 TelKey™ — Smart Telex Companion (100% Offline Local)
 END-USER LICENSE AGREEMENT / THỎA THUẬN BẢN QUYỀN SỬ DỤNG PHẦN MỀM (FREEWARE EULA)
 
 Copyright © 2026 HugoNguyenAn. All Rights Reserved.
-Phiên bản áp dụng / Applicable Release: v4.5.1 (Effective Date: 2027-01-02)
+Phiên bản áp dụng / Applicable Release: v4.5.2 (Effective Date: 2027-01-02)
 Kênh phân phối chính thức / Official Repository:
   https://github.com/HugoNguyenAn/TelKey
 ===============================================================================
